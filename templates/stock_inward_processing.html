@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stock Inward Processing - ERP System</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "primary-dark": "#0f5bb5",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e293b",
+                        "border-light": "#e2e8f0",
+                        "border-dark": "#334155",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.375rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for grid if needed */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-display antialiased overflow-x-hidden">
+<!-- Top Navigation Bar -->
+<header class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark shadow-sm h-16">
+<div class="px-4 md:px-6 h-full flex items-center justify-between gap-4">
+<!-- Left: Logo & Company Selector -->
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-[20px]">inventory_2</span>
+</div>
+<h1 class="hidden md:block text-lg font-bold tracking-tight">ERP System</h1>
+</div>
+<!-- Company Selector (Global Context) -->
+<div class="hidden md:flex items-center pl-6 border-l border-border-light dark:border-border-dark h-8">
+<div class="relative group">
+<button class="flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px] text-slate-400">domain</span>
+<span>Acme Corp Intl.</span>
+<span class="material-symbols-outlined text-[18px]">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Middle: Search -->
+<div class="flex-1 max-w-xl mx-auto hidden lg:block">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="w-full bg-slate-100 dark:bg-slate-800 border-none rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary placeholder:text-slate-400 dark:placeholder:text-slate-500 text-slate-900 dark:text-white transition-all" placeholder="Search PO, SKU, or Vendors..." type="text"/>
+<div class="absolute inset-y-0 right-0 flex items-center pr-2">
+<kbd class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 text-xs text-slate-400 font-medium bg-white dark:bg-slate-700 rounded border border-slate-200 dark:border-slate-600">⌘K</kbd>
+</div>
+</div>
+</div>
+<!-- Right: Navigation & Profile -->
+<div class="flex items-center gap-2 md:gap-4">
+<nav class="hidden md:flex items-center gap-1">
+<a class="px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary rounded-md hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors" href="/erp_dashboard_1.html">Dashboard</a>
+<a class="px-3 py-2 text-sm font-medium text-primary bg-primary/10 rounded-md transition-colors" href="/stock_summary_report.html">Inventory</a>
+<a class="px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary rounded-md hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors" href="/trial_balance_report.html">Reports</a>
+</nav>
+<div class="h-6 w-px bg-border-light dark:border-border-dark hidden md:block"></div>
+<div class="flex items-center gap-2">
+<button class="relative p-2 text-slate-500 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-surface-dark"></span>
+</button>
+<button class="p-2 text-slate-500 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+<div class="ml-1 w-8 h-8 rounded-full bg-gradient-to-tr from-primary to-purple-500 p-0.5 cursor-pointer" data-alt="User profile avatar gradient">
+<div class="w-full h-full rounded-full bg-white dark:bg-slate-800 flex items-center justify-center">
+<span class="text-xs font-bold text-primary">JD</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-grow p-4 md:px-8 md:py-6">
+<div class="max-w-[1400px] mx-auto space-y-6">
+<!-- Breadcrumbs & Heading -->
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+<div class="space-y-1">
+<nav class="flex items-center text-sm text-slate-500 dark:text-slate-400 gap-2">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="text-slate-300">/</span>
+<a class="hover:text-primary transition-colors" href="/stock_summary_report.html">Inventory</a>
+<span class="text-slate-300">/</span>
+<span class="font-medium text-slate-900 dark:text-slate-100">Stock Inward</span>
+</nav>
+<div class="flex items-center gap-3">
+<h2 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Stock Inward Entry</h2>
+<span class="px-2.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-primary text-xs font-semibold border border-blue-200 dark:border-blue-800">New Draft</span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Record incoming stock to warehouse from POs, returns or transfers.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                        History
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-lg text-sm font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">upload_file</span>
+                        Import
+                    </button>
+</div>
+</div>
+<!-- Transaction Header Card -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-border-light dark:border-border-dark p-5">
+<div class="flex items-center gap-2 mb-4 pb-2 border-b border-border-light dark:border-border-dark">
+<span class="material-symbols-outlined text-primary text-[20px]">description</span>
+<h3 class="text-sm font-bold uppercase tracking-wider text-slate-800 dark:text-slate-200">Transaction Details</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
+<!-- Source Type -->
+<div class="space-y-1.5">
+<label class="block text-xs font-medium text-slate-500 dark:text-slate-400 uppercase">Source Type</label>
+<div class="relative">
+<select class="w-full h-10 bg-slate-50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-slate-100 text-sm rounded-lg focus:ring-primary focus:border-primary block p-2.5 appearance-none">
+<option selected="" value="po">Purchase Order</option>
+<option value="return">Sales Return</option>
+<option value="transfer">Inter-Warehouse Transfer</option>
+</select>
+<span class="absolute inset-y-0 right-2 flex items-center pointer-events-none text-slate-500">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</span>
+</div>
+</div>
+<!-- Vendor / Source -->
+<div class="space-y-1.5 lg:col-span-1">
+<label class="block text-xs font-medium text-slate-500 dark:text-slate-400 uppercase">Received From (Vendor)</label>
+<div class="relative">
+<input class="w-full h-10 bg-slate-50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-slate-100 text-sm rounded-lg focus:ring-primary focus:border-primary block pl-9 p-2.5" placeholder="Search Vendor..." type="text" value="Global Electronics Ltd"/>
+<span class="absolute inset-y-0 left-2.5 flex items-center pointer-events-none text-slate-500">
+<span class="material-symbols-outlined text-[18px]">store</span>
+</span>
+</div>
+</div>
+<!-- Reference No -->
+<div class="space-y-1.5">
+<label class="block text-xs font-medium text-slate-500 dark:text-slate-400 uppercase">Ref / Challan No</label>
+<input class="w-full h-10 bg-slate-50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-slate-100 text-sm rounded-lg focus:ring-primary focus:border-primary block p-2.5" placeholder="e.g. PO-2023-001" type="text" value="PO-88392-X"/>
+</div>
+<!-- Document Date -->
+<div class="space-y-1.5">
+<label class="block text-xs font-medium text-slate-500 dark:text-slate-400 uppercase">Inward Date</label>
+<div class="relative">
+<input class="w-full h-10 bg-slate-50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-slate-100 text-sm rounded-lg focus:ring-primary focus:border-primary block p-2.5" type="date" value="2023-10-24"/>
+</div>
+</div>
+<!-- Destination Warehouse -->
+<div class="space-y-1.5">
+<label class="block text-xs font-medium text-slate-500 dark:text-slate-400 uppercase">Destination</label>
+<div class="relative">
+<select class="w-full h-10 bg-slate-50 dark:bg-slate-800/50 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-slate-100 text-sm rounded-lg focus:ring-primary focus:border-primary block p-2.5 appearance-none">
+<option value="main">Main Warehouse (WH-01)</option>
+<option value="north">North Zone (WH-02)</option>
+<option value="east">East Hub (WH-03)</option>
+</select>
+<span class="absolute inset-y-0 right-2 flex items-center pointer-events-none text-slate-500">
+<span class="material-symbols-outlined text-[20px]">expand_more</span>
+</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Main Data Grid Section -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-border-light dark:border-border-dark flex flex-col overflow-hidden">
+<!-- Toolbar -->
+<div class="p-4 border-b border-border-light dark:border-border-dark flex flex-wrap items-center justify-between gap-4 bg-slate-50/50 dark:bg-slate-800/30">
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+<span class="material-symbols-outlined text-[20px]">qr_code_scanner</span>
+</span>
+<input class="w-72 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-primary focus:border-primary shadow-sm" placeholder="Scan Barcode or Search SKU..." type="text"/>
+</div>
+<span class="text-xs text-slate-500 dark:text-slate-400">or press <kbd class="font-sans border border-slate-300 dark:border-slate-600 rounded px-1 text-xs">F2</kbd> to add row</span>
+</div>
+<div class="flex items-center gap-2">
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 dark:bg-slate-800 text-xs uppercase font-semibold text-slate-500 dark:text-slate-400 border-b border-border-light dark:border-border-dark">
+<tr>
+<th class="p-3 w-12 text-center">#</th>
+<th class="p-3 min-w-[120px]">SKU Code</th>
+<th class="p-3 min-w-[200px]">Item Description</th>
+<th class="p-3 w-32">Batch No</th>
+<th class="p-3 w-32">Expiry</th>
+<th class="p-3 w-24 text-right">Ord. Qty</th>
+<th class="p-3 w-28 text-right bg-blue-50/50 dark:bg-blue-900/10">Rcv. Qty</th>
+<th class="p-3 w-20 text-center">UOM</th>
+<th class="p-3 w-32">Condition</th>
+<th class="p-3 w-20 text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark text-sm text-slate-700 dark:text-slate-300">
+<!-- Existing Row (Read Mode / Committed) -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="p-3 text-center text-slate-400">1</td>
+<td class="p-3 font-medium">ELEC-0045</td>
+<td class="p-3">
+<div class="flex flex-col">
+<span class="font-medium text-slate-900 dark:text-slate-100">Samsung 24" Monitor</span>
+<span class="text-xs text-slate-500">LED, 1080p, HDMI</span>
+</div>
+</td>
+<td class="p-3">BATCH-993</td>
+<td class="p-3">2025-12-01</td>
+<td class="p-3 text-right text-slate-500">50</td>
+<td class="p-3 text-right font-bold text-green-600 bg-blue-50/30 dark:bg-blue-900/5">50</td>
+<td class="p-3 text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
+                                        PCS
+                                    </span>
+</td>
+<td class="p-3">
+<span class="inline-flex items-center gap-1.5 px-2 py-1 rounded-full text-xs font-medium bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400">
+<span class="size-1.5 rounded-full bg-green-500"></span>
+                                        Good
+                                    </span>
+</td>
+<td class="p-3 text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="text-slate-400 hover:text-primary transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="text-slate-400 hover:text-red-500 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Active Editing Row -->
+<tr class="bg-blue-50/30 dark:bg-primary/5 border-l-2 border-l-primary">
+<td class="p-3 text-center text-primary font-bold">2</td>
+<td class="p-2">
+<input class="w-full bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 rounded px-2 py-1.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary placeholder-slate-400" type="text" value="ELEC-2201"/>
+</td>
+<td class="p-2">
+<input class="w-full bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 rounded px-2 py-1.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary placeholder-slate-400" type="text" value="Logitech Wireless Mouse M185"/>
+</td>
+<td class="p-2">
+<input class="w-full bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 rounded px-2 py-1.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary" placeholder="Batch No" type="text"/>
+</td>
+<td class="p-2">
+<input class="w-full bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 rounded px-2 py-1.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary text-slate-400" type="date"/>
+</td>
+<td class="p-2">
+<input class="w-full text-right bg-slate-100 dark:bg-slate-700 border-transparent rounded px-2 py-1.5 text-sm text-slate-500 pointer-events-none" tabindex="-1" type="number" value="100"/>
+</td>
+<td class="p-2 bg-blue-50/50 dark:bg-blue-900/10">
+<input class="w-full text-right font-bold text-primary bg-white dark:bg-slate-800 border-primary rounded px-2 py-1.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary" type="number" value="98"/>
+<div class="text-[10px] text-red-500 text-right mt-0.5 font-medium">-2 Shortage</div>
+</td>
+<td class="p-3 text-center">
+<span class="text-xs font-medium text-slate-500">PCS</span>
+</td>
+<td class="p-2">
+<select class="w-full bg-white dark:bg-slate-800 border-slate-300 dark:border-slate-600 rounded px-2 py-1.5 text-sm focus:border-primary focus:ring-1 focus:ring-primary">
+<option value="good">Good</option>
+<option value="damaged">Damaged</option>
+</select>
+</td>
+<td class="p-3 text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="text-primary hover:text-primary-dark transition-colors" title="Save Row">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+</button>
+<button class="text-slate-400 hover:text-red-500 transition-colors" title="Cancel">
+<span class="material-symbols-outlined text-[20px]">cancel</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Empty/Next Row Placeholder -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group cursor-pointer border-dashed border-b border-slate-300 dark:border-slate-700">
+<td class="p-3 text-center text-slate-300">3</td>
+<td class="p-3" colspan="8">
+<div class="flex items-center gap-2 text-slate-400 group-hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-[18px]">add</span>
+<span>Click to add item...</span>
+</div>
+</td>
+<td class="p-3"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination/Status Bar -->
+<div class="px-4 py-3 bg-slate-50 dark:bg-surface-dark border-t border-border-light dark:border-border-dark flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+<div>
+                        Showing 2 of 2 items
+                    </div>
+<div class="flex gap-4">
+<span class="flex items-center gap-1"><span class="size-2 rounded-full bg-green-500"></span> Verified</span>
+<span class="flex items-center gap-1"><span class="size-2 rounded-full bg-red-500"></span> Discrepancy</span>
+</div>
+</div>
+</div>
+<!-- Footer Summary & Actions -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Remarks -->
+<div class="lg:col-span-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-2">Remarks / Notes</label>
+<textarea class="w-full bg-surface-light dark:bg-surface-dark border border-slate-300 dark:border-slate-600 rounded-lg p-3 text-sm focus:ring-primary focus:border-primary resize-none h-24" placeholder="Enter any notes regarding delivery condition, driver details, etc..."></textarea>
+</div>
+<!-- Totals & Actions -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-border-light dark:border-border-dark p-5 flex flex-col justify-between">
+<div class="space-y-3 mb-6">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 dark:text-slate-400">Total Line Items</span>
+<span class="font-semibold text-slate-900 dark:text-slate-100">2</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-500 dark:text-slate-400">Total Ordered Qty</span>
+<span class="font-semibold text-slate-900 dark:text-slate-100">150</span>
+</div>
+<div class="flex justify-between items-center pt-3 border-t border-dashed border-slate-200 dark:border-slate-700">
+<span class="text-base font-medium text-slate-800 dark:text-slate-200">Total Received Qty</span>
+<span class="text-2xl font-bold text-primary">148</span>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<button class="col-span-1 px-4 py-2.5 border border-slate-300 dark:border-slate-600 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                            Save Draft
+                        </button>
+<button class="col-span-1 px-4 py-2.5 border border-slate-300 dark:border-slate-600 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors">
+                            Print GRN
+                        </button>
+<button class="col-span-2 px-4 py-3 bg-primary hover:bg-primary-dark text-white rounded-lg text-sm font-bold shadow-md shadow-blue-500/20 transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[20px]">check</span>
+                            Process Inward
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Background Texture/Gradient for subtle depth -->
+<div class="fixed inset-0 pointer-events-none -z-10 opacity-40 mix-blend-multiply dark:mix-blend-soft-light" data-alt="Subtle radial gradient background pattern" style="background-image: radial-gradient(circle at 100% 0%, #e0e7ff 0%, transparent 25%), radial-gradient(circle at 0% 100%, #e0e7ff 0%, transparent 25%);"></div>
+</body></html>

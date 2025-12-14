@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Supplier Master - ERP System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 flex h-screen overflow-hidden">
+<!-- Side Navigation -->
+<aside class="w-64 bg-slate-50 dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 flex flex-col flex-shrink-0 h-full overflow-y-auto">
+<div class="p-6 pb-2">
+<div class="flex gap-3 items-center">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shrink-0" data-alt="Abstract colorful geometric logo representing enterprise connection" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBAU_mWwr7Ti02JLhsQOC6s1lcGIpQcz3ix6py6nBKTdQ9h-MZmJ9tBO_tE4Hp0snuOOHh2XwCkklPBJE8OiYddVOyf6NVE-GoVMdMaF0seMukqW5obsevDMaC15cJ_v80ChpwKK7m2OWIdzujv7Mvuhfj1cB00iBhlKtzSaR2XJxxyoqsOUVeMGtq2W0K_NL3GGI2d4kPLiB46Kbtqm5NNw7BKt-d1hFD-pHWLQAeYTr0lHbLUhswxf9u00bYSyWNSoCv5PFb1Qw");'></div>
+<div class="flex flex-col overflow-hidden">
+<h1 class="text-slate-900 dark:text-white text-base font-bold leading-normal truncate">ERP System</h1>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-normal leading-normal truncate">Multi-Company Edition</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 py-6 space-y-2">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/erp_dashboard_1.html">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg bg-primary/10 text-primary dark:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-xl fill-1">database</span>
+<span class="text-sm font-medium">Masters</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">swap_horiz</span>
+<span class="text-sm font-medium">Transactions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/trial_balance_report.html">
+<span class="material-symbols-outlined text-xl">description</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-xl">build</span>
+<span class="text-sm font-medium">Utilities</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors" href="/company_settings.html">
+<span class="material-symbols-outlined text-xl">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3 px-3 py-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="User profile picture of a smiling professional" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDbdRb4y25SVHEvpOIgJlRw3Wsj-S9jLh_GBo521jw2Utkur35g2p7cBUHyH1ZbWZGwJ_Fo0sN-66DLuxAcSo4HDBFypWxNQnX4qENeWCT_w82b1Ksm-bipmxMAFINs3Glc6gngLSKI50jwFsKXAwRSzl5TcmqdcCrQzTvU64t3jTYW9e90YCvV6Cw3KQYZms_qVssOk7e4LmdeDHpHzIIcjyLwylJkHuXsudsx5HHmF2gMhFXsOsy0sijso4qKotukhY7zeg5LpQ");'></div>
+<div class="flex flex-col">
+<p class="text-slate-900 dark:text-white text-sm font-medium">Jane Doe</p>
+<p class="text-slate-500 dark:text-slate-400 text-xs">Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full overflow-hidden bg-background-light dark:bg-background-dark relative">
+<!-- Top Header -->
+<header class="h-16 flex items-center justify-between px-6 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 flex-shrink-0 z-20">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1.5 bg-primary/10 rounded-full border border-primary/20">
+<span class="material-symbols-outlined text-primary text-sm">business</span>
+<span class="text-primary text-sm font-semibold">Acme Corp (HQ)</span>
+<span class="material-symbols-outlined text-primary text-sm cursor-pointer">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden md:block">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 w-64 text-sm bg-slate-50 dark:bg-slate-800 border-none rounded-lg focus:ring-2 focus:ring-primary/50 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500" placeholder="Global Search (Ctrl + K)" type="text"/>
+</div>
+<button class="p-2 text-slate-500 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<button class="p-2 text-slate-500 hover:text-primary hover:bg-slate-100 dark:hover:bg-slate-800 rounded-full transition-colors">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-6 md:p-8 scroll-smooth">
+<div class="max-w-7xl mx-auto flex flex-col gap-6">
+<!-- Breadcrumbs & Actions -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div class="flex flex-col gap-1">
+<nav class="flex items-center text-sm text-slate-500 dark:text-slate-400">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[16px] mx-1">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="#">Masters</a>
+<span class="material-symbols-outlined text-[16px] mx-1">chevron_right</span>
+<span class="text-slate-900 dark:text-white font-medium">Supplier Master</span>
+</nav>
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Supplier Master</h1>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">file_upload</span>
+                            Import
+                        </button>
+<button class="flex items-center justify-center gap-2 h-10 px-4 rounded-lg bg-primary text-white text-sm font-medium hover:bg-blue-600 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                            Add New Supplier
+                        </button>
+</div>
+</div>
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between h-full relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">groups</span>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1">Total Suppliers</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white">1,240</h3>
+</div>
+<div class="flex items-center gap-1 mt-4 text-green-600 text-sm font-medium bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded w-fit">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+<span>+5% this month</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between h-full relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-primary">payments</span>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1">Total Payables</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white">$45,200.00</h3>
+</div>
+<div class="flex items-center gap-1 mt-4 text-green-600 text-sm font-medium bg-green-50 dark:bg-green-900/20 px-2 py-1 rounded w-fit">
+<span class="material-symbols-outlined text-[16px]">arrow_downward</span>
+<span>-2% from last month</span>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm flex flex-col justify-between h-full relative overflow-hidden group">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-red-500">warning</span>
+</div>
+<div>
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium mb-1">Overdue Accounts</p>
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white">12</h3>
+</div>
+<div class="flex items-center gap-1 mt-4 text-slate-500 dark:text-slate-400 text-sm font-medium bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded w-fit">
+<span>Requires Attention</span>
+</div>
+</div>
+</div>
+<!-- Main Content Split View -->
+<div class="flex flex-col lg:flex-row gap-6 h-[calc(100vh-280px)] min-h-[600px]">
+<!-- Left: Supplier List Table -->
+<div class="flex-1 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col overflow-hidden">
+<!-- Table Filters -->
+<div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-wrap gap-3 items-center justify-between bg-slate-50/50 dark:bg-slate-900/50">
+<div class="relative flex-1 min-w-[240px] max-w-md">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 w-full text-sm bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg focus:ring-1 focus:ring-primary focus:border-primary text-slate-900 dark:text-white" placeholder="Search by Name, GSTIN..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                                    Filter
+                                </button>
+<button class="flex items-center gap-2 px-3 py-2 text-sm font-medium text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                                    Export
+                                </button>
+</div>
+</div>
+<!-- Table -->
+<div class="flex-1 overflow-auto">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 dark:bg-slate-800 sticky top-0 z-10">
+<tr>
+<th class="px-6 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">Supplier Name</th>
+<th class="px-6 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">GSTIN / Contact</th>
+<th class="px-6 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider border-b border-slate-200 dark:border-slate-700">City</th>
+<th class="px-6 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider border-b border-slate-200 dark:border-slate-700 text-right">Balance</th>
+<th class="px-6 py-3 text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider border-b border-slate-200 dark:border-slate-700 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="bg-white dark:bg-slate-900 divide-y divide-slate-200 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group cursor-pointer">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="size-8 rounded-full bg-blue-100 dark:bg-blue-900 text-blue-600 dark:text-blue-300 flex items-center justify-center text-xs font-bold mr-3">AB</div>
+<div>
+<div class="text-sm font-medium text-slate-900 dark:text-white">Alpha Build Supplies</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Regular</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-900 dark:text-white">27AAAC...1Z5</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Rajesh Kumar</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-500 dark:text-slate-400">Mumbai</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<div class="text-sm font-medium text-red-600 dark:text-red-400">₹ 12,450.00</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Due in 5 days</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-slate-400 hover:text-primary transition-colors p-1" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="text-slate-400 hover:text-primary transition-colors p-1" title="Ledger">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 (Active Selection) -->
+<tr class="bg-primary/5 dark:bg-primary/10 border-l-4 border-primary group cursor-pointer">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="size-8 rounded-full bg-green-100 dark:bg-green-900 text-green-600 dark:text-green-300 flex items-center justify-center text-xs font-bold mr-3">GS</div>
+<div>
+<div class="text-sm font-medium text-slate-900 dark:text-white">Global Steel Works</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Composition</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-900 dark:text-white">27GSHW...2Z1</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Amit Singh</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-500 dark:text-slate-400">Pune</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<div class="text-sm font-medium text-slate-900 dark:text-white">₹ 0.00</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<div class="flex items-center justify-end gap-2 transition-opacity">
+<button class="text-primary transition-colors p-1" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="text-primary transition-colors p-1" title="Ledger">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group cursor-pointer">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="size-8 rounded-full bg-purple-100 dark:bg-purple-900 text-purple-600 dark:text-purple-300 flex items-center justify-center text-xs font-bold mr-3">TC</div>
+<div>
+<div class="text-sm font-medium text-slate-900 dark:text-white">Tech Connect Pvt Ltd</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Regular</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-900 dark:text-white">29AACC...1Z9</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Sarah Jones</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-500 dark:text-slate-400">Bangalore</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<div class="text-sm font-medium text-red-600 dark:text-red-400">₹ 45,000.00</div>
+<div class="text-xs text-red-500 font-medium">Overdue (30d)</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-slate-400 hover:text-primary transition-colors p-1" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="text-slate-400 hover:text-primary transition-colors p-1" title="Ledger">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group cursor-pointer">
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="size-8 rounded-full bg-orange-100 dark:bg-orange-900 text-orange-600 dark:text-orange-300 flex items-center justify-center text-xs font-bold mr-3">MM</div>
+<div>
+<div class="text-sm font-medium text-slate-900 dark:text-white">Metro Motors</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Unregistered</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-900 dark:text-white">N/A</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Vijay D.</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-500 dark:text-slate-400">Delhi</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right">
+<div class="text-sm font-medium text-slate-900 dark:text-white">₹ 2,100.00</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<div class="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-slate-400 hover:text-primary transition-colors p-1" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="text-slate-400 hover:text-primary transition-colors p-1" title="Ledger">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900">
+<span class="text-xs text-slate-500 dark:text-slate-400">Showing 1-10 of 1,240</span>
+<div class="flex gap-1">
+<button class="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-700 disabled:opacity-50 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="p-1 rounded hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Right: Form Area (Fixed/Sticky or just column) -->
+<div class="w-full lg:w-[480px] xl:w-[540px] flex-shrink-0 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex justify-between items-center bg-slate-50/80 dark:bg-slate-900/80 backdrop-blur-sm">
+<div>
+<h2 class="text-lg font-bold text-slate-900 dark:text-white">Edit Supplier</h2>
+<p class="text-xs text-slate-500 dark:text-slate-400">Global Steel Works</p>
+</div>
+<div class="flex gap-2">
+<button class="text-slate-400 hover:text-red-500 p-1 rounded transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+<button class="text-slate-400 hover:text-primary p-1 rounded transition-colors" title="Maximize">
+<span class="material-symbols-outlined text-[20px]">open_in_full</span>
+</button>
+</div>
+</div>
+<!-- Form Tabs -->
+<div class="flex border-b border-slate-200 dark:border-slate-800 px-6 gap-6">
+<button class="py-3 text-sm font-medium text-primary border-b-2 border-primary">General</button>
+<button class="py-3 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 border-b-2 border-transparent hover:border-slate-300 transition-colors">Tax &amp; GST</button>
+<button class="py-3 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 border-b-2 border-transparent hover:border-slate-300 transition-colors">Bank</button>
+<button class="py-3 text-sm font-medium text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 border-b-2 border-transparent hover:border-slate-300 transition-colors">Contact</button>
+</div>
+<!-- Form Content -->
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<!-- Section: Basic Info -->
+<div class="space-y-4">
+<h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">badge</span>
+                                    Identity
+                                </h3>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Supplier Name <span class="text-red-500">*</span></label>
+<input class="w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary text-sm p-2.5" type="text" value="Global Steel Works"/>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Alias / Code</label>
+<input class="w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary text-sm p-2.5" type="text" value="GSW-PN"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Group</label>
+<select class="w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary text-sm p-2.5">
+<option>Sundry Creditors</option>
+<option>Local Suppliers</option>
+<option>Overseas</option>
+</select>
+</div>
+</div>
+</div>
+<hr class="border-slate-100 dark:border-slate-800"/>
+<!-- Section: Contact Info -->
+<div class="space-y-4">
+<h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                                    Address &amp; Contact
+                                </h3>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Billing Address</label>
+<textarea class="w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary text-sm p-2.5" rows="3">Shop No. 45, Industrial Estate, MIDC Area, Pune - 411023</textarea>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">City</label>
+<input class="w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary text-sm p-2.5" type="text" value="Pune"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Pincode</label>
+<input class="w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary text-sm p-2.5" type="text" value="411023"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
+<input class="w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary text-sm p-2.5" type="email" value="accounts@globalsteel.com"/>
+</div>
+</div>
+<hr class="border-slate-100 dark:border-slate-800"/>
+<!-- Section: Financials -->
+<div class="space-y-4">
+<h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">account_balance_wallet</span>
+                                    Accounting
+                                </h3>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Opening Balance</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500">₹</span>
+<input class="pl-7 w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary text-sm p-2.5 text-right" type="number" value="0.00"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Credit Period (Days)</label>
+<input class="w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary text-sm p-2.5" type="number" value="30"/>
+</div>
+</div>
+<div class="flex items-center gap-2 mt-2">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary" id="activeStatus" type="checkbox"/>
+<label class="text-sm text-slate-700 dark:text-slate-300" for="activeStatus">Supplier is Active</label>
+</div>
+</div>
+</div>
+<!-- Form Footer -->
+<div class="p-4 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-3">
+<button class="px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-slate-500">Cancel</button>
+<button class="px-6 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary shadow-sm">Save Changes</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Overlay for Modal Mode (Hidden by default for this desktop split view, but implied structure) -->
+<!-- <div class="fixed inset-0 bg-black/50 z-30 hidden"></div> -->
+</body></html>

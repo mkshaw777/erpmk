@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer-wise Outstanding - Cloud ERP</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for table */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-[#0d131b] dark:text-white overflow-x-hidden transition-colors duration-200">
+<div class="relative flex h-screen w-full flex-col group/design-root overflow-hidden">
+<!-- Top Navigation -->
+<header class="flex-none flex items-center justify-between whitespace-nowrap border-b border-solid border-b-[#e7ecf3] dark:border-b-slate-700 bg-white dark:bg-slate-900 px-6 py-3 z-20">
+<div class="flex items-center gap-4 text-[#0d131b] dark:text-white">
+<div class="size-8 flex items-center justify-center rounded bg-primary/10 text-primary">
+<span class="material-symbols-outlined text-2xl">grid_view</span>
+</div>
+<h2 class="text-[#0d131b] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">Cloud ERP</h2>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<!-- Global Search -->
+<div class="hidden md:flex relative max-w-xs w-full">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-[20px]">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100 dark:bg-slate-800 border-none rounded-lg text-sm w-full focus:ring-2 focus:ring-primary/50 text-slate-900 dark:text-slate-100 placeholder-slate-500" placeholder="Search invoices, customers..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="flex size-10 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-slate-50 dark:bg-slate-800 text-[#0d131b] dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="flex size-10 cursor-pointer items-center justify-center overflow-hidden rounded-lg bg-slate-50 dark:bg-slate-800 text-[#0d131b] dark:text-white hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 ring-2 ring-white dark:ring-slate-800 shadow-sm" data-alt="User profile avatar showing a smiling professional" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCtggTQwik56C_a4a5EVi8KPVIEoCTSWCOZsGddNqniIiXGuVJMI1Uwy7JJCuZIZyO6JMXw-40rZOhpnWkfYN7Y3-7VT8vRodiQB8H3g5mPKPSsQuQpTn5YBQ9MELhB9T8Na8UZow9Gz7JAMWgop39TAB6FYzNHKK4VkY8A3XJ2uh98khXfgsnMfvt5lIx-cS77SiRIk94oNavVGFMWDt38r-lNfNLF8LSLRGmD_erUm5Ywf1bynbRf_oh7VpbE3TNTsx6NMKd4fw");'></div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar (Collapsed for cleaner desktop view focused on data) -->
+<aside class="hidden lg:flex w-64 flex-col border-r border-[#e7ecf3] dark:border-slate-700 bg-white dark:bg-slate-900 overflow-y-auto">
+<nav class="flex flex-col gap-1 p-4">
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="/erp_dashboard_1.html">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">receipt_long</span>
+<span class="text-sm font-medium">Invoices</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 bg-primary/10 text-primary font-semibold" href="#">
+<span class="material-symbols-outlined text-[20px] fill-1">account_balance_wallet</span>
+<span class="text-sm">Outstanding</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">group</span>
+<span class="text-sm font-medium">Customers</span>
+</a>
+<a class="flex items-center gap-3 rounded-lg px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors" href="/trial_balance_report.html">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+</nav>
+</aside>
+<!-- Scrollable Content Area -->
+<main class="flex-1 flex flex-col overflow-y-auto custom-scrollbar bg-background-light dark:bg-background-dark p-6 md:p-8">
+<div class="mx-auto w-full max-w-[1280px] flex flex-col gap-6">
+<!-- Breadcrumbs & Context Header -->
+<div class="flex flex-col gap-4">
+<div class="flex items-center text-sm text-slate-500 dark:text-slate-400">
+<a class="hover:text-primary transition-colors" href="/erp_dashboard_1.html">Dashboard</a>
+<span class="mx-2">/</span>
+<a class="hover:text-primary transition-colors" href="#">Accounts Receivable</a>
+<span class="mx-2">/</span>
+<span class="text-slate-900 dark:text-white font-medium">Customer Outstanding</span>
+</div>
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-3xl font-bold text-[#0d131b] dark:text-white tracking-tight">Customer-wise Outstanding</h1>
+<p class="text-slate-500 dark:text-slate-400 mt-1">Track pending payments, monitor aging buckets, and manage collections.</p>
+</div>
+<!-- Company Context Switcher -->
+<div class="flex flex-col gap-1 min-w-[280px]">
+<label class="text-xs font-semibold uppercase text-slate-500 dark:text-slate-400 tracking-wider">Company Context</label>
+<div class="relative">
+<select class="appearance-none w-full bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white rounded-lg py-2.5 pl-4 pr-10 focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary cursor-pointer text-sm font-medium shadow-sm">
+<option value="1">Acme Corp Global (GST: 29AA...)</option>
+<option value="2">Acme South Pvt Ltd</option>
+<option value="3">Acme Logistics Div</option>
+</select>
+<span class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none material-symbols-outlined">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Total Outstanding</p>
+<span class="bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-xs px-2 py-1 rounded-full font-bold">+5.2%</span>
+</div>
+<p class="text-[#0d131b] dark:text-white text-3xl font-bold tracking-tight">₹ 12,45,000</p>
+<p class="text-xs text-slate-400">vs last month</p>
+</div>
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Critical Overdue (&gt;90 days)</p>
+<span class="bg-red-50 dark:bg-red-900/20 text-red-600 dark:text-red-400 text-xs px-2 py-1 rounded-full font-bold">+12%</span>
+</div>
+<p class="text-[#0d131b] dark:text-white text-3xl font-bold tracking-tight">₹ 3,20,000</p>
+<div class="w-full bg-slate-100 dark:bg-slate-700 h-1.5 rounded-full mt-1">
+<div class="bg-red-500 h-1.5 rounded-full" style="width: 25%"></div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm flex flex-col gap-2">
+<div class="flex items-center justify-between">
+<p class="text-slate-500 dark:text-slate-400 text-sm font-medium">Avg Collection Period</p>
+<span class="bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 text-xs px-2 py-1 rounded-full font-bold">-2 days</span>
+</div>
+<p class="text-[#0d131b] dark:text-white text-3xl font-bold tracking-tight">42 Days</p>
+<p class="text-xs text-slate-400">Target: 30 days</p>
+</div>
+</div>
+<!-- Filters & Actions Toolbar -->
+<div class="flex flex-col lg:flex-row gap-4 justify-between items-start lg:items-center bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+<div class="flex flex-wrap items-center gap-3 w-full lg:w-auto">
+<!-- Search -->
+<div class="relative w-full lg:w-64">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-[18px]">search</span>
+<input class="pl-9 pr-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm w-full focus:ring-1 focus:ring-primary focus:border-primary dark:text-white" placeholder="Filter by customer..." type="text"/>
+</div>
+<!-- Aging Bucket -->
+<div class="relative w-full lg:w-48">
+<select class="appearance-none w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg py-2 pl-3 pr-8 text-sm text-slate-700 dark:text-slate-300 focus:ring-1 focus:ring-primary focus:border-primary">
+<option>All Aging Buckets</option>
+<option>0-30 Days</option>
+<option>31-60 Days</option>
+<option>61-90 Days</option>
+<option>90+ Days</option>
+</select>
+<span class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-500 pointer-events-none material-symbols-outlined text-[18px]">expand_more</span>
+</div>
+<!-- Date Range Button -->
+<button class="flex items-center gap-2 px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition-colors w-full lg:w-auto justify-center">
+<span class="material-symbols-outlined text-[18px]">calendar_today</span>
+<span>Due Date Range</span>
+</button>
+</div>
+<div class="flex items-center gap-3 w-full lg:w-auto justify-end">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-medium text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                                Export
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-blue-600 text-white rounded-lg text-sm font-medium transition-colors shadow-sm shadow-blue-200 dark:shadow-none">
+<span class="material-symbols-outlined text-[18px]">send</span>
+                                Send Reminders
+                            </button>
+</div>
+</div>
+<!-- Data Table -->
+<div class="bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-xl overflow-hidden shadow-sm">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead class="bg-slate-50 dark:bg-slate-900 border-b border-slate-200 dark:border-slate-700">
+<tr>
+<th class="p-4 w-10">
+<input class="rounded border-slate-300 text-primary focus:ring-primary bg-white dark:bg-slate-800" type="checkbox"/>
+</th>
+<th class="p-4 font-semibold text-slate-600 dark:text-slate-400">Customer Name</th>
+<th class="p-4 font-semibold text-slate-600 dark:text-slate-400">Invoice #</th>
+<th class="p-4 font-semibold text-slate-600 dark:text-slate-400">Due Date</th>
+<th class="p-4 font-semibold text-slate-600 dark:text-slate-400">Age</th>
+<th class="p-4 font-semibold text-slate-600 dark:text-slate-400 text-right">Total Amount</th>
+<th class="p-4 font-semibold text-slate-600 dark:text-slate-400 text-right">Balance Due</th>
+<th class="p-4 font-semibold text-slate-600 dark:text-slate-400 text-center w-24">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-700">
+<!-- Row 1: High Risk -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="p-4">
+<input class="rounded border-slate-300 text-primary focus:ring-primary bg-white dark:bg-slate-800" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors cursor-pointer">TechSol Private Ltd</span>
+<span class="text-xs text-slate-400">GST: 29AAECT...</span>
+</div>
+</td>
+<td class="p-4 text-slate-600 dark:text-slate-300 font-medium font-mono text-xs">INV-2023-001</td>
+<td class="p-4 text-slate-600 dark:text-slate-400">Oct 12, 2023</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300">
+                                                125 Days
+                                            </span>
+</td>
+<td class="p-4 text-right text-slate-500 dark:text-slate-400 tabular-nums">₹ 1,50,000</td>
+<td class="p-4 text-right font-bold text-slate-900 dark:text-white tabular-nums">₹ 1,50,000</td>
+<td class="p-4">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded transition-colors" title="Send Reminder">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded transition-colors" title="View Details">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Medium Risk -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="p-4">
+<input class="rounded border-slate-300 text-primary focus:ring-primary bg-white dark:bg-slate-800" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors cursor-pointer">Alpha Constructions</span>
+<span class="text-xs text-slate-400">GST: 33BBD...</span>
+</div>
+</td>
+<td class="p-4 text-slate-600 dark:text-slate-300 font-medium font-mono text-xs">INV-2023-042</td>
+<td class="p-4 text-slate-600 dark:text-slate-400">Dec 01, 2023</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
+                                                58 Days
+                                            </span>
+</td>
+<td class="p-4 text-right text-slate-500 dark:text-slate-400 tabular-nums">₹ 75,400</td>
+<td class="p-4 text-right font-bold text-slate-900 dark:text-white tabular-nums">₹ 25,400</td>
+<td class="p-4">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded transition-colors" title="Send Reminder">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded transition-colors" title="View Details">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3: Low Risk -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="p-4">
+<input class="rounded border-slate-300 text-primary focus:ring-primary bg-white dark:bg-slate-800" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors cursor-pointer">Global Logistics Inc</span>
+<span class="text-xs text-slate-400">GST: 19AAX...</span>
+</div>
+</td>
+<td class="p-4 text-slate-600 dark:text-slate-300 font-medium font-mono text-xs">INV-2024-005</td>
+<td class="p-4 text-slate-600 dark:text-slate-400">Jan 15, 2024</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-700 dark:text-slate-300">
+                                                12 Days
+                                            </span>
+</td>
+<td class="p-4 text-right text-slate-500 dark:text-slate-400 tabular-nums">₹ 12,000</td>
+<td class="p-4 text-right font-bold text-slate-900 dark:text-white tabular-nums">₹ 12,000</td>
+<td class="p-4">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded transition-colors" title="Send Reminder">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded transition-colors" title="View Details">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4: High Risk -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="p-4">
+<input class="rounded border-slate-300 text-primary focus:ring-primary bg-white dark:bg-slate-800" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors cursor-pointer">Apex Retailers</span>
+<span class="text-xs text-slate-400">GST: 07AAG...</span>
+</div>
+</td>
+<td class="p-4 text-slate-600 dark:text-slate-300 font-medium font-mono text-xs">INV-2023-019</td>
+<td class="p-4 text-slate-600 dark:text-slate-400">Nov 10, 2023</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-300">
+                                                92 Days
+                                            </span>
+</td>
+<td class="p-4 text-right text-slate-500 dark:text-slate-400 tabular-nums">₹ 45,000</td>
+<td class="p-4 text-right font-bold text-slate-900 dark:text-white tabular-nums">₹ 45,000</td>
+<td class="p-4">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded transition-colors" title="Send Reminder">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded transition-colors" title="View Details">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5: Medium Risk -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="p-4">
+<input class="rounded border-slate-300 text-primary focus:ring-primary bg-white dark:bg-slate-800" type="checkbox"/>
+</td>
+<td class="p-4">
+<div class="flex flex-col">
+<span class="font-medium text-slate-900 dark:text-white group-hover:text-primary transition-colors cursor-pointer">Modern Solutions</span>
+<span class="text-xs text-slate-400">GST: 27AAC...</span>
+</div>
+</td>
+<td class="p-4 text-slate-600 dark:text-slate-300 font-medium font-mono text-xs">INV-2023-055</td>
+<td class="p-4 text-slate-600 dark:text-slate-400">Dec 20, 2023</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">
+                                                39 Days
+                                            </span>
+</td>
+<td class="p-4 text-right text-slate-500 dark:text-slate-400 tabular-nums">₹ 22,150</td>
+<td class="p-4 text-right font-bold text-slate-900 dark:text-white tabular-nums">₹ 22,150</td>
+<td class="p-4">
+<div class="flex items-center justify-center gap-2">
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded transition-colors" title="Send Reminder">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+</button>
+<button class="p-1.5 text-slate-400 hover:text-primary hover:bg-primary/10 rounded transition-colors" title="View Details">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination Footer -->
+<div class="flex flex-col sm:flex-row items-center justify-between p-4 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 gap-4">
+<p class="text-sm text-slate-500 dark:text-slate-400">
+                                Showing <span class="font-medium">1</span> to <span class="font-medium">5</span> of <span class="font-medium">124</span> results
+                            </p>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1 text-sm text-slate-500 disabled:opacity-50 border border-slate-200 dark:border-slate-700 rounded bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700">Previous</button>
+<button class="px-3 py-1 text-sm bg-primary text-white rounded hover:bg-blue-600">1</button>
+<button class="px-3 py-1 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded">2</button>
+<button class="px-3 py-1 text-sm text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 rounded">3</button>
+<span class="text-slate-400">...</span>
+<button class="px-3 py-1 text-sm text-slate-500 border border-slate-200 dark:border-slate-700 rounded bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

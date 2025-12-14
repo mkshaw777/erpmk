@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Stock Adjustment - ERP System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white overflow-x-hidden min-h-screen flex flex-col">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-slate-900 dark:text-white">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined !text-3xl">inventory_2</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-tight">Nexus ERP</h2>
+</div>
+<label class="flex flex-col min-w-40 !h-10 max-w-64 hidden md:flex">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 overflow-hidden">
+<div class="text-slate-500 dark:text-slate-400 flex items-center justify-center pl-3 pr-1">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-transparent h-full placeholder:text-slate-400 px-2 text-sm font-normal leading-normal" placeholder="Search modules..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-8 items-center">
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary text-sm font-medium leading-normal transition-colors" href="/erp_dashboard_1.html">Dashboard</a>
+<a class="text-primary text-sm font-bold leading-normal" href="/stock_summary_report.html">Inventory</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary text-sm font-medium leading-normal transition-colors" href="/sales_invoice_1.html">Sales</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary text-sm font-medium leading-normal transition-colors" href="/purchase_invoice_1.html">Purchases</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Finance</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary text-sm font-medium leading-normal transition-colors" href="/trial_balance_report.html">Reports</a>
+</nav>
+<div class="flex gap-2 items-center">
+<button class="flex items-center justify-center rounded-full size-10 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="flex items-center justify-center rounded-full size-10 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 ml-2 border border-slate-200 dark:border-slate-700" data-alt="User profile avatar showing a professional looking person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDjduRFxcsUvZYcXH9CgazDik6dyobAYFbcd_V9IPn5AVpbMIAM14dYFqKzAxAV9mmAp6SEl2hsrREZKlWWZqd2pw4BONI-IKXs3R9xU0yU8xFw0aZjpybCT7hW1Jt1sdddZQ7laE86J9MQvWer3wy6tY0T-QAZL6jeq0v3mcPX0ayACiIGWxNMroFxBJd0931iQg5UMhJUpeZ5fAiz_mhlby-OBWtkMDz6sFqaGk5jtLlBHQGnC8kbhOonrSWepxgeeodgxkRWIQ");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<main class="flex-1 flex justify-center py-8 px-4 sm:px-6 lg:px-8">
+<div class="w-full max-w-[1200px] flex flex-col gap-6">
+<!-- Page Heading & Actions -->
+<div class="flex flex-wrap justify-between items-end gap-4 border-b border-slate-200 dark:border-slate-700 pb-6">
+<div class="flex min-w-72 flex-col gap-2">
+<div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 text-sm font-medium mb-1">
+<span>Inventory</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span>Adjustments</span>
+</div>
+<h1 class="text-slate-900 dark:text-white text-3xl font-bold leading-tight tracking-tight">Stock Adjustment</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal max-w-2xl">Create manual adjustments for inventory discrepancies, damages, or write-offs across your warehouses.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 text-sm font-semibold hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors shadow-sm gap-2">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span>View History</span>
+</button>
+<button class="flex items-center justify-center rounded-lg h-10 px-6 bg-primary text-white text-sm font-semibold hover:bg-blue-600 transition-colors shadow-sm gap-2">
+<span class="material-symbols-outlined text-[20px]">save</span>
+<span>Save Adjustment</span>
+</button>
+</div>
+</div>
+<!-- Context Form (Master) -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">domain</span>
+                    Adjustment Context
+                </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Company Select -->
+<label class="flex flex-col gap-1.5">
+<span class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Company</span>
+<div class="relative">
+<select class="form-select w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white h-11 text-sm focus:border-primary focus:ring-primary shadow-sm">
+<option>Acme Corp International</option>
+<option>Acme Logistics Ltd</option>
+<option>Acme Retail Services</option>
+</select>
+</div>
+</label>
+<!-- Warehouse Select -->
+<label class="flex flex-col gap-1.5">
+<span class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Warehouse</span>
+<div class="relative">
+<select class="form-select w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white h-11 text-sm focus:border-primary focus:ring-primary shadow-sm">
+<option>Main Distribution Center (NY)</option>
+<option>West Coast Hub (LA)</option>
+<option>Europe Central (Berlin)</option>
+</select>
+</div>
+</label>
+<!-- Adjustment Date -->
+<label class="flex flex-col gap-1.5">
+<span class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Adjustment Date</span>
+<div class="relative">
+<input class="form-input w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white h-11 text-sm focus:border-primary focus:ring-primary shadow-sm px-3" type="date" value="2023-10-27"/>
+</div>
+</label>
+<!-- Reference Number -->
+<label class="flex flex-col gap-1.5">
+<span class="text-slate-700 dark:text-slate-300 text-sm font-semibold">Reference No.</span>
+<div class="relative flex items-center">
+<input class="form-input w-full rounded-lg border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 text-slate-500 dark:text-slate-400 h-11 text-sm focus:border-primary focus:ring-primary shadow-sm px-3" readonly="" type="text" value="ADJ-2023-10-0042"/>
+<span class="material-symbols-outlined absolute right-3 text-slate-400 text-[18px]">lock</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Data Grid (Details) -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col overflow-hidden min-h-[400px]">
+<!-- Table Toolbar -->
+<div class="p-4 border-b border-slate-200 dark:border-slate-700 flex flex-wrap gap-4 items-center justify-between bg-slate-50 dark:bg-slate-800/50">
+<div class="flex items-center gap-3 flex-1 min-w-[280px] max-w-lg">
+<div class="relative flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">add_circle</span>
+<input class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-sm focus:ring-2 focus:ring-primary/20 focus:border-primary transition-shadow" placeholder="Scan SKU or Search Item to add..." type="text"/>
+</div>
+<button class="bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-200 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors shadow-sm whitespace-nowrap">
+                            Browse Catalog
+                        </button>
+</div>
+<div class="flex items-center gap-4 text-sm text-slate-500 dark:text-slate-400">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-orange-400"></span>
+<span>Low Stock</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-red-500"></span>
+<span>Negative Impact</span>
+</div>
+</div>
+</div>
+<!-- Table Container -->
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 dark:bg-slate-800/80 border-b border-slate-200 dark:border-slate-700">
+<th class="py-3 px-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 min-w-[140px]">Item Code</th>
+<th class="py-3 px-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 min-w-[200px]">Item Name</th>
+<th class="py-3 px-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-right w-[100px]">Current</th>
+<th class="py-3 px-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-center w-[140px]">Adjust (+/-)</th>
+<th class="py-3 px-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 text-right w-[100px]">New Qty</th>
+<th class="py-3 px-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 w-[180px]">Reason Code</th>
+<th class="py-3 px-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 w-[200px]">Remarks</th>
+<th class="py-3 px-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 w-[60px] text-center">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-700 text-sm">
+<!-- Row 1 -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="py-3 px-4 align-middle">
+<span class="font-mono text-slate-700 dark:text-slate-300 font-medium">SKU-101-WM</span>
+</td>
+<td class="py-3 px-4 align-middle">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-white font-medium">Wireless Optical Mouse</span>
+<span class="text-xs text-slate-500">Logitech / Peripherals</span>
+</div>
+</td>
+<td class="py-3 px-4 align-middle text-right text-slate-600 dark:text-slate-400">50</td>
+<td class="py-3 px-4 align-middle">
+<div class="flex items-center justify-center">
+<input class="w-24 text-center rounded-md border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 py-1.5 text-sm font-semibold text-red-600 focus:ring-primary focus:border-primary" type="number" value="-2"/>
+</div>
+</td>
+<td class="py-3 px-4 align-middle text-right font-bold text-slate-900 dark:text-white bg-slate-50/50 dark:bg-slate-800/20">48</td>
+<td class="py-3 px-4 align-middle">
+<select class="w-full rounded-md border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 py-1.5 text-sm focus:ring-primary focus:border-primary text-slate-700 dark:text-slate-300">
+<option>Damaged</option>
+<option>Expired</option>
+<option>Theft/Loss</option>
+<option>Stocktake Found</option>
+</select>
+</td>
+<td class="py-3 px-4 align-middle">
+<input class="w-full rounded-md border-transparent bg-transparent hover:bg-white focus:bg-white dark:hover:bg-slate-800 dark:focus:bg-slate-800 border hover:border-slate-300 focus:border-primary py-1.5 px-2 text-sm transition-colors" placeholder="Optional notes" type="text" value="Box crushed in transit"/>
+</td>
+<td class="py-3 px-4 align-middle text-center">
+<button class="text-slate-400 hover:text-red-500 p-1 rounded hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="py-3 px-4 align-middle">
+<span class="font-mono text-slate-700 dark:text-slate-300 font-medium">SKU-205-MK</span>
+</td>
+<td class="py-3 px-4 align-middle">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-white font-medium">Mechanical Keyboard RGB</span>
+<span class="text-xs text-slate-500">Keychron / Peripherals</span>
+</div>
+</td>
+<td class="py-3 px-4 align-middle text-right text-slate-600 dark:text-slate-400">12</td>
+<td class="py-3 px-4 align-middle">
+<div class="flex items-center justify-center">
+<input class="w-24 text-center rounded-md border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 py-1.5 text-sm font-semibold text-green-600 focus:ring-primary focus:border-primary" type="number" value="5"/>
+</div>
+</td>
+<td class="py-3 px-4 align-middle text-right font-bold text-slate-900 dark:text-white bg-slate-50/50 dark:bg-slate-800/20">17</td>
+<td class="py-3 px-4 align-middle">
+<select class="w-full rounded-md border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 py-1.5 text-sm focus:ring-primary focus:border-primary text-slate-700 dark:text-slate-300">
+<option>Stocktake Found</option>
+<option>Damaged</option>
+<option>Return</option>
+</select>
+</td>
+<td class="py-3 px-4 align-middle">
+<input class="w-full rounded-md border-transparent bg-transparent hover:bg-white focus:bg-white dark:hover:bg-slate-800 dark:focus:bg-slate-800 border hover:border-slate-300 focus:border-primary py-1.5 px-2 text-sm transition-colors" placeholder="Optional notes" type="text" value="Misplaced in zone B"/>
+</td>
+<td class="py-3 px-4 align-middle text-center">
+<button class="text-slate-400 hover:text-red-500 p-1 rounded hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 (Focus/Active state example) -->
+<tr class="group bg-blue-50/30 dark:bg-blue-900/10 border-l-2 border-l-primary">
+<td class="py-3 px-4 align-middle">
+<span class="font-mono text-slate-700 dark:text-slate-300 font-medium">SKU-310-CB</span>
+</td>
+<td class="py-3 px-4 align-middle">
+<div class="flex flex-col">
+<span class="text-slate-900 dark:text-white font-medium">USB-C Braided Cable 2m</span>
+<span class="text-xs text-slate-500">Anker / Accessories</span>
+</div>
+</td>
+<td class="py-3 px-4 align-middle text-right text-slate-600 dark:text-slate-400">100</td>
+<td class="py-3 px-4 align-middle">
+<div class="flex items-center justify-center">
+<input class="w-24 text-center rounded-md border-primary ring-1 ring-primary/20 bg-white dark:bg-slate-800 py-1.5 text-sm font-semibold text-red-600 shadow-sm" type="number" value="-10"/>
+</div>
+</td>
+<td class="py-3 px-4 align-middle text-right font-bold text-slate-900 dark:text-white bg-slate-50/50 dark:bg-slate-800/20">90</td>
+<td class="py-3 px-4 align-middle">
+<select class="w-full rounded-md border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 py-1.5 text-sm focus:ring-primary focus:border-primary text-slate-700 dark:text-slate-300">
+<option>Expired</option>
+<option>Damaged</option>
+<option>Obsolete</option>
+</select>
+</td>
+<td class="py-3 px-4 align-middle">
+<input class="w-full rounded-md bg-white border border-slate-300 dark:border-slate-600 dark:bg-slate-800 py-1.5 px-2 text-sm transition-colors" placeholder="Optional notes" type="text" value=""/>
+</td>
+<td class="py-3 px-4 align-middle text-center">
+<button class="text-slate-400 hover:text-red-500 p-1 rounded hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Empty Row Placeholder (User adding data) -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors opacity-60">
+<td class="py-3 px-4 align-middle border-l-2 border-l-transparent">
+<div class="h-5 w-24 bg-slate-100 dark:bg-slate-700 rounded animate-pulse"></div>
+</td>
+<td class="py-3 px-4 align-middle">
+<div class="h-5 w-48 bg-slate-100 dark:bg-slate-700 rounded animate-pulse"></div>
+</td>
+<td class="py-3 px-4 align-middle text-right">
+<div class="h-5 w-8 bg-slate-100 dark:bg-slate-700 rounded animate-pulse ml-auto"></div>
+</td>
+<td class="py-3 px-4 align-middle text-center"></td>
+<td class="py-3 px-4 align-middle"></td>
+<td class="py-3 px-4 align-middle"></td>
+<td class="py-3 px-4 align-middle"></td>
+<td class="py-3 px-4 align-middle text-center"></td>
+</tr>
+</tbody>
+<tfoot class="bg-slate-50 dark:bg-slate-800/80 border-t border-slate-200 dark:border-slate-700">
+<tr>
+<td class="py-3 px-4 text-sm font-semibold text-slate-600 dark:text-slate-400 text-right" colspan="3">Total Impact:</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-100 text-red-800 dark:bg-red-900/30 dark:text-red-300">
+                                        -7 Items
+                                    </span>
+</td>
+<td class="py-3 px-4 text-xs text-slate-500 italic" colspan="4">
+                                    * Pending validation. Stock levels will update immediately upon save.
+                                </td>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+<!-- Recent History / Audit Log -->
+<div class="mt-4">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-slate-900 dark:text-white text-lg font-bold">Recent Activity</h3>
+<a class="text-primary text-sm font-medium hover:underline" href="#">View All Logs</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<!-- Log Item 1 -->
+<div class="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3">
+<div class="mt-1 size-8 rounded-full bg-green-100 dark:bg-green-900/30 text-green-600 dark:text-green-400 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm font-semibold text-slate-900 dark:text-white truncate">ADJ-2023-10-0041</p>
+<span class="text-xs text-slate-500">2h ago</span>
+</div>
+<p class="text-xs text-slate-500 mt-0.5">Approved by Sarah Jenkins</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">Main Warehouse</span>
+<span class="text-xs text-slate-500">+15 Items Adjusted</span>
+</div>
+</div>
+</div>
+<!-- Log Item 2 -->
+<div class="p-4 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-3">
+<div class="mt-1 size-8 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[18px]">draft</span>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-start">
+<p class="text-sm font-semibold text-slate-900 dark:text-white truncate">ADJ-2023-10-0040 (Draft)</p>
+<span class="text-xs text-slate-500">Yesterday</span>
+</div>
+<p class="text-xs text-slate-500 mt-0.5">Created by You</p>
+<div class="mt-2 flex items-center gap-2">
+<span class="text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">West Coast Hub</span>
+<span class="text-xs text-slate-500">Pending Review</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

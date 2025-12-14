@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ERP Item Master</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Noto+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e293b",
+                        "border-light": "#e7ecf3",
+                        "border-dark": "#334155",
+                        "text-main": "#0d131b",
+                        "text-muted": "#4c6c9a",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "body": ["Noto Sans", "sans-serif"],
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for dense data views */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #475569;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .icon-fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-main dark:text-gray-100 font-display transition-colors duration-200 overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Side Navigation -->
+<aside class="flex flex-col w-64 bg-surface-light dark:bg-surface-dark border-r border-border-light dark:border-border-dark shrink-0 transition-colors duration-200">
+<div class="p-6 pb-2">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 shadow-sm border border-gray-100 dark:border-gray-600" data-alt="Abstract geometric logo shape in blue" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAzsampSWVTYSUR1sqsvWmm0gFhCMDjMUZ8XJpm_PJKpe6RR9Im6jAFs77x2hwSBfUkdxlzKG8VVSp-EXHPa0hfhzTYSPfj9I-GWkrf2ENsAIcno_eisDJNL03WWRHeIvsiZ9yFxDFdH1E8lJU_cq_io_2zlxHBO-2g5sWiaeIrJhCkzksmhAw_KKg_CmZ4U132V4aqugSwOMEufG6XmNLXU8m4SwkbJ97OdK2VAisYVV2Cu0oDbjPGtxU0c28fxEMrd1XVPAmVWw");'></div>
+<div class="flex flex-col">
+<h1 class="text-text-main dark:text-white text-base font-bold leading-normal">ERP System</h1>
+<p class="text-text-muted dark:text-gray-400 text-xs font-normal leading-normal">Multi-Company Edition</p>
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1 px-4 py-4 flex-1 overflow-y-auto">
+<p class="px-3 text-xs font-semibold text-text-muted dark:text-gray-500 uppercase tracking-wider mb-2">Modules</p>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group" href="/erp_dashboard_1.html">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400 group-hover:text-primary transition-colors">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group" href="/sales_invoice_1.html">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400 group-hover:text-primary transition-colors">point_of_sale</span>
+<span class="text-sm font-medium">Sales</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group" href="/purchase_invoice_1.html">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400 group-hover:text-primary transition-colors">shopping_bag</span>
+<span class="text-sm font-medium">Purchases</span>
+</a>
+<!-- Active State -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 dark:bg-primary/20 text-primary transition-colors" href="/stock_summary_report.html">
+<span class="material-symbols-outlined icon-fill">inventory_2</span>
+<span class="text-sm font-bold">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group" href="/ledger_accounts_management.html">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400 group-hover:text-primary transition-colors">account_balance</span>
+<span class="text-sm font-medium">Accounting</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-main dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors group" href="/trial_balance_report.html">
+<span class="material-symbols-outlined text-gray-500 dark:text-gray-400 group-hover:text-primary transition-colors">bar_chart</span>
+<span class="text-sm font-medium">Reports</span>
+</a>
+</div>
+<div class="p-4 border-t border-border-light dark:border-border-dark">
+<button class="flex w-full items-center gap-3 px-3 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8" data-alt="User avatar profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAwkjiwUVsywxGLLMjcSt5x5P-dZhxQhejQNq1_wW-XhZWunsN2hhCcGGpNnvsrDLGuXIJ0Q1Lyfyt_0Oauw5-nt74T4gF2F16wfTTgjNhiLbdhdLgdDBTj-hq0Ja9Opo_5Qi0_Fdz2hwSy9LyZ9vKOQqfnYo4zb3EcRY7UN6szgX2PkOKC1pYULrUsHp_DBWZwv6_mSzzXYfmYBOPstquoYXFa6PSyjYt_386Bba-TQAR74s2Y7nPs3O-YkF4rTUyzL9zAQV4fIg");'></div>
+<div class="flex flex-col items-start overflow-hidden">
+<p class="text-sm font-medium text-text-main dark:text-gray-200 truncate w-full">Jane Doe</p>
+<p class="text-xs text-text-muted dark:text-gray-400 truncate w-full">Admin</p>
+</div>
+</button>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<div class="flex flex-col flex-1 h-full min-w-0 overflow-hidden">
+<!-- Top Header -->
+<header class="flex items-center justify-between gap-4 px-6 py-3 bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark shrink-0 z-20">
+<div class="flex items-center gap-4 flex-1">
+<button class="text-gray-500 dark:text-gray-400 hover:text-text-main dark:hover:text-white lg:hidden">
+<span class="material-symbols-outlined">menu</span>
+</button>
+<!-- Search Bar -->
+<label class="hidden md:flex relative w-full max-w-md">
+<div class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-text-muted dark:text-gray-500">
+<span class="material-symbols-outlined" style="font-size: 20px;">search</span>
+</div>
+<input class="block w-full rounded-lg border-none bg-gray-100 dark:bg-gray-800 py-2 pl-10 pr-3 text-sm text-text-main dark:text-gray-200 placeholder:text-text-muted dark:placeholder:text-gray-500 focus:ring-2 focus:ring-primary focus:bg-white dark:focus:bg-gray-700 transition-all" placeholder="Search items, SKUs, or barcodes..." type="text"/>
+</label>
+</div>
+<div class="flex items-center gap-3">
+<div class="hidden md:flex items-center gap-1 bg-gray-100 dark:bg-gray-800 p-1 rounded-lg">
+<button class="px-3 py-1 text-xs font-semibold rounded bg-white dark:bg-gray-700 text-text-main dark:text-white shadow-sm border border-gray-200 dark:border-gray-600">TechSolutions Pvt Ltd</button>
+<button class="px-3 py-1 text-xs font-medium rounded text-text-muted dark:text-gray-400 hover:text-primary transition-colors">Global Corp LLC</button>
+</div>
+<button class="bg-primary hover:bg-blue-600 text-white text-xs font-bold py-2 px-3 rounded-lg flex items-center gap-2 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 18px;">domain</span>
+<span class="hidden sm:inline">Switch Company</span>
+</button>
+<button class="text-text-muted dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors p-1.5">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-text-muted dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors p-1.5">
+<span class="material-symbols-outlined">settings</span>
+</button>
+<button class="text-text-muted dark:text-gray-400 hover:text-primary dark:hover:text-primary transition-colors p-1.5">
+<span class="material-symbols-outlined">help</span>
+</button>
+</div>
+</header>
+<!-- Scrollable Page Content -->
+<main class="flex flex-col flex-1 overflow-hidden bg-background-light dark:bg-background-dark relative">
+<!-- Page Header Area -->
+<div class="px-6 pt-5 pb-2 shrink-0">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="flex mb-3">
+<ol class="inline-flex items-center space-x-1 md:space-x-2 rtl:space-x-reverse">
+<li class="inline-flex items-center">
+<a class="inline-flex items-center text-xs font-medium text-text-muted dark:text-gray-400 hover:text-primary dark:hover:text-primary" href="#">
+                                    Home
+                                </a>
+</li>
+<li>
+<div class="flex items-center">
+<span class="material-symbols-outlined text-gray-400 text-sm">chevron_right</span>
+<a class="ms-1 text-xs font-medium text-text-muted dark:text-gray-400 hover:text-primary dark:hover:text-primary md:ms-2" href="/stock_summary_report.html">Inventory</a>
+</div>
+</li>
+<li aria-current="page">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-gray-400 text-sm">chevron_right</span>
+<span class="ms-1 text-xs font-medium text-text-main dark:text-gray-200 md:ms-2">Item Master</span>
+</div>
+</li>
+</ol>
+</nav>
+<!-- Title & Main Actions -->
+<div class="flex flex-wrap justify-between items-end gap-4 mb-4">
+<div>
+<h2 class="text-2xl font-bold tracking-tight text-text-main dark:text-white">Item Master</h2>
+<p class="text-sm text-text-muted dark:text-gray-400 mt-1">Manage products, services, and inventory tracking details.</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-border-light dark:border-border-dark rounded-lg text-sm font-medium text-text-main dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 20px;">download</span>
+                                Export
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-gray-800 border border-border-light dark:border-border-dark rounded-lg text-sm font-medium text-text-main dark:text-white hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 20px;">upload</span>
+                                Import
+                            </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-blue-600 rounded-lg text-sm font-bold text-white transition-colors shadow-sm">
+<span class="material-symbols-outlined" style="font-size: 20px;">add</span>
+                                Add New Item
+                            </button>
+</div>
+</div>
+</div>
+<!-- Master-Detail Layout Wrapper -->
+<div class="flex flex-1 gap-6 px-6 pb-6 overflow-hidden">
+<!-- Left Panel: Data Grid (List View) -->
+<div class="flex flex-col flex-1 bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-border-light dark:border-border-dark overflow-hidden">
+<!-- Toolbar inside Card -->
+<div class="flex items-center justify-between p-3 border-b border-border-light dark:border-border-dark bg-gray-50/50 dark:bg-gray-800/50">
+<div class="flex items-center gap-2">
+<button class="p-2 text-text-muted dark:text-gray-400 hover:text-text-main dark:hover:text-white rounded hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" title="Filter">
+<span class="material-symbols-outlined" style="font-size: 20px;">filter_list</span>
+</button>
+<button class="p-2 text-text-muted dark:text-gray-400 hover:text-text-main dark:hover:text-white rounded hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors" title="Refresh">
+<span class="material-symbols-outlined" style="font-size: 20px;">refresh</span>
+</button>
+<div class="h-4 w-px bg-gray-300 dark:bg-gray-600 mx-1"></div>
+<span class="text-xs font-medium text-text-muted dark:text-gray-400">Showing 1-24 of 1,240 items</span>
+</div>
+<div class="flex gap-2">
+<select class="form-select block w-full pl-3 pr-10 py-1.5 text-xs border-gray-300 dark:border-gray-600 focus:outline-none focus:ring-primary focus:border-primary sm:text-xs rounded bg-white dark:bg-gray-700 text-text-main dark:text-gray-200">
+<option>Active Items</option>
+<option>Inactive Items</option>
+<option>Low Stock</option>
+</select>
+</div>
+</div>
+<!-- Data Table -->
+<div class="flex-1 overflow-auto">
+<table class="min-w-full divide-y divide-border-light dark:divide-border-dark">
+<thead class="bg-gray-50 dark:bg-gray-800 sticky top-0 z-10">
+<tr>
+<th class="px-4 py-3 text-left text-xs font-medium text-text-muted dark:text-gray-400 uppercase tracking-wider w-10" scope="col">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-gray-700 dark:border-gray-600" type="checkbox"/>
+</th>
+<th class="px-4 py-3 text-left text-xs font-medium text-text-muted dark:text-gray-400 uppercase tracking-wider" scope="col">Item Name / SKU</th>
+<th class="px-4 py-3 text-left text-xs font-medium text-text-muted dark:text-gray-400 uppercase tracking-wider" scope="col">HSN/SAC</th>
+<th class="px-4 py-3 text-left text-xs font-medium text-text-muted dark:text-gray-400 uppercase tracking-wider" scope="col">Category</th>
+<th class="px-4 py-3 text-right text-xs font-medium text-text-muted dark:text-gray-400 uppercase tracking-wider" scope="col">Sales Price</th>
+<th class="px-4 py-3 text-right text-xs font-medium text-text-muted dark:text-gray-400 uppercase tracking-wider" scope="col">Stock</th>
+<th class="px-4 py-3 text-center text-xs font-medium text-text-muted dark:text-gray-400 uppercase tracking-wider" scope="col">Status</th>
+<th class="px-4 py-3 w-10" scope="col"></th>
+</tr>
+</thead>
+<tbody class="bg-surface-light dark:bg-surface-dark divide-y divide-border-light dark:divide-border-dark">
+<!-- Selected Row (Active Edit) -->
+<tr class="bg-primary/5 dark:bg-primary/10 border-l-4 border-l-primary transition-colors">
+<td class="px-4 py-3 whitespace-nowrap">
+<input checked="" class="rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-gray-700 dark:border-gray-600" type="checkbox"/>
+</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<div class="flex items-center">
+<div class="h-9 w-9 flex-shrink-0 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-gray-500">
+<span class="material-symbols-outlined" style="font-size: 20px;">mouse</span>
+</div>
+<div class="ml-3">
+<div class="text-sm font-semibold text-primary">Wireless Mouse M305</div>
+<div class="text-xs text-text-muted dark:text-gray-400">SKU: LOG-305-BLK</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-sm text-text-main dark:text-gray-300">84716060</td>
+<td class="px-4 py-3 whitespace-nowrap text-sm text-text-main dark:text-gray-300">Electronics</td>
+<td class="px-4 py-3 whitespace-nowrap text-sm text-right font-medium text-text-main dark:text-gray-200">$25.00</td>
+<td class="px-4 py-3 whitespace-nowrap text-sm text-right">
+<span class="text-emerald-600 dark:text-emerald-400 font-medium">142</span> <span class="text-xs text-gray-500">Pcs</span>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                                Active
+                                            </span>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-right text-sm font-medium">
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+<span class="material-symbols-outlined" style="font-size: 18px;">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Other Rows -->
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer group">
+<td class="px-4 py-3 whitespace-nowrap">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-gray-700 dark:border-gray-600" type="checkbox"/>
+</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<div class="flex items-center">
+<div class="h-9 w-9 flex-shrink-0 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-gray-500 bg-cover bg-center" data-alt="Product image of a mechanical keyboard" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDWm6arbiHPFr7wS7np0DBppb6Ihdx0yktPlvd7xkoYpaswq4EdLR5TjMY8dNeElP5xVGmMbEX5Qm3LF8iFUh8YuAArSkobhFKI7sjDqkmUC_eSnZiQRxfcduLige79vC5utM3-sLvvZJ28XZf9OrFfA3Hsu_Oe91KChwqPy0A4NIsuZubgQY7bSQdnKM03ejbHtdjDH1FONtvyrVSmVx8Xg-XdJhtN4TU-ZEhS6LPUawb2bUbCk-jxKm50xlQx0LII0M1SgYvuKQ');"></div>
+<div class="ml-3">
+<div class="text-sm font-medium text-text-main dark:text-gray-200 group-hover:text-primary transition-colors">Mechanical Keyboard K2</div>
+<div class="text-xs text-text-muted dark:text-gray-400">SKU: KCR-K2-RGB</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-sm text-text-main dark:text-gray-300">84716060</td>
+<td class="px-4 py-3 whitespace-nowrap text-sm text-text-main dark:text-gray-300">Electronics</td>
+<td class="px-4 py-3 whitespace-nowrap text-sm text-right font-medium text-text-main dark:text-gray-200">$89.00</td>
+<td class="px-4 py-3 whitespace-nowrap text-sm text-right">
+<span class="text-amber-600 dark:text-amber-400 font-medium">5</span> <span class="text-xs text-gray-500">Pcs</span>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-400">
+                                                Low Stock
+                                            </span>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-right text-sm font-medium">
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+<span class="material-symbols-outlined" style="font-size: 18px;">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer group">
+<td class="px-4 py-3 whitespace-nowrap">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-gray-700 dark:border-gray-600" type="checkbox"/>
+</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<div class="flex items-center">
+<div class="h-9 w-9 flex-shrink-0 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-gray-500">
+<span class="material-symbols-outlined" style="font-size: 20px;">cable</span>
+</div>
+<div class="ml-3">
+<div class="text-sm font-medium text-text-main dark:text-gray-200 group-hover:text-primary transition-colors">USB-C Cable 2m</div>
+<div class="text-xs text-text-muted dark:text-gray-400">SKU: ACC-USB-200</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-sm text-text-main dark:text-gray-300">85444299</td>
+<td class="px-4 py-3 whitespace-nowrap text-sm text-text-main dark:text-gray-300">Accessories</td>
+<td class="px-4 py-3 whitespace-nowrap text-sm text-right font-medium text-text-main dark:text-gray-200">$12.50</td>
+<td class="px-4 py-3 whitespace-nowrap text-sm text-right">
+<span class="text-emerald-600 dark:text-emerald-400 font-medium">500</span> <span class="text-xs text-gray-500">Pcs</span>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400">
+                                                Active
+                                            </span>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-right text-sm font-medium">
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+<span class="material-symbols-outlined" style="font-size: 18px;">more_vert</span>
+</button>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors cursor-pointer group">
+<td class="px-4 py-3 whitespace-nowrap">
+<input class="rounded border-gray-300 text-primary focus:ring-primary bg-white dark:bg-gray-700 dark:border-gray-600" type="checkbox"/>
+</td>
+<td class="px-4 py-3 whitespace-nowrap">
+<div class="flex items-center">
+<div class="h-9 w-9 flex-shrink-0 bg-gray-100 dark:bg-gray-700 rounded-md flex items-center justify-center text-gray-500">
+<span class="material-symbols-outlined" style="font-size: 20px;">monitor</span>
+</div>
+<div class="ml-3">
+<div class="text-sm font-medium text-text-main dark:text-gray-200 group-hover:text-primary transition-colors">27" 4K Monitor</div>
+<div class="text-xs text-text-muted dark:text-gray-400">SKU: DIS-4K-27</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-sm text-text-main dark:text-gray-300">85285200</td>
+<td class="px-4 py-3 whitespace-nowrap text-sm text-text-main dark:text-gray-300">Electronics</td>
+<td class="px-4 py-3 whitespace-nowrap text-sm text-right font-medium text-text-main dark:text-gray-200">$350.00</td>
+<td class="px-4 py-3 whitespace-nowrap text-sm text-right">
+<span class="text-red-600 dark:text-red-400 font-medium">0</span> <span class="text-xs text-gray-500">Pcs</span>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-center">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-gray-300">
+                                                Inactive
+                                            </span>
+</td>
+<td class="px-4 py-3 whitespace-nowrap text-right text-sm font-medium">
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+<span class="material-symbols-outlined" style="font-size: 18px;">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Footer Pagination -->
+<div class="bg-surface-light dark:bg-surface-dark px-4 py-3 flex items-center justify-between border-t border-border-light dark:border-border-dark">
+<div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+<div>
+<p class="text-xs text-text-muted dark:text-gray-400">
+                                        Showing <span class="font-medium text-text-main dark:text-white">1</span> to <span class="font-medium text-text-main dark:text-white">10</span> of <span class="font-medium text-text-main dark:text-white">1,240</span> results
+                                    </p>
+</div>
+<div>
+<nav aria-label="Pagination" class="relative z-0 inline-flex rounded-md shadow-sm -space-x-px">
+<a class="relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm font-medium text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600" href="#">
+<span class="material-symbols-outlined" style="font-size: 18px;">chevron_left</span>
+</a>
+<a aria-current="page" class="z-10 bg-primary/10 border-primary text-primary relative inline-flex items-center px-4 py-2 border text-xs font-medium" href="#">1</a>
+<a class="bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600 relative inline-flex items-center px-4 py-2 border text-xs font-medium" href="#">2</a>
+<a class="bg-white dark:bg-gray-700 border-gray-300 dark:border-gray-600 text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600 relative inline-flex items-center px-4 py-2 border text-xs font-medium" href="#">3</a>
+<a class="relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-sm font-medium text-gray-500 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-600" href="#">
+<span class="material-symbols-outlined" style="font-size: 18px;">chevron_right</span>
+</a>
+</nav>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Edit/Detail Form (Fixed Width) -->
+<div class="hidden xl:flex flex-col w-[420px] shrink-0 bg-surface-light dark:bg-surface-dark rounded-xl shadow-lg border border-border-light dark:border-border-dark overflow-hidden relative">
+<!-- Sticky Header -->
+<div class="px-5 py-4 border-b border-border-light dark:border-border-dark flex justify-between items-center bg-white dark:bg-slate-800 z-10">
+<div>
+<h3 class="text-base font-bold text-text-main dark:text-white">Edit Item</h3>
+<p class="text-xs text-text-muted dark:text-gray-400">Wireless Mouse M305</p>
+</div>
+<div class="flex gap-2">
+<button class="text-gray-400 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined" style="font-size: 20px;">delete</span>
+</button>
+<button class="text-gray-400 hover:text-gray-600 dark:hover:text-gray-200">
+<span class="material-symbols-outlined" style="font-size: 20px;">close</span>
+</button>
+</div>
+</div>
+<!-- Form Content (Scrollable) -->
+<div class="flex-1 overflow-y-auto p-5">
+<form class="flex flex-col gap-6">
+<!-- Tabs Navigation -->
+<div class="flex border-b border-border-light dark:border-border-dark">
+<button class="pb-2 text-sm font-medium text-primary border-b-2 border-primary px-3 transition-colors" type="button">General</button>
+<button class="pb-2 text-sm font-medium text-text-muted dark:text-gray-400 hover:text-text-main dark:hover:text-gray-200 px-3 transition-colors" type="button">Pricing</button>
+<button class="pb-2 text-sm font-medium text-text-muted dark:text-gray-400 hover:text-text-main dark:hover:text-gray-200 px-3 transition-colors" type="button">Inventory</button>
+</div>
+<!-- Section: Basic Info -->
+<div class="space-y-4">
+<div class="flex items-center justify-center">
+<div class="h-24 w-24 bg-gray-100 dark:bg-gray-700 rounded-lg border-2 border-dashed border-gray-300 dark:border-gray-600 flex flex-col items-center justify-center cursor-pointer hover:border-primary transition-colors text-gray-400 hover:text-primary">
+<span class="material-symbols-outlined">add_a_photo</span>
+<span class="text-[10px] mt-1">Upload</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-medium text-text-main dark:text-gray-300 mb-1" for="itemName">Product Name <span class="text-red-500">*</span></label>
+<input class="form-input block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 bg-white dark:bg-gray-700 text-sm text-text-main dark:text-white" id="itemName" type="text" value="Wireless Mouse M305"/>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-medium text-text-main dark:text-gray-300 mb-1" for="sku">SKU Code</label>
+<input class="form-input block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 bg-white dark:bg-gray-700 text-sm text-text-main dark:text-white" id="sku" type="text" value="LOG-305-BLK"/>
+</div>
+<div>
+<label class="block text-xs font-medium text-text-main dark:text-gray-300 mb-1" for="unit">Unit (UOM)</label>
+<select class="form-select block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 bg-white dark:bg-gray-700 text-sm text-text-main dark:text-white" id="unit">
+<option>Nos</option>
+<option selected="">Pcs</option>
+<option>Kg</option>
+</select>
+</div>
+</div>
+<div>
+<label class="block text-xs font-medium text-text-main dark:text-gray-300 mb-1" for="category">Category</label>
+<select class="form-select block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 bg-white dark:bg-gray-700 text-sm text-text-main dark:text-white" id="category">
+<option>Electronics</option>
+<option>Accessories</option>
+<option>Furniture</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-medium text-text-main dark:text-gray-300 mb-1" for="desc">Description</label>
+<textarea class="form-textarea block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 bg-white dark:bg-gray-700 text-sm text-text-main dark:text-white" id="desc" rows="3">Compact wireless mouse with 12-month battery life.</textarea>
+</div>
+</div>
+<hr class="border-border-light dark:border-border-dark"/>
+<!-- Section: Tax & Pricing -->
+<div class="space-y-4">
+<h4 class="text-xs font-bold text-text-muted dark:text-gray-400 uppercase tracking-wider">Pricing &amp; Tax</h4>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-medium text-text-main dark:text-gray-300 mb-1" for="hsn">HSN/SAC Code</label>
+<input class="form-input block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 bg-white dark:bg-gray-700 text-sm text-text-main dark:text-white" id="hsn" type="text" value="84716060"/>
+</div>
+<div>
+<label class="block text-xs font-medium text-text-main dark:text-gray-300 mb-1" for="gst">GST Rate</label>
+<select class="form-select block w-full rounded-md border-gray-300 dark:border-gray-600 shadow-sm focus:border-primary focus:ring focus:ring-primary/20 bg-white dark:bg-gray-700 text-sm text-text-main dark:text-white" id="gst">
+<option>12%</option>
+<option selected="">18%</option>
+<option>28%</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-medium text-text-main dark:text-gray-300 mb-1" for="sp">Selling Price</label>
+<div class="relative rounded-md shadow-sm">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="text-gray-500 sm:text-sm">$</span>
+</div>
+<input class="block w-full rounded-md border-gray-300 dark:border-gray-600 pl-7 pr-3 focus:border-primary focus:ring-primary sm:text-sm bg-white dark:bg-gray-700 text-text-main dark:text-white" id="sp" name="sp" type="text" value="25.00"/>
+</div>
+</div>
+<div>
+<label class="block text-xs font-medium text-text-main dark:text-gray-300 mb-1" for="cp">Purchase Price</label>
+<div class="relative rounded-md shadow-sm">
+<div class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
+<span class="text-gray-500 sm:text-sm">$</span>
+</div>
+<input class="block w-full rounded-md border-gray-300 dark:border-gray-600 pl-7 pr-3 focus:border-primary focus:ring-primary sm:text-sm bg-white dark:bg-gray-700 text-text-main dark:text-white" id="cp" name="cp" type="text" value="15.50"/>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<span class="flex-grow flex flex-col">
+<span class="text-sm font-medium text-text-main dark:text-gray-200">Track Inventory</span>
+<span class="text-xs text-text-muted dark:text-gray-400">Enable stock management</span>
+</span>
+<button aria-checked="true" class="bg-primary relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" role="switch" type="button">
+<span aria-hidden="true" class="translate-x-5 pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out"></span>
+</button>
+</div>
+</form>
+</div>
+<!-- Form Footer Actions -->
+<div class="p-4 border-t border-border-light dark:border-border-dark bg-gray-50 dark:bg-slate-800 z-10 flex justify-end gap-3">
+<button class="px-4 py-2 text-sm font-medium text-text-main dark:text-gray-200 bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded-lg shadow-sm hover:bg-gray-50 dark:hover:bg-gray-600">Cancel</button>
+<button class="px-4 py-2 text-sm font-bold text-white bg-primary rounded-lg shadow-sm hover:bg-blue-600 focus:ring-2 focus:ring-offset-2 focus:ring-primary">Save Changes</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+</body></html>

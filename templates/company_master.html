@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Company Master - ERP System</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display antialiased min-h-screen flex flex-col overflow-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-[#15202b] px-6 py-3 shrink-0">
+<div class="flex items-center gap-4 text-[#0d131b] dark:text-white">
+<div class="size-8 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[32px]">dataset</span>
+</div>
+<h2 class="text-slate-900 dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">ERP Master</h2>
+</div>
+<div class="flex flex-1 justify-end gap-8 items-center">
+<div class="hidden lg:flex items-center gap-9">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="/erp_dashboard_1.html">Dashboard</a>
+<a class="text-primary text-sm font-bold leading-normal" href="#">Companies</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Stock</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="/ledger_accounts_management.html">Accounting</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors text-sm font-medium leading-normal" href="/trial_balance_report.html">Reports</a>
+</div>
+<div class="flex items-center gap-3">
+<button class="flex items-center justify-center rounded-lg size-10 text-slate-500 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
+<button class="flex items-center gap-2 cursor-pointer rounded-lg p-1 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-8 bg-slate-200" data-alt="User profile avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuARsHD3Tw2588FMq79MdZgMvasQdWtEu91gPHY0ik-S9OpTis0lgJAQEgwIrmNtTFiGIqM5kHtO9lvzxRYakdwUD24HhiTj84GPBgPvhrjggmV60_dO8DnVTHvjfM-iGYurwP2E-9sTrXzCqXzPczkFkck141r6amEiVGzVQrQvJb-z5dOJRTO-6MfEgsNnBI8HWJXus-tzYN-ovJ0pxSNS0Mq0FDqzN7PXEi4fzV9quL4MoxbgXSHTChMry8f-i7b7dwvtFE-PFg");'></div>
+<span class="text-sm font-semibold text-slate-700 dark:text-slate-200 pr-2">Admin User</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar Navigation (Optional for context) -->
+<aside class="w-16 lg:w-64 bg-white dark:bg-[#15202b] border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0 hidden md:flex">
+<nav class="flex flex-col gap-1 p-3">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg group transition-colors" href="#">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">home</span>
+<span class="text-sm font-medium hidden lg:block">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 bg-primary/10 text-primary rounded-lg group transition-colors" href="#">
+<span class="material-symbols-outlined">domain</span>
+<span class="text-sm font-medium hidden lg:block">Company Master</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded-lg group transition-colors" href="/company_settings.html">
+<span class="material-symbols-outlined text-slate-400 group-hover:text-primary">settings</span>
+<span class="text-sm font-medium hidden lg:block">Settings</span>
+</a>
+</nav>
+</aside>
+<!-- Main Workspace -->
+<main class="flex-1 flex flex-col min-w-0 overflow-y-auto bg-background-light dark:bg-background-dark">
+<div class="flex-1 p-4 lg:p-8 max-w-[1600px] mx-auto w-full flex flex-col gap-6">
+<!-- Breadcrumbs -->
+<nav aria-label="Breadcrumb" class="flex">
+<ol class="flex items-center space-x-2">
+<li><a class="text-slate-500 hover:text-primary dark:text-slate-400 text-sm font-medium transition-colors" href="#">Home</a></li>
+<li><span class="text-slate-400 dark:text-slate-600">/</span></li>
+<li><a class="text-slate-500 hover:text-primary dark:text-slate-400 text-sm font-medium transition-colors" href="/company_settings.html">Settings</a></li>
+<li><span class="text-slate-400 dark:text-slate-600">/</span></li>
+<li><span class="text-slate-900 dark:text-white text-sm font-semibold">Company Master</span></li>
+</ol>
+</nav>
+<!-- Header + Actions -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+<div>
+<h1 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">Company Management</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Manage multiple business entities, GST details, and preferences.</p>
+</div>
+<div class="flex gap-3">
+<button class="inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary shadow-sm transition-all">
+<span class="material-symbols-outlined text-[20px] mr-2">upload</span>
+                            Import
+                        </button>
+<button class="inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-bold text-white bg-primary hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary shadow-md shadow-primary/20 transition-all">
+<span class="material-symbols-outlined text-[20px] mr-2">add</span>
+                            New Company
+                        </button>
+</div>
+</div>
+<!-- Content Area: Split View (Table + Preview/Form) -->
+<div class="flex flex-col xl:flex-row gap-6 h-full min-h-[600px]">
+<!-- Left Pane: Company List -->
+<div class="flex-1 bg-white dark:bg-[#15202b] rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col">
+<!-- Toolbar -->
+<div class="p-4 border-b border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row gap-4 items-center justify-between bg-white dark:bg-[#15202b] rounded-t-xl sticky top-0 z-10">
+<!-- Search -->
+<div class="relative w-full sm:max-w-xs">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 text-[20px]">search</span>
+</div>
+<input class="block w-full pl-10 pr-3 py-2 border border-slate-300 dark:border-slate-700 rounded-lg leading-5 bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 placeholder-slate-400 focus:outline-none focus:ring-1 focus:ring-primary focus:border-primary sm:text-sm" placeholder="Search companies..." type="text"/>
+</div>
+<!-- Filters -->
+<div class="flex items-center gap-2 self-end sm:self-auto">
+<button class="p-2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" title="Filter">
+<span class="material-symbols-outlined text-[20px]">filter_list</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors" title="Sort">
+<span class="material-symbols-outlined text-[20px]">sort</span>
+</button>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-700 mx-1"></div>
+<div class="flex items-center border border-slate-300 dark:border-slate-700 rounded-lg p-0.5 bg-slate-50 dark:bg-slate-800">
+<button class="px-3 py-1 text-xs font-medium rounded-md bg-white dark:bg-slate-700 text-slate-800 dark:text-white shadow-sm">Grid</button>
+<button class="px-3 py-1 text-xs font-medium rounded-md text-slate-500 dark:text-slate-400 hover:text-slate-700">List</button>
+</div>
+</div>
+</div>
+<!-- Data Table -->
+<div class="overflow-x-auto">
+<table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800">
+<thead class="bg-slate-50 dark:bg-slate-800/50">
+<tr>
+<th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-12" scope="col">
+<input class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+</th>
+<th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider" scope="col">Company</th>
+<th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider" scope="col">GSTIN / Tax ID</th>
+<th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider" scope="col">State</th>
+<th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider" scope="col">Status</th>
+<th class="relative px-6 py-3" scope="col">
+<span class="sr-only">Edit</span>
+</th>
+</tr>
+</thead>
+<tbody class="bg-white dark:bg-[#15202b] divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 (Active) -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer group/row border-l-4 border-transparent hover:border-primary">
+<td class="px-6 py-4 whitespace-nowrap">
+<input class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="flex-shrink-0 h-10 w-10 bg-indigo-100 text-indigo-600 rounded-lg flex items-center justify-center font-bold text-sm">
+                                                    AT
+                                                </div>
+<div class="ml-4">
+<div class="text-sm font-semibold text-slate-900 dark:text-white">Apex Tech Solutions</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">HQ: Mumbai</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-900 dark:text-slate-200 font-mono">27AAACV4532B1Z0</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-sm text-slate-600 dark:text-slate-300">Maharashtra</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+                                                Active
+                                            </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<button class="text-slate-400 hover:text-primary dark:text-slate-500 dark:hover:text-primary opacity-0 group-hover/row:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">edit_square</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-primary/5 dark:bg-primary/10 border-l-4 border-primary">
+<td class="px-6 py-4 whitespace-nowrap">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="flex-shrink-0 h-10 w-10 bg-orange-100 text-orange-600 rounded-lg flex items-center justify-center font-bold text-sm">
+                                                    GD
+                                                </div>
+<div class="ml-4">
+<div class="text-sm font-semibold text-slate-900 dark:text-white">Global Distribution Ltd.</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Branch: Delhi</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-900 dark:text-slate-200 font-mono">07AAACV4532B1Z5</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-sm text-slate-600 dark:text-slate-300">Delhi</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-900/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+                                                Active
+                                            </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<button class="text-primary hover:text-primary dark:text-primary">
+<span class="material-symbols-outlined text-[20px]">edit_square</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors cursor-pointer group/row border-l-4 border-transparent hover:border-primary">
+<td class="px-6 py-4 whitespace-nowrap">
+<input class="rounded border-slate-300 text-primary focus:ring-primary h-4 w-4" type="checkbox"/>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="flex items-center">
+<div class="flex-shrink-0 h-10 w-10 bg-slate-200 text-slate-600 rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined">image</span>
+</div>
+<div class="ml-4">
+<div class="text-sm font-semibold text-slate-900 dark:text-white">Venture Holdings</div>
+<div class="text-xs text-slate-500 dark:text-slate-400">Sub-entity</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<div class="text-sm text-slate-900 dark:text-slate-200 font-mono">29AAACV4532B1Z8</div>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="text-sm text-slate-600 dark:text-slate-300">Karnataka</span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap">
+<span class="inline-flex px-2.5 py-1 rounded-full text-xs font-medium bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
+                                                Inactive
+                                            </span>
+</td>
+<td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
+<button class="text-slate-400 hover:text-primary dark:text-slate-500 dark:hover:text-primary opacity-0 group-hover/row:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-[20px]">edit_square</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between mt-auto bg-slate-50 dark:bg-[#15202b] rounded-b-xl">
+<span class="text-sm text-slate-500 dark:text-slate-400">Showing 1 to 3 of 12 results</span>
+<div class="flex gap-2">
+<button class="px-3 py-1 border border-slate-300 dark:border-slate-700 rounded-md text-sm text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 disabled:opacity-50">Previous</button>
+<button class="px-3 py-1 border border-slate-300 dark:border-slate-700 rounded-md text-sm text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700">Next</button>
+</div>
+</div>
+</div>
+<!-- Right Pane: Edit/Create Form (Side Panel) -->
+<div class="w-full xl:w-[480px] shrink-0 bg-white dark:bg-[#15202b] rounded-xl border border-slate-200 dark:border-slate-800 shadow-xl flex flex-col h-full overflow-hidden">
+<!-- Form Header -->
+<div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/20">
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Edit Company</h3>
+<p class="text-xs text-slate-500 dark:text-slate-400">Global Distribution Ltd.</p>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-2">
+<span class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Status</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-9 h-5 bg-slate-200 peer-focus:outline-none peer-focus:ring-2 peer-focus:ring-primary/20 dark:peer-focus:ring-primary/30 rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all dark:border-gray-600 peer-checked:bg-emerald-500"></div>
+</label>
+</div>
+</div>
+</div>
+<!-- Form Tabs -->
+<div class="border-b border-slate-200 dark:border-slate-800 px-6">
+<nav aria-label="Tabs" class="-mb-px flex space-x-6 overflow-x-auto no-scrollbar">
+<button class="border-primary text-primary whitespace-nowrap py-4 px-1 border-b-2 font-semibold text-sm">
+                                    General Info
+                                </button>
+<button class="border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors">
+                                    Taxation
+                                </button>
+<button class="border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors">
+                                    Settings
+                                </button>
+<button class="border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300 whitespace-nowrap py-4 px-1 border-b-2 font-medium text-sm transition-colors">
+                                    Contact
+                                </button>
+</nav>
+</div>
+<!-- Form Content (Scrollable) -->
+<div class="flex-1 overflow-y-auto p-6 custom-scrollbar">
+<form class="space-y-6">
+<!-- Logo Section -->
+<div class="flex items-center gap-4">
+<div class="relative group">
+<div class="size-20 rounded-xl bg-slate-100 dark:bg-slate-800 border-2 border-dashed border-slate-300 dark:border-slate-700 flex items-center justify-center overflow-hidden">
+<div class="bg-center bg-no-repeat bg-cover size-full" data-alt="Company Logo Preview" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBDP3AgpYqg4wqytoqUhMWf3MqBxn34YXoX1G9ikyFSB66BOj6BqdqvRbvfstPigE6G6AsbCwnXvKUfGjusuLE8wbVYrAroAIw9MfUr8ybp7xvpsIBZaxF7wWZPcWKeUsITPXGsiYaZBRRdo87uILlpCeeMw1cwrq-cu4iIzcd7iwA4Dh87waY2WlTZgcB5fo_SyqoX_EZb3bHjc_58QrOZW74bqEqtQt1f-0gGtGrqsA9XllBPY5Q0UJhCICmG91FMIS69g6uBCA");'></div>
+</div>
+<button class="absolute -bottom-2 -right-2 bg-white dark:bg-slate-700 p-1.5 rounded-full shadow-md border border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-300 hover:text-primary transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">edit</span>
+</button>
+</div>
+<div class="flex-1">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1">Company Logo</label>
+<p class="text-xs text-slate-500 mb-2">Recommended size: 200x200px. Max 2MB.</p>
+</div>
+</div>
+<!-- Basic Info -->
+<div class="grid grid-cols-1 gap-4">
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="companyName">Company Name <span class="text-red-500">*</span></label>
+<input class="w-full rounded-md border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm" id="companyName" name="companyName" type="text" value="Global Distribution Ltd."/>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="printName">Print Name (On Invoice)</label>
+<input class="w-full rounded-md border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm" id="printName" name="printName" type="text" value="Global Distribution Ltd. - Delhi Branch"/>
+</div>
+</div>
+<div class="h-px bg-slate-200 dark:bg-slate-800 my-2"></div>
+<!-- Address Info -->
+<h4 class="text-sm font-semibold text-slate-900 dark:text-white">Registered Address</h4>
+<div class="grid grid-cols-2 gap-4">
+<div class="col-span-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="address">Street Address</label>
+<textarea class="w-full rounded-md border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm" id="address" rows="2">124, Okhla Industrial Estate, Phase III</textarea>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="city">City</label>
+<input class="w-full rounded-md border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm" id="city" name="city" type="text" value="New Delhi"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="pincode">Pin Code</label>
+<input class="w-full rounded-md border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm" id="pincode" name="pincode" type="text" value="110020"/>
+</div>
+<div class="col-span-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="state">State / Province</label>
+<select class="w-full rounded-md border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm" id="state" name="state">
+<option>Delhi</option>
+<option>Maharashtra</option>
+<option>Karnataka</option>
+<option>Tamil Nadu</option>
+</select>
+</div>
+</div>
+<div class="h-px bg-slate-200 dark:bg-slate-800 my-2"></div>
+<!-- Key IDs -->
+<div class="grid grid-cols-1 gap-4">
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1" for="gstin">GSTIN</label>
+<div class="relative rounded-md shadow-sm">
+<input class="w-full rounded-md border-green-500 dark:border-green-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white pr-10 focus:border-green-500 focus:ring-green-500 sm:text-sm" id="gstin" name="gstin" type="text" value="07AAACV4532B1Z5"/>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-3">
+<span class="material-symbols-outlined text-green-500 text-[20px]">check_circle</span>
+</div>
+</div>
+<p class="mt-1 text-xs text-green-600 dark:text-green-400">Valid GSTIN format.</p>
+</div>
+</div>
+</form>
+</div>
+<!-- Form Footer Actions -->
+<div class="px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-[#15202b] flex justify-between items-center rounded-b-xl">
+<button class="text-sm text-red-600 hover:text-red-700 font-medium px-2 py-1 rounded hover:bg-red-50 dark:hover:bg-red-900/20 transition-colors" type="button">
+                                Delete
+                            </button>
+<div class="flex gap-3">
+<button class="px-4 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-300 rounded-md hover:bg-slate-50 dark:bg-slate-800 dark:text-slate-200 dark:border-slate-700 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all" type="button">
+                                    Cancel
+                                </button>
+<button class="px-4 py-2 text-sm font-bold text-white bg-primary rounded-md hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary shadow-sm transition-all" type="button">
+                                    Save Changes
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

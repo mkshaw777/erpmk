@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sales Invoice - ERP System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for table if needed */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-3 sticky top-0 z-20 shadow-sm">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-slate-900 dark:text-white">
+<div class="size-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined">inventory_2</span>
+</div>
+<h2 class="text-lg font-bold leading-tight tracking-tight">Nexus ERP</h2>
+</div>
+<!-- Company Selector -->
+<div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer transition-colors">
+<div class="size-6 rounded-full bg-cover bg-center" data-alt="Company Logo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAuNgpqhwdJOtyPe_eELbuGPqBYisCsFrZDkQT41Lgq_6iBTzHLg2swbD6MabtDjlC5G1cpZoEZCqJR7cE0TDpOi2fqHjQDcTuKLICpGGOtVZ5PcFUuG7zzpVA_mWMES9sHzncyOai5n-1BygTujgPh9zPdxy7HTf6LtaYkMQjy0q-RivLDRI49S2P9QRFmYlWCb5oBLawCwbKC_KY06Lb5qPyFQX2R9H2T8pShnebc0HMgbQJRlQ3SuZD_EUO2m1WNwZpZAHs__g");'></div>
+<div class="flex flex-col">
+<span class="text-xs font-semibold leading-none">Acme Corp Ltd.</span>
+<span class="text-[10px] text-slate-500 dark:text-slate-400 leading-none mt-0.5">GSTIN: 29ABCDE1234F1Z5</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-lg ml-2">expand_more</span>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary text-sm font-medium transition-colors" href="/erp_dashboard_1.html">Dashboard</a>
+<a class="text-primary text-sm font-medium transition-colors" href="/sales_invoice_1.html">Sales</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary text-sm font-medium transition-colors" href="/purchase_invoice_1.html">Purchase</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary text-sm font-medium transition-colors" href="/stock_summary_report.html">Inventory</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-primary text-sm font-medium transition-colors" href="/trial_balance_report.html">Reports</a>
+</nav>
+<div class="flex items-center gap-3 border-l border-slate-200 dark:border-slate-800 pl-6">
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 ring-2 ring-white dark:ring-slate-800 cursor-pointer" data-alt="User Avatar" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB3snBeAvu3ql9Q0cELekfTihNuSrijg7Eb7OUICXlaOtPOPIsjcuJgaf0HrtkiiCTqzGFHYkcmDccfk7DgnVrGu0cStDXj2y1UdzoWfwnups8bPeAjf7J9KeYVcUpynKpH5W8Y4tqPYlq38xe7ihol8Pa3l5G4Zu6oD_J9aXUDUJBX8lky8Hxn9KOcnLj5-DuUCmlyJhPwf1S2urAhpkUCBEUs-eavLZF1OuBFyJyNcPHVH_L1oQYUdZT0czL5fGPW2X0SGsjT_Q");'></div>
+</div>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-1 p-4 md:p-6 lg:px-8 max-w-[1600px] mx-auto w-full">
+<!-- Page Header -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+<div>
+<h1 class="text-2xl md:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">New Sales Invoice</h1>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Create a new invoice for customer billing.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 h-10 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium text-sm hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                    Save Draft
+                </button>
+<button class="px-4 h-10 rounded-lg bg-primary text-white font-medium text-sm hover:bg-blue-600 transition-colors shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">print</span>
+                    Save &amp; Print
+                </button>
+</div>
+</div>
+<!-- Invoice Form Card -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden">
+<!-- Header Section: Meta & Customer -->
+<div class="p-6 border-b border-slate-100 dark:border-slate-800 grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- Left Column: Customer Details -->
+<div class="lg:col-span-7 flex flex-col gap-4">
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">Bill To</h3>
+<div class="flex flex-col gap-1">
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400">Customer Name</label>
+<div class="relative group">
+<input class="w-full h-11 pl-10 pr-4 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary text-sm transition-all" placeholder="Search customer by name or phone..." type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+<button class="absolute right-2 top-2 p-1 text-primary hover:bg-primary/10 rounded transition-colors" title="Add New Customer">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div>
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 block">Phone Number</label>
+<input class="w-full h-10 px-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-0" placeholder="+91 98765 43210" type="text"/>
+</div>
+<div>
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 block">GSTIN</label>
+<input class="w-full h-10 px-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-0" placeholder="29ABCDE1234F1Z5" type="text"/>
+</div>
+</div>
+<div>
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 block">Billing Address</label>
+<textarea class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-slate-100 resize-none focus:border-primary focus:ring-0" placeholder="Customer address..." rows="2"></textarea>
+</div>
+</div>
+<!-- Right Column: Invoice Details -->
+<div class="lg:col-span-5 flex flex-col gap-4 pl-0 lg:pl-6 lg:border-l border-slate-100 dark:border-slate-800">
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white uppercase tracking-wider">Invoice Details</h3>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 block">Invoice No.</label>
+<div class="relative">
+<input class="w-full h-10 px-3 bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-semibold text-slate-700 dark:text-slate-300 cursor-not-allowed" readonly="" type="text" value="INV-2023-089"/>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-slate-400 text-[18px]">lock</span>
+</div>
+</div>
+<div>
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 block">Invoice Date</label>
+<input class="w-full h-10 px-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-0" type="date"/>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 block">Payment Type</label>
+<select class="w-full h-10 px-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-0">
+<option>Credit</option>
+<option>Cash</option>
+<option>Bank Transfer</option>
+<option>UPI</option>
+</select>
+</div>
+<div>
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 block">Due Date</label>
+<select class="w-full h-10 px-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-slate-100 focus:border-primary focus:ring-0">
+<option>Net 15</option>
+<option>Net 30</option>
+<option>Net 45</option>
+<option>Due on Receipt</option>
+</select>
+</div>
+</div>
+<div class="mt-auto pt-2 flex items-center gap-2">
+<span class="inline-flex items-center rounded-md bg-green-50 dark:bg-green-900/30 px-2 py-1 text-xs font-medium text-green-700 dark:text-green-400 ring-1 ring-inset ring-green-600/20">Status: Draft</span>
+<span class="inline-flex items-center rounded-md bg-slate-50 dark:bg-slate-800 px-2 py-1 text-xs font-medium text-slate-600 dark:text-slate-400 ring-1 ring-inset ring-slate-500/10">Created by: Admin</span>
+</div>
+</div>
+</div>
+<!-- Items Grid Section -->
+<div class="p-0 overflow-x-auto custom-scrollbar">
+<table class="w-full min-w-[1000px] text-left border-collapse">
+<thead>
+<tr class="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/50 text-xs uppercase text-slate-500 dark:text-slate-400 font-semibold tracking-wider">
+<th class="px-4 py-3 w-12 text-center">#</th>
+<th class="px-4 py-3 min-w-[240px]">Item Description</th>
+<th class="px-4 py-3 w-24">HSN/SAC</th>
+<th class="px-4 py-3 w-24 text-right">Qty</th>
+<th class="px-4 py-3 w-32 text-right">Rate (₹)</th>
+<th class="px-4 py-3 w-24 text-right">Disc %</th>
+<th class="px-4 py-3 w-28 text-right">Taxable</th>
+<th class="px-4 py-3 w-24 text-right">GST %</th>
+<th class="px-4 py-3 w-32 text-right">Amount (₹)</th>
+<th class="px-4 py-3 w-12"></th>
+</tr>
+</thead>
+<tbody class="text-sm text-slate-900 dark:text-slate-200 divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-4 py-3 text-center text-slate-400">1</td>
+<td class="px-4 py-3">
+<input class="w-full bg-transparent border-0 border-b border-transparent focus:border-primary focus:ring-0 px-0 py-1 placeholder-slate-400" placeholder="Item name..." type="text" value="MacBook Pro M2 14-inch"/>
+<div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 flex gap-2">
+<span>Stock: <span class="text-green-600 font-medium">12</span></span>
+<span>Unit: Nos</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<input class="w-full bg-transparent text-center border-0 focus:ring-0 px-0 py-1" type="text" value="8471"/>
+</td>
+<td class="px-4 py-3">
+<input class="w-full bg-slate-50 dark:bg-slate-800 text-right border border-slate-200 dark:border-slate-700 rounded focus:border-primary focus:ring-0 px-2 py-1.5 font-medium" type="number" value="1"/>
+</td>
+<td class="px-4 py-3">
+<input class="w-full bg-slate-50 dark:bg-slate-800 text-right border border-slate-200 dark:border-slate-700 rounded focus:border-primary focus:ring-0 px-2 py-1.5" type="number" value="150000.00"/>
+</td>
+<td class="px-4 py-3">
+<input class="w-full bg-slate-50 dark:bg-slate-800 text-right border border-slate-200 dark:border-slate-700 rounded focus:border-primary focus:ring-0 px-2 py-1.5 text-slate-500" type="number" value="0"/>
+</td>
+<td class="px-4 py-3 text-right font-medium">1,50,000.00</td>
+<td class="px-4 py-3 text-right">
+<select class="bg-transparent border-0 border-b border-transparent focus:border-primary focus:ring-0 py-1 pr-6 text-right w-full text-xs">
+<option>18%</option>
+<option>12%</option>
+<option>5%</option>
+<option>0%</option>
+</select>
+</td>
+<td class="px-4 py-3 text-right font-bold text-slate-900 dark:text-white">1,77,000.00</td>
+<td class="px-4 py-3 text-center">
+<button class="text-slate-400 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-4 py-3 text-center text-slate-400">2</td>
+<td class="px-4 py-3">
+<input class="w-full bg-transparent border-0 border-b border-transparent focus:border-primary focus:ring-0 px-0 py-1 placeholder-slate-400" placeholder="Item name..." type="text" value="Magic Mouse 2 - Black"/>
+<div class="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 flex gap-2">
+<span>Stock: <span class="text-green-600 font-medium">45</span></span>
+<span>Unit: Nos</span>
+</div>
+</td>
+<td class="px-4 py-3">
+<input class="w-full bg-transparent text-center border-0 focus:ring-0 px-0 py-1" type="text" value="8471"/>
+</td>
+<td class="px-4 py-3">
+<input class="w-full bg-slate-50 dark:bg-slate-800 text-right border border-slate-200 dark:border-slate-700 rounded focus:border-primary focus:ring-0 px-2 py-1.5 font-medium" type="number" value="2"/>
+</td>
+<td class="px-4 py-3">
+<input class="w-full bg-slate-50 dark:bg-slate-800 text-right border border-slate-200 dark:border-slate-700 rounded focus:border-primary focus:ring-0 px-2 py-1.5" type="number" value="8500.00"/>
+</td>
+<td class="px-4 py-3">
+<input class="w-full bg-slate-50 dark:bg-slate-800 text-right border border-slate-200 dark:border-slate-700 rounded focus:border-primary focus:ring-0 px-2 py-1.5 text-slate-500" type="number" value="5"/>
+</td>
+<td class="px-4 py-3 text-right font-medium">16,150.00</td>
+<td class="px-4 py-3 text-right">
+<select class="bg-transparent border-0 border-b border-transparent focus:border-primary focus:ring-0 py-1 pr-6 text-right w-full text-xs">
+<option>18%</option>
+<option>12%</option>
+<option>5%</option>
+<option>0%</option>
+</select>
+</td>
+<td class="px-4 py-3 text-right font-bold text-slate-900 dark:text-white">19,057.00</td>
+<td class="px-4 py-3 text-center">
+<button class="text-slate-400 hover:text-red-500 transition-colors opacity-0 group-hover:opacity-100">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Empty Row for new entry -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-4 py-3 text-center text-slate-400">3</td>
+<td class="px-4 py-3">
+<input class="w-full bg-transparent border-0 border-b border-transparent focus:border-primary focus:ring-0 px-0 py-1 placeholder-slate-400" placeholder="Type to search product..." type="text"/>
+</td>
+<td class="px-4 py-3"></td>
+<td class="px-4 py-3">
+<input class="w-full bg-slate-50 dark:bg-slate-800 text-right border border-slate-200 dark:border-slate-700 rounded focus:border-primary focus:ring-0 px-2 py-1.5 font-medium" disabled="" type="number"/>
+</td>
+<td class="px-4 py-3">
+<input class="w-full bg-slate-50 dark:bg-slate-800 text-right border border-slate-200 dark:border-slate-700 rounded focus:border-primary focus:ring-0 px-2 py-1.5" disabled="" type="number"/>
+</td>
+<td class="px-4 py-3">
+<input class="w-full bg-slate-50 dark:bg-slate-800 text-right border border-slate-200 dark:border-slate-700 rounded focus:border-primary focus:ring-0 px-2 py-1.5" disabled="" type="number"/>
+</td>
+<td class="px-4 py-3 text-right font-medium text-slate-300">0.00</td>
+<td class="px-4 py-3 text-right"></td>
+<td class="px-4 py-3 text-right font-bold text-slate-300">0.00</td>
+<td class="px-4 py-3 text-center"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Add Row Button -->
+<div class="px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900">
+<button class="flex items-center gap-2 text-primary hover:text-blue-700 text-sm font-medium transition-colors">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                    Add Line Item
+                </button>
+</div>
+<!-- Footer Calculations -->
+<div class="p-6 grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+<!-- Notes & Terms -->
+<div class="flex flex-col gap-4">
+<div>
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 block">Customer Notes</label>
+<textarea class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:border-primary focus:ring-0 resize-none" placeholder="Thank you for your business!" rows="3"></textarea>
+</div>
+<div>
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 block">Terms &amp; Conditions</label>
+<textarea class="w-full p-3 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-500 focus:border-primary focus:ring-0 resize-none text-xs" placeholder="1. Payment due within 30 days..." rows="3"></textarea>
+</div>
+</div>
+<!-- Totals -->
+<div class="flex flex-col gap-3 max-w-md ml-auto w-full">
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-600 dark:text-slate-400">Subtotal</span>
+<span class="font-medium text-slate-900 dark:text-white">₹ 1,66,150.00</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-600 dark:text-slate-400">CGST (9%)</span>
+<span class="font-medium text-slate-900 dark:text-white">₹ 14,953.50</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<span class="text-slate-600 dark:text-slate-400">SGST (9%)</span>
+<span class="font-medium text-slate-900 dark:text-white">₹ 14,953.50</span>
+</div>
+<div class="flex justify-between items-center text-sm py-2 border-t border-slate-100 dark:border-slate-800">
+<span class="text-slate-600 dark:text-slate-400 flex items-center gap-2">
+                            Round Off
+                            <span class="material-symbols-outlined text-[16px] text-slate-400 cursor-help" title="Auto-adjusted">help</span>
+</span>
+<div class="flex items-center gap-2">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-[16px]">remove_circle</span></button>
+<span class="font-medium text-slate-900 dark:text-white w-12 text-right">0.00</span>
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-[16px]">add_circle</span></button>
+</div>
+</div>
+<div class="flex justify-between items-center py-3 border-t border-b border-slate-200 dark:border-slate-700 my-1 bg-slate-50 dark:bg-slate-800/50 -mx-4 px-4 rounded-lg">
+<span class="text-base font-bold text-slate-900 dark:text-white">Grand Total</span>
+<span class="text-xl font-bold text-primary">₹ 1,96,057.00</span>
+</div>
+<div class="grid grid-cols-2 gap-4 mt-2">
+<div>
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 block">Amount Received</label>
+<div class="relative">
+<span class="absolute left-3 top-2 text-slate-400 text-sm">₹</span>
+<input class="w-full h-9 pl-7 pr-3 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:border-primary focus:ring-0" placeholder="0.00" type="number"/>
+</div>
+</div>
+<div>
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 mb-1 block">Balance Due</label>
+<div class="relative">
+<span class="absolute left-3 top-2 text-slate-400 text-sm">₹</span>
+<input class="w-full h-9 pl-7 pr-3 bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 rounded-lg text-sm font-semibold text-red-500 focus:outline-none" readonly="" type="text" value="1,96,057.00"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="text-center mt-8 text-slate-400 text-xs">
+<p>Press <kbd class="font-sans px-1 py-0.5 rounded border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 mx-1">Ctrl</kbd> + <kbd class="font-sans px-1 py-0.5 rounded border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-800 mx-1">S</kbd> to save invoice</p>
+</div>
+</main>
+</body></html>

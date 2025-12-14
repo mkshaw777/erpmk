@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Backup &amp; Restore - ERP Manager</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "primary-dark": "#0e52b5",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e293b",
+                        "text-light": "#0d131b",
+                        "text-dark": "#e2e8f0",
+                        "text-secondary-light": "#4c6c9a",
+                        "text-secondary-dark": "#94a3b8",
+                        "border-light": "#e7ecf3",
+                        "border-dark": "#334155",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for better desktop experience */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-text-light dark:text-text-dark font-display antialiased min-h-screen flex flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark px-6 py-3 shadow-sm">
+<div class="flex items-center justify-between max-w-[1400px] mx-auto w-full">
+<div class="flex items-center gap-4">
+<div class="size-8 flex items-center justify-center bg-primary/10 rounded-lg text-primary">
+<span class="material-symbols-outlined">dns</span>
+</div>
+<h2 class="text-xl font-bold tracking-tight">ERP Manager</h2>
+</div>
+<div class="flex items-center gap-6">
+<!-- Context Selector -->
+<div class="hidden md:flex items-center gap-3 px-3 py-1.5 bg-background-light dark:bg-background-dark rounded-lg border border-border-light dark:border-border-dark">
+<span class="text-xs font-semibold text-text-secondary-light dark:text-text-secondary-dark uppercase tracking-wider">Current Entity</span>
+<select class="bg-transparent border-none text-sm font-medium focus:ring-0 cursor-pointer py-0 pl-0 pr-8 text-text-light dark:text-text-dark">
+<option>Acme Corp (GST: 29A...)</option>
+<option>Acme Logistics</option>
+<option>Acme Retail</option>
+</select>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center justify-center size-9 rounded-full hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark transition-colors">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+</button>
+<button class="flex items-center justify-center size-9 rounded-full hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark transition-colors">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+<button class="flex items-center justify-center size-9 rounded-full hover:bg-background-light dark:hover:bg-background-dark text-text-secondary-light dark:text-text-secondary-dark transition-colors">
+<span class="material-symbols-outlined text-[20px]">settings</span>
+</button>
+</div>
+<div class="size-9 rounded-full bg-gray-200 overflow-hidden ring-2 ring-white dark:ring-gray-700 bg-cover bg-center" data-alt="User profile avatar showing a generic silhouette" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBXJ3RPNf54B4bIGffOt5nNNvJibWE8S3BA3zElMylH5DGJ29z7fqbmK_mxVGBXJQHncxC3pXuiu2OY3lRY7Mu_gxWsaeSM0uSkoNICrU0-XjBOjZwNxV4C54lSgTWSbbRLV6evbm974R7HIAXsVnuQuxsjro50rvBlTZsN8eXXQ2xGJMXMvVlauoTibXnQG9WewoRvI3_LDbTTEM3r1TC606gIJqCDa_caOEafXDT02SvBujJ3TebbXaUiLNDGbgHGZ3wzAmdBrg');"></div>
+</div>
+</div>
+</header>
+<!-- Main Content -->
+<main class="flex-1 w-full max-w-[1400px] mx-auto px-6 py-8">
+<!-- Page Heading -->
+<div class="mb-8 flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h1 class="text-3xl font-black tracking-tight text-text-light dark:text-white mb-2">Backup &amp; Restore</h1>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-base max-w-2xl">
+                    Manage data snapshots, configure automatic backup schedules, and restore data for <span class="font-semibold text-primary">Acme Corp</span>.
+                </p>
+</div>
+<div class="flex gap-3">
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark text-text-light dark:text-white font-semibold text-sm hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[18px]">history</span>
+                    View Logs
+                </button>
+<button class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-primary hover:bg-primary-dark text-white font-semibold text-sm shadow-sm transition-colors ring-4 ring-primary/20">
+<span class="material-symbols-outlined text-[18px]">backup</span>
+                    Create Backup Now
+                </button>
+</div>
+</div>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+<div class="p-5 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark shadow-sm flex flex-col justify-between h-full">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2 bg-green-50 dark:bg-green-900/20 text-green-600 dark:text-green-400 rounded-lg">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<span class="px-2 py-1 text-xs font-medium bg-green-100 dark:bg-green-900/40 text-green-700 dark:text-green-300 rounded-full">Success</span>
+</div>
+<div>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium mb-1">Last Backup</p>
+<p class="text-xl font-bold text-text-light dark:text-white">Today, 02:00 PM</p>
+</div>
+</div>
+<div class="p-5 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark shadow-sm flex flex-col justify-between h-full">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2 bg-blue-50 dark:bg-blue-900/20 text-primary rounded-lg">
+<span class="material-symbols-outlined">schedule</span>
+</div>
+<span class="px-2 py-1 text-xs font-medium bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300 rounded-full">Scheduled</span>
+</div>
+<div>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium mb-1">Next Scheduled</p>
+<p class="text-xl font-bold text-text-light dark:text-white">Today, 11:00 PM</p>
+</div>
+</div>
+<div class="p-5 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark shadow-sm flex flex-col justify-between h-full">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2 bg-orange-50 dark:bg-orange-900/20 text-orange-600 dark:text-orange-400 rounded-lg">
+<span class="material-symbols-outlined">database</span>
+</div>
+</div>
+<div>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium mb-1">Storage Used</p>
+<p class="text-xl font-bold text-text-light dark:text-white">124.5 GB <span class="text-sm font-normal text-text-secondary-light dark:text-text-secondary-dark">/ 500 GB</span></p>
+</div>
+</div>
+<div class="p-5 rounded-xl border border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark shadow-sm flex flex-col justify-between h-full">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2 bg-purple-50 dark:bg-purple-900/20 text-purple-600 dark:text-purple-400 rounded-lg">
+<span class="material-symbols-outlined">health_and_safety</span>
+</div>
+<span class="px-2 py-1 text-xs font-medium bg-purple-100 dark:bg-purple-900/40 text-purple-700 dark:text-purple-300 rounded-full">Good</span>
+</div>
+<div>
+<p class="text-text-secondary-light dark:text-text-secondary-dark text-sm font-medium mb-1">System Health</p>
+<p class="text-xl font-bold text-text-light dark:text-white">Optimal</p>
+</div>
+</div>
+</div>
+<!-- Tabs & Content -->
+<div class="grid lg:grid-cols-3 gap-8">
+<!-- Left Column: Main Actions (Tabs) -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- Tab Navigation -->
+<div class="border-b border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark rounded-t-lg px-2">
+<div class="flex gap-6 overflow-x-auto">
+<a class="flex items-center gap-2 border-b-[3px] border-primary px-4 py-4 text-primary" href="#">
+<span class="material-symbols-outlined text-[20px]">settings_backup_restore</span>
+<p class="text-sm font-bold whitespace-nowrap">Backup Operations</p>
+</a>
+<a class="flex items-center gap-2 border-b-[3px] border-transparent px-4 py-4 text-text-secondary-light dark:text-text-secondary-dark hover:text-text-light dark:hover:text-text-dark transition-colors" href="#">
+<span class="material-symbols-outlined text-[20px]">cloud_upload</span>
+<p class="text-sm font-bold whitespace-nowrap">Restore Data</p>
+</a>
+<a class="flex items-center gap-2 border-b-[3px] border-transparent px-4 py-4 text-text-secondary-light dark:text-text-secondary-dark hover:text-text-light dark:hover:text-text-dark transition-colors" href="/company_settings.html">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+<p class="text-sm font-bold whitespace-nowrap">Settings</p>
+</a>
+</div>
+</div>
+<!-- Tab Content Panel -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-b-lg rounded-tr-lg border border-border-light dark:border-border-dark shadow-sm -mt-6 p-6">
+<!-- Auto Backup Toggle Section -->
+<div class="flex items-center justify-between p-4 bg-background-light dark:bg-background-dark rounded-lg border border-border-light dark:border-border-dark mb-6">
+<div class="flex gap-4">
+<div class="p-3 bg-white dark:bg-gray-800 rounded-full shadow-sm border border-border-light dark:border-border-dark h-fit">
+<span class="material-symbols-outlined text-primary">autorenew</span>
+</div>
+<div>
+<h3 class="text-base font-bold text-text-light dark:text-white">Automatic Local Backup</h3>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mt-1">Scheduled daily at 11:00 PM to Local Drive (D:/Backups)</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox" value=""/>
+<div class="w-11 h-6 bg-gray-200 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary/30 dark:peer-focus:ring-primary/80 rounded-full peer dark:bg-gray-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all dark:border-gray-600 peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Filter & Search for Table -->
+<div class="flex flex-col sm:flex-row justify-between items-center gap-4 mb-4">
+<h3 class="text-lg font-bold text-text-light dark:text-white">Recent Backups</h3>
+<div class="relative w-full sm:w-auto">
+<span class="absolute inset-y-0 left-0 flex items-center pl-3 text-text-secondary-light dark:text-text-secondary-dark">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</span>
+<input class="pl-10 pr-4 py-2 w-full sm:w-64 text-sm bg-background-light dark:bg-background-dark border border-border-light dark:border-border-dark rounded-lg focus:ring-1 focus:ring-primary focus:border-primary text-text-light dark:text-text-dark" placeholder="Search backup files..." type="text"/>
+</div>
+</div>
+<!-- Backup Table -->
+<div class="overflow-x-auto rounded-lg border border-border-light dark:border-border-dark">
+<table class="w-full text-left text-sm whitespace-nowrap">
+<thead class="bg-gray-50 dark:bg-gray-800 text-text-secondary-light dark:text-text-secondary-dark font-semibold uppercase text-xs tracking-wider border-b border-border-light dark:border-border-dark">
+<tr>
+<th class="px-6 py-4" scope="col">File Name</th>
+<th class="px-6 py-4" scope="col">Date &amp; Time</th>
+<th class="px-6 py-4" scope="col">Size</th>
+<th class="px-6 py-4" scope="col">Type</th>
+<th class="px-6 py-4 text-right" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark bg-surface-light dark:bg-surface-dark">
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4 font-medium text-text-light dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark text-[18px]">description</span>
+                                        backup_2023_10_26.sql
+                                    </td>
+<td class="px-6 py-4 text-text-secondary-light dark:text-text-secondary-dark">Oct 26, 2023 02:00 PM</td>
+<td class="px-6 py-4 text-text-secondary-light dark:text-text-secondary-dark">4.2 GB</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300">
+                                            Auto
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1.5 hover:bg-background-light dark:hover:bg-background-dark rounded text-text-secondary-light dark:text-text-secondary-dark transition-colors" title="Download">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+<button class="p-1.5 hover:bg-red-50 dark:hover:bg-red-900/20 rounded text-red-600 dark:text-red-400 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4 font-medium text-text-light dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark text-[18px]">description</span>
+                                        backup_manual_v2.sql
+                                    </td>
+<td class="px-6 py-4 text-text-secondary-light dark:text-text-secondary-dark">Oct 25, 2023 10:15 AM</td>
+<td class="px-6 py-4 text-text-secondary-light dark:text-text-secondary-dark">4.1 GB</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-purple-100 text-purple-800 dark:bg-purple-900 dark:text-purple-300">
+                                            Manual
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1.5 hover:bg-background-light dark:hover:bg-background-dark rounded text-text-secondary-light dark:text-text-secondary-dark transition-colors" title="Download">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+<button class="p-1.5 hover:bg-red-50 dark:hover:bg-red-900/20 rounded text-red-600 dark:text-red-400 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors">
+<td class="px-6 py-4 font-medium text-text-light dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark text-[18px]">description</span>
+                                        backup_2023_10_25.sql
+                                    </td>
+<td class="px-6 py-4 text-text-secondary-light dark:text-text-secondary-dark">Oct 25, 2023 02:00 PM</td>
+<td class="px-6 py-4 text-text-secondary-light dark:text-text-secondary-dark">4.1 GB</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-300">
+                                            Auto
+                                        </span>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="p-1.5 hover:bg-background-light dark:hover:bg-background-dark rounded text-text-secondary-light dark:text-text-secondary-dark transition-colors" title="Download">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+<button class="p-1.5 hover:bg-red-50 dark:hover:bg-red-900/20 rounded text-red-600 dark:text-red-400 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="mt-4 flex justify-between items-center text-sm text-text-secondary-light dark:text-text-secondary-dark">
+<p>Showing 1-3 of 24 backups</p>
+<div class="flex gap-1">
+<button class="px-3 py-1 rounded border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800 disabled:opacity-50">Previous</button>
+<button class="px-3 py-1 rounded border border-border-light dark:border-border-dark hover:bg-gray-50 dark:hover:bg-gray-800">Next</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Settings / Restore Context / Info -->
+<div class="lg:col-span-1 flex flex-col gap-6">
+<!-- Quick Restore Panel -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-border-light dark:border-border-dark shadow-sm p-6 relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4 opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[120px] text-primary">cloud_upload</span>
+</div>
+<h3 class="text-lg font-bold text-text-light dark:text-white mb-2 relative z-10">Restore from File</h3>
+<p class="text-sm text-text-secondary-light dark:text-text-secondary-dark mb-6 relative z-10">
+                        Upload a <code class="bg-gray-100 dark:bg-gray-800 px-1 py-0.5 rounded text-xs font-mono">.sql</code> or <code class="bg-gray-100 dark:bg-gray-800 px-1 py-0.5 rounded text-xs font-mono">.zip</code> backup file to restore data.
+                    </p>
+<div class="border-2 border-dashed border-border-light dark:border-border-dark hover:border-primary/50 hover:bg-primary/5 rounded-lg p-6 flex flex-col items-center justify-center text-center transition-all cursor-pointer bg-background-light dark:bg-background-dark relative z-10">
+<span class="material-symbols-outlined text-[32px] text-text-secondary-light dark:text-text-secondary-dark mb-2">upload_file</span>
+<p class="text-sm font-medium text-text-light dark:text-white">Click to upload or drag &amp; drop</p>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark mt-1">Max file size: 10GB</p>
+</div>
+<div class="mt-4 p-3 bg-amber-50 dark:bg-amber-900/20 border border-amber-100 dark:border-amber-900/30 rounded-lg flex gap-3 items-start relative z-10">
+<span class="material-symbols-outlined text-amber-600 dark:text-amber-500 text-[20px] shrink-0 mt-0.5">warning</span>
+<p class="text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
+<strong>Warning:</strong> Restoring will overwrite the current database for <span class="font-semibold underline decoration-amber-400">Acme Corp</span>. Ensure no users are currently logged in.
+                        </p>
+</div>
+</div>
+<!-- Backup Configuration Summary -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-border-light dark:border-border-dark shadow-sm p-6">
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-text-light dark:text-white">Retention Policy</h3>
+<button class="text-xs font-semibold text-primary hover:underline">Edit</button>
+</div>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark text-[20px] mt-0.5">folder_delete</span>
+<div>
+<p class="text-sm font-medium text-text-light dark:text-white">Local Retention</p>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Keep last 30 daily backups</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark text-[20px] mt-0.5">cloud_done</span>
+<div>
+<p class="text-sm font-medium text-text-light dark:text-white">Cloud Sync</p>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark flex items-center gap-1">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+                                    Synced to AWS S3 (Mumbai)
+                                </p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<span class="material-symbols-outlined text-text-secondary-light dark:text-text-secondary-dark text-[20px] mt-0.5">notifications_active</span>
+<div>
+<p class="text-sm font-medium text-text-light dark:text-white">Notifications</p>
+<p class="text-xs text-text-secondary-light dark:text-text-secondary-dark">Email alert on failure only</p>
+</div>
+</li>
+</ul>
+</div>
+<!-- Disk Usage Mini-Widget -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl border border-border-light dark:border-border-dark shadow-sm p-6">
+<h3 class="text-sm font-bold text-text-light dark:text-white mb-3">Disk Space (Drive D:/)</h3>
+<div class="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2.5 mb-2">
+<div class="bg-primary h-2.5 rounded-full" style="width: 45%"></div>
+</div>
+<div class="flex justify-between text-xs text-text-secondary-light dark:text-text-secondary-dark">
+<span>Used: 450GB</span>
+<span>Free: 550GB</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>

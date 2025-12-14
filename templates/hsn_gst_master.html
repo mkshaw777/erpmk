@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HSN / GST Master - ERP System</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-white antialiased overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Side Navigation -->
+<aside class="w-64 shrink-0 flex flex-col bg-white dark:bg-slate-900 border-r border-slate-200 dark:border-slate-800 h-full overflow-y-auto transition-colors">
+<div class="p-6 flex items-center gap-3">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 bg-slate-200" data-alt="Abstract geometric logo in shades of blue" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCVUhXL72FtAYr9vspknQrLZlpioNzNPIUCCgjNOBc8tg-PvRb7CCwCjN-7JwI2626of88oY3xPgidTVIJJds3tZ6HYAh4AFOSG0EjXyOhMXbQMfEyCbQ_QCghm8NEvobCCiZckC6wj5o_aQQVaQH1d27L4JSSrCIxTshjVdTdyDkBa0Y74we3gY-tgR19ZVQlXrX2-kxXiYvA9HSIrifTwf3QOZn_FoAQqxhTIv2EH2PljyO0bcCqHrU_0mJ1IhFH6CkIxOOaBpg");'></div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-bold leading-normal">ERP System</h1>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-normal leading-normal">Admin Console</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 px-3 py-2 flex-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-primary transition-all group" href="/erp_dashboard_1.html">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">dashboard</span>
+<span class="text-sm font-medium leading-normal">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">domain</span>
+<span class="text-sm font-medium leading-normal">Company</span>
+</a>
+<!-- Active Item -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary dark:text-blue-400 transition-all" href="#">
+<span class="material-symbols-outlined text-2xl fill-1">dns</span>
+<span class="text-sm font-bold leading-normal">Masters</span>
+</a>
+<div class="pl-11 pr-3 flex flex-col gap-1 pb-2">
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm py-1 font-medium" href="#">Customer Master</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm py-1 font-medium" href="#">Vendor Master</a>
+<a class="text-primary dark:text-blue-400 text-sm py-1 font-bold" href="#">HSN / GST Master</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm py-1 font-medium" href="#">Item Master</a>
+</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">receipt_long</span>
+<span class="text-sm font-medium leading-normal">Transactions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-primary transition-all group" href="/trial_balance_report.html">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">bar_chart</span>
+<span class="text-sm font-medium leading-normal">Reports</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-primary transition-all group" href="/company_settings.html">
+<span class="material-symbols-outlined text-2xl group-hover:text-primary transition-colors">settings</span>
+<span class="text-sm font-medium leading-normal">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<button class="flex items-center gap-3 w-full rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 p-2 transition-colors">
+<div class="bg-slate-200 dark:bg-slate-700 rounded-full size-8 flex items-center justify-center text-xs font-bold text-slate-600 dark:text-slate-300">JS</div>
+<div class="flex flex-col items-start">
+<span class="text-sm font-medium text-slate-900 dark:text-white">Jane Smith</span>
+<span class="text-xs text-slate-500 dark:text-slate-400">Finance Manager</span>
+</div>
+</button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Top Header & Breadcrumbs -->
+<header class="flex-none px-8 pt-8 pb-4">
+<div class="flex flex-wrap gap-2 mb-4">
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm font-medium leading-normal transition-colors" href="#">Home</a>
+<span class="text-slate-400 dark:text-slate-600 text-sm font-medium leading-normal">/</span>
+<a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm font-medium leading-normal transition-colors" href="/company_settings.html">Master Settings</a>
+<span class="text-slate-400 dark:text-slate-600 text-sm font-medium leading-normal">/</span>
+<span class="text-slate-900 dark:text-white text-sm font-semibold leading-normal">HSN / GST Master</span>
+</div>
+<div class="flex flex-wrap justify-between items-end gap-6">
+<div class="flex flex-col gap-2 max-w-2xl">
+<h1 class="text-slate-900 dark:text-white text-3xl font-black leading-tight tracking-tight">HSN / GST Master</h1>
+<p class="text-slate-500 dark:text-slate-400 text-base font-normal leading-normal">
+                            Manage Harmonized System of Nomenclature (HSN) codes and associated Goods and Services Tax (GST) rates for billing and inventory.
+                        </p>
+</div>
+<button class="flex items-center gap-2 bg-primary hover:bg-blue-600 text-white rounded-lg px-5 py-2.5 transition-all shadow-sm shadow-blue-500/20 active:scale-95">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span class="text-sm font-bold leading-normal">Add New HSN</span>
+</button>
+</div>
+</header>
+<!-- Filters & Actions Bar -->
+<div class="flex-none px-8 py-4">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white dark:bg-slate-900 p-1 rounded-xl border border-transparent dark:border-slate-800">
+<!-- Search -->
+<div class="relative flex-1 max-w-md">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2.5 bg-slate-50 dark:bg-slate-800 border-none ring-1 ring-slate-200 dark:ring-slate-700 rounded-lg text-sm text-slate-900 dark:text-white placeholder-slate-400 focus:ring-2 focus:ring-primary outline-none transition-all" placeholder="Search by HSN Code or Description..." type="text"/>
+</div>
+<!-- Chips / Filters -->
+<div class="flex items-center gap-2 overflow-x-auto pb-1 md:pb-0 scrollbar-hide">
+<span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mr-1">Tax Slab:</span>
+<button class="flex h-8 items-center justify-center rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-3 transition-colors text-sm font-medium">
+                            All
+                        </button>
+<button class="flex h-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 px-3 transition-colors text-sm font-medium">
+                            5%
+                        </button>
+<button class="flex h-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 px-3 transition-colors text-sm font-medium">
+                            12%
+                        </button>
+<button class="flex h-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 px-3 transition-colors text-sm font-medium">
+                            18%
+                        </button>
+<button class="flex h-8 items-center justify-center rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 px-3 transition-colors text-sm font-medium">
+                            28%
+                        </button>
+<div class="w-px h-6 bg-slate-200 dark:bg-slate-700 mx-1"></div>
+<button class="flex h-8 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 hover:border-slate-300 dark:hover:border-slate-600 px-3 transition-colors gap-1.5 group">
+<span class="material-symbols-outlined text-[18px] text-slate-400 group-hover:text-slate-600 dark:group-hover:text-slate-200">filter_list</span>
+<span class="text-sm font-medium">More Filters</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Data Table Section -->
+<div class="flex-1 px-8 pb-8 overflow-hidden flex flex-col">
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-col h-full overflow-hidden">
+<!-- Table Header Actions (Bulk) -->
+<div class="flex items-center justify-between p-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/50 min-h-[48px]">
+<p class="text-xs font-medium text-slate-500 dark:text-slate-400 pl-2">Showing 1-7 of 124 entries</p>
+<div class="flex items-center gap-2">
+<button class="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 rounded text-slate-500 dark:text-slate-400 transition-colors" title="Export CSV">
+<span class="material-symbols-outlined text-[20px]">download</span>
+</button>
+<button class="p-1.5 hover:bg-slate-200 dark:hover:bg-slate-700 rounded text-slate-500 dark:text-slate-400 transition-colors" title="Refresh">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+</button>
+</div>
+</div>
+<!-- Scrollable Table -->
+<div class="overflow-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead class="bg-slate-50 dark:bg-slate-800 sticky top-0 z-10 shadow-sm">
+<tr>
+<th class="p-4 w-12 border-b border-slate-200 dark:border-slate-700">
+<input class="rounded border-slate-300 text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</th>
+<th class="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700 cursor-pointer group hover:text-primary transition-colors">
+<div class="flex items-center gap-1">
+                                            HSN Code
+                                            <span class="material-symbols-outlined text-[16px] opacity-0 group-hover:opacity-100 transition-opacity">arrow_drop_down</span>
+</div>
+</th>
+<th class="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700 w-1/3">
+                                        Description
+                                    </th>
+<th class="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700 text-right">
+                                        GST Rate
+                                    </th>
+<th class="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700 text-right">
+                                        CGST
+                                    </th>
+<th class="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700 text-right">
+                                        SGST
+                                    </th>
+<th class="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700 text-right">
+                                        IGST
+                                    </th>
+<th class="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700">
+                                        Status
+                                    </th>
+<th class="p-4 text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-700 text-center">
+                                        Actions
+                                    </th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="p-4 align-middle">
+<input class="rounded border-slate-300 text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4 text-sm font-medium text-slate-900 dark:text-white font-mono">8517</td>
+<td class="p-4 text-sm text-slate-600 dark:text-slate-300">
+                                        Telephone sets, including smartphones and other voice...
+                                    </td>
+<td class="p-4 text-sm font-bold text-slate-900 dark:text-white text-right">18%</td>
+<td class="p-4 text-sm text-slate-500 dark:text-slate-400 text-right">9%</td>
+<td class="p-4 text-sm text-slate-500 dark:text-slate-400 text-right">9%</td>
+<td class="p-4 text-sm text-slate-500 dark:text-slate-400 text-right">18%</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
+                                            Active
+                                        </span>
+</td>
+<td class="p-4 text-center">
+<div class="flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-slate-400 hover:text-primary transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="text-slate-400 hover:text-red-600 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 - Active Row Example -->
+<tr class="bg-blue-50/50 dark:bg-blue-900/10 border-l-2 border-primary">
+<td class="p-4 align-middle">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4 text-sm font-medium text-primary dark:text-blue-400 font-mono">8471</td>
+<td class="p-4 text-sm text-slate-900 dark:text-slate-200 font-medium">
+                                        Automatic data processing machines and units thereof...
+                                    </td>
+<td class="p-4 text-sm font-bold text-slate-900 dark:text-white text-right">18%</td>
+<td class="p-4 text-sm text-slate-500 dark:text-slate-400 text-right">9%</td>
+<td class="p-4 text-sm text-slate-500 dark:text-slate-400 text-right">9%</td>
+<td class="p-4 text-sm text-slate-500 dark:text-slate-400 text-right">18%</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
+                                            Active
+                                        </span>
+</td>
+<td class="p-4 text-center">
+<div class="flex items-center justify-center gap-2">
+<button class="text-primary hover:text-blue-700 transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="text-slate-400 hover:text-red-600 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="p-4 align-middle">
+<input class="rounded border-slate-300 text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4 text-sm font-medium text-slate-900 dark:text-white font-mono">4820</td>
+<td class="p-4 text-sm text-slate-600 dark:text-slate-300">
+                                        Registers, account books, note books, order books...
+                                    </td>
+<td class="p-4 text-sm font-bold text-slate-900 dark:text-white text-right">12%</td>
+<td class="p-4 text-sm text-slate-500 dark:text-slate-400 text-right">6%</td>
+<td class="p-4 text-sm text-slate-500 dark:text-slate-400 text-right">6%</td>
+<td class="p-4 text-sm text-slate-500 dark:text-slate-400 text-right">12%</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
+                                            Active
+                                        </span>
+</td>
+<td class="p-4 text-center">
+<div class="flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-slate-400 hover:text-primary transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="text-slate-400 hover:text-red-600 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 - Inactive -->
+<tr class="bg-slate-50/50 dark:bg-slate-800/30 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="p-4 align-middle">
+<input class="rounded border-slate-300 text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4 text-sm font-medium text-slate-500 dark:text-slate-400 font-mono">9983</td>
+<td class="p-4 text-sm text-slate-500 dark:text-slate-400 italic">
+                                        Other professional, technical and business services (Legacy)
+                                    </td>
+<td class="p-4 text-sm font-bold text-slate-500 dark:text-slate-400 text-right">18%</td>
+<td class="p-4 text-sm text-slate-400 dark:text-slate-500 text-right">9%</td>
+<td class="p-4 text-sm text-slate-400 dark:text-slate-500 text-right">9%</td>
+<td class="p-4 text-sm text-slate-400 dark:text-slate-500 text-right">18%</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600 dark:bg-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-600">
+                                            Inactive
+                                        </span>
+</td>
+<td class="p-4 text-center">
+<div class="flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-slate-400 hover:text-primary transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="text-slate-400 hover:text-red-600 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="p-4 align-middle">
+<input class="rounded border-slate-300 text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4 text-sm font-medium text-slate-900 dark:text-white font-mono">1001</td>
+<td class="p-4 text-sm text-slate-600 dark:text-slate-300">
+                                        Wheat and meslin
+                                    </td>
+<td class="p-4 text-sm font-bold text-slate-900 dark:text-white text-right">0%</td>
+<td class="p-4 text-sm text-slate-500 dark:text-slate-400 text-right">0%</td>
+<td class="p-4 text-sm text-slate-500 dark:text-slate-400 text-right">0%</td>
+<td class="p-4 text-sm text-slate-500 dark:text-slate-400 text-right">0%</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
+                                            Active
+                                        </span>
+</td>
+<td class="p-4 text-center">
+<div class="flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-slate-400 hover:text-primary transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="text-slate-400 hover:text-red-600 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors group">
+<td class="p-4 align-middle">
+<input class="rounded border-slate-300 text-primary focus:ring-primary w-4 h-4 cursor-pointer" type="checkbox"/>
+</td>
+<td class="p-4 text-sm font-medium text-slate-900 dark:text-white font-mono">2201</td>
+<td class="p-4 text-sm text-slate-600 dark:text-slate-300">
+                                        Waters, including natural or artificial mineral waters...
+                                    </td>
+<td class="p-4 text-sm font-bold text-slate-900 dark:text-white text-right">18%</td>
+<td class="p-4 text-sm text-slate-500 dark:text-slate-400 text-right">9%</td>
+<td class="p-4 text-sm text-slate-500 dark:text-slate-400 text-right">9%</td>
+<td class="p-4 text-sm text-slate-500 dark:text-slate-400 text-right">18%</td>
+<td class="p-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-emerald-500/10 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20">
+                                            Active
+                                        </span>
+</td>
+<td class="p-4 text-center">
+<div class="flex items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-slate-400 hover:text-primary transition-colors" title="Edit">
+<span class="material-symbols-outlined text-[20px]">edit</span>
+</button>
+<button class="text-slate-400 hover:text-red-600 transition-colors" title="Delete">
+<span class="material-symbols-outlined text-[20px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between p-4 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+<button class="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors">Previous</button>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded bg-primary text-white text-sm font-bold shadow-sm">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-medium transition-colors">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-medium transition-colors">3</button>
+<span class="w-8 h-8 flex items-center justify-center text-slate-400">...</span>
+<button class="w-8 h-8 flex items-center justify-center rounded hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 text-sm font-medium transition-colors">12</button>
+</div>
+<button class="px-3 py-1.5 rounded border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Next</button>
+</div>
+</div>
+</div>
+<!-- Simple Overlay hint for "Add New" context - Visual only -->
+<!-- <div class="absolute inset-y-0 right-0 w-96 bg-white dark:bg-slate-900 shadow-2xl border-l border-slate-200 dark:border-slate-800 transform translate-x-full transition-transform duration-300"></div> -->
+</main>
+</div>
+</body></html>

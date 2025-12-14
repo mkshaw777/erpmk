@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>GST Summary Report - Acme ERP</title>
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Config -->
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "primary-dark": "#0f5bbd",
+                        "background-light": "#f8f9fa",
+                        "background-dark": "#101822",
+                        "surface-light": "#ffffff",
+                        "surface-dark": "#1e293b",
+                        "border-light": "#e2e8f0",
+                        "border-dark": "#334155",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for table containers */
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+
+        /* Tabular nums for financial data */
+        .tabular-nums {
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums;
+        }
+    </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Sidebar -->
+<aside class="w-64 shrink-0 flex flex-col border-r border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark transition-all duration-300">
+<div class="p-6 pb-2">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 shrink-0" data-alt="Abstract blue geometric logo representing a connected network" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAL9-zvMCJ6kdfmFF7dc1aQ6GYpS-yda3yDb8R0BlYLhKlppsfMi8ZHD19EYMLqDN-JbqBRS9RcTa6K4p-IHx_0ylDGBB5qABdc8xNYC76n9GddieW8ehcYuXBNK0qsudCyN5QRW8tk-3O18KiF0pq9BAp4E1CYrIrOiSMA63mgcD8n-WTOXf6Tt7wa8bgbH04CsvTvDA7eAN3Gd_ZJnrp9lu6jTuTgcd-MUQBCcc0u12CtzJnRMImcraDIm4GAA_eh6wo8LLdJrg");'></div>
+<h1 class="text-slate-900 dark:text-white text-lg font-bold leading-normal">Acme ERP</h1>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto px-4 py-6 flex flex-col gap-2">
+<!-- Navigation Items -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="/erp_dashboard_1.html">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors">dashboard</span>
+<p class="text-sm font-medium">Dashboard</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="/sales_invoice_1.html">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors">description</span>
+<p class="text-sm font-medium">Sales &amp; Invoicing</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="/purchase_invoice_1.html">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors">shopping_cart</span>
+<p class="text-sm font-medium">Purchases</p>
+</a>
+<!-- Active Item -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary dark:text-primary-400 transition-colors" href="/trial_balance_report.html">
+<span class="material-symbols-outlined fill-1">bar_chart</span>
+<p class="text-sm font-bold">GST Reports</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="/ledger_accounts_management.html">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors">account_balance</span>
+<p class="text-sm font-medium">Accounting</p>
+</a>
+<div class="mt-auto">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="/company_settings.html">
+<span class="material-symbols-outlined text-slate-500 dark:text-slate-400 group-hover:text-primary transition-colors">settings</span>
+<p class="text-sm font-medium">Settings</p>
+</a>
+</div>
+</nav>
+<!-- User Profile Stub -->
+<div class="p-4 border-t border-border-light dark:border-border-dark">
+<div class="flex items-center gap-3">
+<div class="size-9 rounded-full bg-slate-200 dark:bg-slate-700 bg-center bg-cover" data-alt="User avatar placeholder, smiling professional" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCOjCfUCkSEKomO2Lvy3hDUt-FJm6RbCxkAfwEDENydhoqBziFFN-m0Q4e-d5UapSa7gntM9ews3pZYVHKU7GW0HOaPtvm2bEHYhTe2U6nj9ITBbjj9gbBJ6c8L-NDstKKolR2cr_Gmyuh5639kAYjY6q75noYQyj6IuPg97W3v1K7u08_blC-dmjJcjkmf8A3A7Knj6Cn9EoK5zfcRYB4Z-nNyfgEA9LzpFU-oC_Lrac3mJBEeiNYx2PXS6FxP6DBEPI20N9x9-Q");'></div>
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-900 dark:text-white">Jane Doe</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Finance Manager</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full overflow-hidden relative">
+<!-- Top Header & Filters -->
+<header class="bg-surface-light dark:bg-surface-dark border-b border-border-light dark:border-border-dark shrink-0 z-10">
+<div class="max-w-7xl mx-auto px-6 py-5">
+<!-- Title Row -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">GST Summary Report</h2>
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-100 text-amber-800 dark:bg-amber-900/30 dark:text-amber-200">
+                                Filing Pending
+                            </span>
+</div>
+<p class="text-slate-500 dark:text-slate-400 text-sm">Consolidated view of Output GST (Liability) and Input GST (Credit).</p>
+</div>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg border border-border-light dark:border-border-dark bg-white dark:bg-surface-dark text-slate-700 dark:text-slate-200 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-[20px]">print</span>
+                            Print
+                        </button>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-primary-dark text-white text-sm font-medium transition-colors shadow-sm">
+<span class="material-symbols-outlined text-[20px]">download</span>
+                            Download PDF
+                        </button>
+</div>
+</div>
+<!-- Filters Row -->
+<div class="flex flex-wrap items-end gap-4 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-border-light dark:border-border-dark">
+<label class="flex flex-col gap-1.5 min-w-[240px] flex-1">
+<span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Company</span>
+<div class="relative">
+<select class="w-full appearance-none bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark text-slate-900 dark:text-white text-sm rounded-lg focus:ring-2 focus:ring-primary focus:border-primary block p-2.5 pr-10">
+<option>Acme Corp Pvt Ltd</option>
+<option>Acme Logistics</option>
+<option>Acme Retail</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-slate-400 pointer-events-none text-[20px]">expand_more</span>
+</div>
+</label>
+<label class="flex flex-col gap-1.5 min-w-[200px] flex-1">
+<span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Financial Period</span>
+<div class="relative">
+<select class="w-full appearance-none bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark text-slate-900 dark:text-white text-sm rounded-lg focus:ring-2 focus:ring-primary focus:border-primary block p-2.5 pr-10">
+<option>October 2023</option>
+<option>September 2023</option>
+<option>August 2023</option>
+<option>FY 2023-2024</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-slate-400 pointer-events-none text-[20px]">calendar_month</span>
+</div>
+</label>
+<label class="flex flex-col gap-1.5 min-w-[180px]">
+<span class="text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Return Type</span>
+<div class="relative">
+<select class="w-full appearance-none bg-white dark:bg-surface-dark border border-border-light dark:border-border-dark text-slate-900 dark:text-white text-sm rounded-lg focus:ring-2 focus:ring-primary focus:border-primary block p-2.5 pr-10">
+<option>GSTR-1 &amp; 3B</option>
+<option>GSTR-1 Only</option>
+<option>GSTR-3B Only</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-2.5 text-slate-400 pointer-events-none text-[20px]">description</span>
+</div>
+</label>
+<button class="h-[42px] px-5 rounded-lg bg-primary/10 text-primary hover:bg-primary/20 dark:text-primary-400 text-sm font-semibold transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+                        Refresh
+                    </button>
+</div>
+</div>
+</header>
+<!-- Scrollable Body -->
+<div class="flex-1 overflow-y-auto p-6 scroll-smooth">
+<div class="max-w-7xl mx-auto flex flex-col gap-6">
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Output GST -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-border-light dark:border-border-dark flex flex-col gap-1 relative overflow-hidden group hover:border-red-200 dark:hover:border-red-900/50 transition-colors">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-red-600">payments</span>
+</div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Output GST (Liability)</p>
+<div class="flex items-baseline gap-2 mt-1">
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white tabular-nums">₹ 12,45,000.00</h3>
+</div>
+<div class="mt-4 flex items-center gap-2 text-xs font-medium text-red-600 bg-red-50 dark:bg-red-900/20 px-2 py-1 rounded w-fit">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                            +12% vs last month
+                        </div>
+</div>
+<!-- Input GST -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl p-6 shadow-sm border border-border-light dark:border-border-dark flex flex-col gap-1 relative overflow-hidden group hover:border-emerald-200 dark:hover:border-emerald-900/50 transition-colors">
+<div class="absolute right-0 top-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-symbols-outlined text-6xl text-emerald-600">account_balance_wallet</span>
+</div>
+<p class="text-sm font-medium text-slate-500 dark:text-slate-400">Total Input GST (Credit)</p>
+<div class="flex items-baseline gap-2 mt-1">
+<h3 class="text-2xl font-bold text-slate-900 dark:text-white tabular-nums">₹ 8,20,000.00</h3>
+</div>
+<div class="mt-4 flex items-center gap-2 text-xs font-medium text-emerald-600 bg-emerald-50 dark:bg-emerald-900/20 px-2 py-1 rounded w-fit">
+<span class="material-symbols-outlined text-[16px]">trending_up</span>
+                            +5% vs last month
+                        </div>
+</div>
+<!-- Net Payable -->
+<div class="bg-primary rounded-xl p-6 shadow-lg shadow-primary/20 flex flex-col gap-1 relative overflow-hidden text-white">
+<div class="absolute -right-6 -top-6 size-32 rounded-full bg-white/10 blur-2xl"></div>
+<p class="text-sm font-medium text-primary-100">Net Payable</p>
+<div class="flex items-baseline gap-2 mt-1 relative z-10">
+<h3 class="text-3xl font-bold tabular-nums">₹ 4,25,000.00</h3>
+</div>
+<div class="mt-4 flex items-center gap-2 text-xs font-medium text-white/90 bg-white/20 px-2 py-1 rounded w-fit relative z-10">
+<span class="material-symbols-outlined text-[16px]">info</span>
+                            Due by 20th Oct
+                        </div>
+</div>
+</div>
+<!-- Detailed Breakdown Tables -->
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-6 pb-10">
+<!-- Outward Supplies (Liability) Table -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-border-light dark:border-border-dark flex flex-col overflow-hidden">
+<div class="px-6 py-4 border-b border-border-light dark:border-border-dark flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/30">
+<div class="flex items-center gap-2">
+<span class="bg-red-100 text-red-600 p-1 rounded">
+<span class="material-symbols-outlined text-[20px] block">arrow_upward</span>
+</span>
+<h3 class="font-semibold text-slate-900 dark:text-white">Outward Supplies (Liability)</h3>
+</div>
+<button class="text-primary text-sm font-medium hover:underline">View All Invoices</button>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-sm text-left">
+<thead class="text-xs text-slate-500 uppercase bg-slate-50 dark:bg-slate-800/50 dark:text-slate-400">
+<tr>
+<th class="px-6 py-3 font-medium" scope="col">Category</th>
+<th class="px-6 py-3 font-medium text-right" scope="col">Taxable Value</th>
+<th class="px-6 py-3 font-medium text-right" scope="col">Tax Amount</th>
+<th class="px-4 py-3 font-medium text-center" scope="col">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark">
+<tr class="bg-white dark:bg-surface-dark hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">B2B Invoices</td>
+<td class="px-6 py-4 text-right tabular-nums text-slate-600 dark:text-slate-300">₹ 80,00,000</td>
+<td class="px-6 py-4 text-right tabular-nums font-semibold text-slate-900 dark:text-white">₹ 14,40,000</td>
+<td class="px-4 py-4 text-center">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-surface-dark hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">B2C Large</td>
+<td class="px-6 py-4 text-right tabular-nums text-slate-600 dark:text-slate-300">₹ 5,00,000</td>
+<td class="px-6 py-4 text-right tabular-nums font-semibold text-slate-900 dark:text-white">₹ 90,000</td>
+<td class="px-4 py-4 text-center">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-surface-dark hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">B2C Small</td>
+<td class="px-6 py-4 text-right tabular-nums text-slate-600 dark:text-slate-300">₹ 2,00,000</td>
+<td class="px-6 py-4 text-right tabular-nums font-semibold text-slate-900 dark:text-white">₹ 36,000</td>
+<td class="px-4 py-4 text-center">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-surface-dark hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Exports</td>
+<td class="px-6 py-4 text-right tabular-nums text-slate-600 dark:text-slate-300">₹ 10,00,000</td>
+<td class="px-6 py-4 text-right tabular-nums font-semibold text-slate-900 dark:text-white">₹ 0</td>
+<td class="px-4 py-4 text-center">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+</td>
+</tr>
+</tbody>
+<tfoot class="bg-slate-50 dark:bg-slate-800/50 border-t border-border-light dark:border-border-dark">
+<tr>
+<th class="px-6 py-3 text-base font-bold text-slate-900 dark:text-white">Total</th>
+<th class="px-6 py-3 text-right text-base font-bold tabular-nums text-slate-900 dark:text-white">₹ 97,00,000</th>
+<th class="px-6 py-3 text-right text-base font-bold tabular-nums text-slate-900 dark:text-white">₹ 15,66,000</th>
+<th></th>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+<!-- Inward Supplies (ITC) Table -->
+<div class="bg-surface-light dark:bg-surface-dark rounded-xl shadow-sm border border-border-light dark:border-border-dark flex flex-col overflow-hidden">
+<div class="px-6 py-4 border-b border-border-light dark:border-border-dark flex justify-between items-center bg-slate-50/50 dark:bg-slate-800/30">
+<div class="flex items-center gap-2">
+<span class="bg-emerald-100 text-emerald-600 p-1 rounded">
+<span class="material-symbols-outlined text-[20px] block">arrow_downward</span>
+</span>
+<h3 class="font-semibold text-slate-900 dark:text-white">Inward Supplies (ITC)</h3>
+</div>
+<button class="text-primary text-sm font-medium hover:underline">View All Bills</button>
+</div>
+<div class="overflow-x-auto custom-scrollbar">
+<table class="w-full text-sm text-left">
+<thead class="text-xs text-slate-500 uppercase bg-slate-50 dark:bg-slate-800/50 dark:text-slate-400">
+<tr>
+<th class="px-6 py-3 font-medium" scope="col">Category</th>
+<th class="px-6 py-3 font-medium text-right" scope="col">Taxable Value</th>
+<th class="px-6 py-3 font-medium text-right" scope="col">Tax Amount</th>
+<th class="px-4 py-3 font-medium text-center" scope="col">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border-light dark:divide-border-dark">
+<tr class="bg-white dark:bg-surface-dark hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">B2B Purchase</td>
+<td class="px-6 py-4 text-right tabular-nums text-slate-600 dark:text-slate-300">₹ 40,00,000</td>
+<td class="px-6 py-4 text-right tabular-nums font-semibold text-slate-900 dark:text-white">₹ 7,20,000</td>
+<td class="px-4 py-4 text-center">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-surface-dark hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Import of Goods</td>
+<td class="px-6 py-4 text-right tabular-nums text-slate-600 dark:text-slate-300">₹ 5,00,000</td>
+<td class="px-6 py-4 text-right tabular-nums font-semibold text-slate-900 dark:text-white">₹ 90,000</td>
+<td class="px-4 py-4 text-center">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-surface-dark hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Import of Services</td>
+<td class="px-6 py-4 text-right tabular-nums text-slate-600 dark:text-slate-300">₹ 50,000</td>
+<td class="px-6 py-4 text-right tabular-nums font-semibold text-slate-900 dark:text-white">₹ 9,000</td>
+<td class="px-4 py-4 text-center">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+</td>
+</tr>
+<tr class="bg-white dark:bg-surface-dark hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-6 py-4 font-medium text-slate-900 dark:text-white">Reverse Charge</td>
+<td class="px-6 py-4 text-right tabular-nums text-slate-600 dark:text-slate-300">₹ 10,000</td>
+<td class="px-6 py-4 text-right tabular-nums font-semibold text-slate-900 dark:text-white">₹ 1,000</td>
+<td class="px-4 py-4 text-center">
+<button class="text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-[20px]">visibility</span></button>
+</td>
+</tr>
+</tbody>
+<tfoot class="bg-slate-50 dark:bg-slate-800/50 border-t border-border-light dark:border-border-dark">
+<tr>
+<th class="px-6 py-3 text-base font-bold text-slate-900 dark:text-white">Total</th>
+<th class="px-6 py-3 text-right text-base font-bold tabular-nums text-slate-900 dark:text-white">₹ 45,60,000</th>
+<th class="px-6 py-3 text-right text-base font-bold tabular-nums text-slate-900 dark:text-white">₹ 8,20,000</th>
+<th></th>
+</tr>
+</tfoot>
+</table>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<div class="mt-auto border-t border-border-light dark:border-border-dark py-6 text-center text-xs text-slate-400">
+<p>Last synchronized: 2 mins ago • Data is based on current ledger entries.</p>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

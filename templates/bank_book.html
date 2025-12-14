@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bank Book - ERP</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "mono": ["ui-monospace", "SFMono-Regular", "Menlo", "Monaco", "Consolas", "Liberation Mono", "Courier New", "monospace"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#0d131b] dark:text-white font-display overflow-hidden">
+<div class="flex h-screen w-full">
+<!-- Side Navigation -->
+<aside class="flex w-64 flex-col border-r border-[#e7ecf3] bg-white dark:bg-[#1a202c] dark:border-gray-700 flex-shrink-0">
+<div class="flex h-full flex-col justify-between p-4">
+<div class="flex flex-col gap-4">
+<!-- Logo / App Name -->
+<div class="flex gap-3 px-2 py-2">
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10" data-alt="Abstract geometric blue logo representing global finance" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDnMa-jjBwcMc1-rHcN400jfFIkckYCMRjsITUH0eLZO9XAhNQIQK29V4dMv75Xiap0EyXxD6AZAgPsfaZS6WlInQHEkOlKcPPx3xkCJCVLcHZ3V0X_mKtQhrcFCNnboq88XNYZASOnpw1yXLcUFovu4_JDb2TRkLy4yWKOdbTJrV5tiFT-vbiBis4lw_Xdz6Y-XS0JpUGjAHfz61IBqZmMKL5arVpD2T6LpsyFdVFNfGYY9QZEOJC4gGy7l4eKDrqkOqfdqa39aw");'></div>
+<div class="flex flex-col justify-center">
+<h1 class="text-[#0d131b] dark:text-white text-base font-bold leading-normal">Global ERP</h1>
+<p class="text-[#4c6c9a] text-xs font-normal leading-normal">Multi-Company Edition</p>
+</div>
+</div>
+<!-- Nav Items -->
+<div class="flex flex-col gap-1 mt-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#4c6c9a] hover:bg-slate-50 hover:text-[#0d131b] transition-colors group" href="/erp_dashboard_1.html">
+<span class="material-symbols-outlined text-[24px] group-hover:text-primary transition-colors">dashboard</span>
+<p class="text-sm font-medium leading-normal">Dashboard</p>
+</a>
+<!-- Active Item -->
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-[#e7ecf3] dark:bg-slate-700 text-[#0d131b] dark:text-white" href="#">
+<span class="material-symbols-outlined text-[24px] text-primary fill-1">account_balance</span>
+<p class="text-sm font-medium leading-normal">Banking</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#4c6c9a] hover:bg-slate-50 hover:text-[#0d131b] transition-colors group" href="/sales_invoice_1.html">
+<span class="material-symbols-outlined text-[24px] group-hover:text-primary transition-colors">point_of_sale</span>
+<p class="text-sm font-medium leading-normal">Sales</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#4c6c9a] hover:bg-slate-50 hover:text-[#0d131b] transition-colors group" href="/purchase_invoice_1.html">
+<span class="material-symbols-outlined text-[24px] group-hover:text-primary transition-colors">shopping_bag</span>
+<p class="text-sm font-medium leading-normal">Purchases</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#4c6c9a] hover:bg-slate-50 hover:text-[#0d131b] transition-colors group" href="/stock_summary_report.html">
+<span class="material-symbols-outlined text-[24px] group-hover:text-primary transition-colors">inventory_2</span>
+<p class="text-sm font-medium leading-normal">Inventory</p>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#4c6c9a] hover:bg-slate-50 hover:text-[#0d131b] transition-colors group" href="/trial_balance_report.html">
+<span class="material-symbols-outlined text-[24px] group-hover:text-primary transition-colors">description</span>
+<p class="text-sm font-medium leading-normal">Reports</p>
+</a>
+</div>
+</div>
+<!-- Bottom Actions -->
+<div class="flex flex-col gap-2">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-[#4c6c9a] hover:bg-slate-50 hover:text-[#0d131b] transition-colors" href="/company_settings.html">
+<span class="material-symbols-outlined text-[24px]">settings</span>
+<p class="text-sm font-medium leading-normal">Settings</p>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex flex-1 flex-col h-full overflow-hidden relative">
+<!-- Top Header -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-[#e7ecf3] bg-white dark:bg-[#1a202c] dark:border-gray-700 px-6 py-3 flex-shrink-0 z-10">
+<div class="flex items-center gap-4">
+<!-- Breadcrumbs -->
+<div class="flex items-center gap-2 text-sm">
+<a class="text-[#4c6c9a] hover:text-primary font-medium" href="#">Home</a>
+<span class="material-symbols-outlined text-[#94a3b8] text-base">chevron_right</span>
+<a class="text-[#4c6c9a] hover:text-primary font-medium" href="#">Finance</a>
+<span class="material-symbols-outlined text-[#94a3b8] text-base">chevron_right</span>
+<span class="text-[#0d131b] dark:text-white font-semibold">Bank Book</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<!-- Global Search -->
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#94a3b8]">search</span>
+<input class="form-input h-10 w-64 rounded-lg border-none bg-[#f1f5f9] pl-10 pr-4 text-sm text-[#0d131b] placeholder:text-[#64748b] focus:ring-1 focus:ring-primary dark:bg-slate-700 dark:text-white" placeholder="Search ERP..." type="text"/>
+</div>
+<button class="relative flex h-10 w-10 items-center justify-center rounded-lg text-[#4c6c9a] hover:bg-[#f1f5f9] dark:hover:bg-slate-700">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2.5 right-2.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-white dark:ring-[#1a202c]"></span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 border border-[#e2e8f0] cursor-pointer" data-alt="Profile picture of the current user" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDsJkC5C6upnL2hPnbfqmDf3_TtB1_5EuO1iQc60oiy1GNXxD0mX-I3okt-qFgUHRp2J3b26VJSC8USZyX6_DVxdizkFF1KUL7TWtgHiOgCTUBynJS76_MVSwvkc0hffSZ3sbw-zZ76PbTEqymHElWlFdYn58mZIgFmsjr_gaQVExZfNbtLssKoyDVbm6xZFNV4rVJz34sew8LQsZDbPww3T3NJSiHiyzLMlu9gGgKJewrFu8WGvalu-7twyFph3MSeDTuCjztmqg");'></div>
+</div>
+</header>
+<!-- Scrollable Content -->
+<div class="flex flex-1 flex-col overflow-y-auto bg-background-light dark:bg-background-dark">
+<div class="w-full max-w-[1400px] mx-auto p-6 flex flex-col gap-6">
+<!-- Page Controls & Title -->
+<div class="flex flex-wrap items-end justify-between gap-4">
+<div class="flex flex-col gap-1">
+<h1 class="text-2xl font-bold text-[#0d131b] dark:text-white">Bank Book</h1>
+<p class="text-sm text-[#4c6c9a]">Manage cash flow and reconcile transactions</p>
+</div>
+<div class="flex flex-wrap items-center gap-3">
+<!-- Company Selector -->
+<div class="relative min-w-[200px]">
+<label class="block text-xs font-semibold text-[#4c6c9a] mb-1">Company</label>
+<select class="w-full h-10 rounded-lg border-[#cbd5e1] bg-white text-sm text-[#0d131b] focus:border-primary focus:ring-primary dark:bg-slate-800 dark:border-slate-600 dark:text-white">
+<option>Acme Corp Ltd.</option>
+<option>Acme Subsidiaries Inc.</option>
+<option>Global Logistics LLC</option>
+</select>
+</div>
+<!-- Account Selector -->
+<div class="relative min-w-[240px]">
+<label class="block text-xs font-semibold text-[#4c6c9a] mb-1">Bank Account</label>
+<select class="w-full h-10 rounded-lg border-[#cbd5e1] bg-white text-sm text-[#0d131b] focus:border-primary focus:ring-primary dark:bg-slate-800 dark:border-slate-600 dark:text-white">
+<option>HDFC Bank - 00238 (Operating)</option>
+<option>SBI Bank - 99821 (Payroll)</option>
+<option>Citi Bank - 11029 (Forex)</option>
+</select>
+</div>
+<!-- Date Range -->
+<div class="relative min-w-[200px]">
+<label class="block text-xs font-semibold text-[#4c6c9a] mb-1">Period</label>
+<div class="flex items-center h-10 w-full rounded-lg border border-[#cbd5e1] bg-white px-3 text-sm text-[#0d131b] dark:bg-slate-800 dark:border-slate-600 dark:text-white cursor-pointer hover:border-primary">
+<span class="material-symbols-outlined text-[#64748b] mr-2 text-[20px]">calendar_month</span>
+<span>Oct 1 - Oct 31, 2023</span>
+</div>
+</div>
+</div>
+</div>
+<!-- KPI Cards -->
+<div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+<div class="rounded-xl border border-[#e2e8f0] bg-white p-5 shadow-sm dark:bg-[#1a202c] dark:border-gray-700">
+<p class="text-sm font-medium text-[#64748b]">Opening Balance</p>
+<p class="mt-2 text-2xl font-bold font-mono tracking-tight text-[#0d131b] dark:text-white">$12,450.00</p>
+<p class="mt-1 text-xs text-[#64748b]">As of Oct 1, 2023</p>
+</div>
+<div class="rounded-xl border border-[#e2e8f0] bg-white p-5 shadow-sm dark:bg-[#1a202c] dark:border-gray-700">
+<p class="text-sm font-medium text-[#64748b]">Total Credits (In)</p>
+<div class="flex items-baseline gap-2">
+<p class="mt-2 text-2xl font-bold font-mono tracking-tight text-emerald-600">+$5,200.00</p>
+<span class="material-symbols-outlined text-emerald-600 text-sm">arrow_upward</span>
+</div>
+<p class="mt-1 text-xs text-[#64748b]">12 Transactions</p>
+</div>
+<div class="rounded-xl border border-[#e2e8f0] bg-white p-5 shadow-sm dark:bg-[#1a202c] dark:border-gray-700">
+<p class="text-sm font-medium text-[#64748b]">Total Debits (Out)</p>
+<div class="flex items-baseline gap-2">
+<p class="mt-2 text-2xl font-bold font-mono tracking-tight text-rose-600">-$2,100.00</p>
+<span class="material-symbols-outlined text-rose-600 text-sm">arrow_downward</span>
+</div>
+<p class="mt-1 text-xs text-[#64748b]">8 Transactions</p>
+</div>
+<div class="rounded-xl border border-l-4 border-l-primary border-y-[#e2e8f0] border-r-[#e2e8f0] bg-white p-5 shadow-sm dark:bg-[#1a202c] dark:border-gray-700 dark:border-l-primary">
+<p class="text-sm font-medium text-[#64748b]">Closing Balance</p>
+<p class="mt-2 text-2xl font-bold font-mono tracking-tight text-primary">$15,550.00</p>
+<p class="mt-1 text-xs text-[#64748b]">Current Available</p>
+</div>
+</div>
+<!-- Main Action Toolbar -->
+<div class="flex flex-wrap items-center justify-between gap-4 rounded-xl bg-white p-2 shadow-sm border border-[#e2e8f0] dark:bg-[#1a202c] dark:border-gray-700">
+<div class="flex items-center gap-2 px-2">
+<button class="flex items-center justify-center gap-2 rounded-lg bg-primary px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Add Receipt</span>
+</button>
+<button class="flex items-center justify-center gap-2 rounded-lg bg-white border border-[#cbd5e1] px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 hover:text-rose-600 hover:border-rose-200 transition-colors dark:bg-slate-800 dark:border-slate-600 dark:text-white">
+<span class="material-symbols-outlined text-[20px]">remove</span>
+<span>Add Payment</span>
+</button>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-600 mx-2"></div>
+<button class="flex items-center justify-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-[#4c6c9a] hover:bg-slate-100 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[20px]">upload_file</span>
+                             Import Statement
+                        </button>
+</div>
+<div class="flex items-center gap-2 px-2">
+<div class="relative">
+<input class="h-9 w-64 rounded-lg border border-[#cbd5e1] bg-transparent pl-9 pr-3 text-sm placeholder:text-[#94a3b8] focus:border-primary focus:ring-primary dark:border-slate-600" placeholder="Search transactions..." type="text"/>
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[#94a3b8] text-[18px]">search</span>
+</div>
+<button class="flex h-9 items-center justify-center gap-2 rounded-lg border border-[#cbd5e1] px-3 text-sm font-medium text-[#4c6c9a] hover:bg-slate-50 dark:border-slate-600 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                            Filter
+                        </button>
+<div class="flex items-center gap-2 ml-2 rounded-lg bg-[#f1f5f9] p-1 dark:bg-slate-800">
+<button class="flex h-7 items-center rounded-md bg-white px-2 shadow text-xs font-medium text-[#0d131b] dark:bg-slate-600 dark:text-white">List</button>
+<button class="flex h-7 items-center rounded-md px-2 text-xs font-medium text-[#64748b] hover:text-[#0d131b]">Calendar</button>
+</div>
+</div>
+</div>
+<!-- Ledger Table -->
+<div class="flex-1 overflow-hidden rounded-xl border border-[#e2e8f0] bg-white shadow-sm dark:bg-[#1a202c] dark:border-gray-700 flex flex-col">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm text-[#0d131b] dark:text-slate-300">
+<thead class="bg-[#f8fafc] text-xs font-semibold uppercase text-[#64748b] dark:bg-[#1e293b]">
+<tr>
+<th class="px-6 py-4 min-w-[120px]">Date</th>
+<th class="px-6 py-4 min-w-[140px]">Voucher No.</th>
+<th class="px-6 py-4 w-full">Particulars</th>
+<th class="px-6 py-4 min-w-[140px]">Ref / Cheque</th>
+<th class="px-6 py-4 text-right min-w-[120px]">Debit</th>
+<th class="px-6 py-4 text-right min-w-[120px]">Credit</th>
+<th class="px-6 py-4 text-right min-w-[140px]">Balance</th>
+<th class="px-6 py-4 text-center min-w-[100px]">Status</th>
+<th class="px-6 py-4 text-center w-[60px]"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-[#e2e8f0] dark:divide-gray-700">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 group">
+<td class="px-6 py-3 font-medium">Oct 24, 2023</td>
+<td class="px-6 py-3 text-[#4c6c9a]">RCP-2023-089</td>
+<td class="px-6 py-3">
+<div class="flex flex-col">
+<span class="font-medium text-[#0d131b] dark:text-white">Payment from Client X</span>
+<span class="text-xs text-[#64748b]">Invoice #INV-20992</span>
+</div>
+</td>
+<td class="px-6 py-3 font-mono text-xs">NEFT-992811</td>
+<td class="px-6 py-3 text-right font-mono text-[#94a3b8]">-</td>
+<td class="px-6 py-3 text-right font-mono font-medium text-emerald-600">2,500.00</td>
+<td class="px-6 py-3 text-right font-mono font-bold">15,550.00</td>
+<td class="px-6 py-3 text-center">
+<span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                            Reconciled
+                                        </span>
+</td>
+<td class="px-6 py-3 text-center relative">
+<button class="invisible group-hover:visible rounded p-1 hover:bg-slate-200 text-[#64748b] dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 group bg-orange-50/30 dark:bg-orange-900/10">
+<td class="px-6 py-3 font-medium">Oct 23, 2023</td>
+<td class="px-6 py-3 text-[#4c6c9a]">PYT-2023-042</td>
+<td class="px-6 py-3">
+<div class="flex flex-col">
+<span class="font-medium text-[#0d131b] dark:text-white">Office Rent - Oct</span>
+<span class="text-xs text-[#64748b]">Landlord Properties LLC</span>
+</div>
+</td>
+<td class="px-6 py-3 font-mono text-xs">CHQ-009221</td>
+<td class="px-6 py-3 text-right font-mono font-medium text-[#0d131b] dark:text-white">1,200.00</td>
+<td class="px-6 py-3 text-right font-mono text-[#94a3b8]">-</td>
+<td class="px-6 py-3 text-right font-mono font-bold">13,050.00</td>
+<td class="px-6 py-3 text-center">
+<span class="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 text-xs font-medium text-orange-700 dark:bg-orange-900/30 dark:text-orange-400">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                                            Pending
+                                        </span>
+</td>
+<td class="px-6 py-3 text-center relative">
+<button class="invisible group-hover:visible rounded p-1 hover:bg-slate-200 text-[#64748b] dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 group">
+<td class="px-6 py-3 font-medium">Oct 22, 2023</td>
+<td class="px-6 py-3 text-[#4c6c9a]">RCP-2023-088</td>
+<td class="px-6 py-3">
+<div class="flex flex-col">
+<span class="font-medium text-[#0d131b] dark:text-white">Advance - Project A</span>
+<span class="text-xs text-[#64748b]">Tech Solutions Inc.</span>
+</div>
+</td>
+<td class="px-6 py-3 font-mono text-xs">IMPS-882910</td>
+<td class="px-6 py-3 text-right font-mono text-[#94a3b8]">-</td>
+<td class="px-6 py-3 text-right font-mono font-medium text-emerald-600">1,800.00</td>
+<td class="px-6 py-3 text-right font-mono font-bold">14,250.00</td>
+<td class="px-6 py-3 text-center">
+<span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                            Reconciled
+                                        </span>
+</td>
+<td class="px-6 py-3 text-center relative">
+<button class="invisible group-hover:visible rounded p-1 hover:bg-slate-200 text-[#64748b] dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 group">
+<td class="px-6 py-3 font-medium">Oct 20, 2023</td>
+<td class="px-6 py-3 text-[#4c6c9a]">PYT-2023-041</td>
+<td class="px-6 py-3">
+<div class="flex flex-col">
+<span class="font-medium text-[#0d131b] dark:text-white">Utilities - Electricity</span>
+<span class="text-xs text-[#64748b]">State Power Corp</span>
+</div>
+</td>
+<td class="px-6 py-3 font-mono text-xs">UPI-119283</td>
+<td class="px-6 py-3 text-right font-mono font-medium text-[#0d131b] dark:text-white">450.00</td>
+<td class="px-6 py-3 text-right font-mono text-[#94a3b8]">-</td>
+<td class="px-6 py-3 text-right font-mono font-bold">12,450.00</td>
+<td class="px-6 py-3 text-center">
+<span class="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-medium text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400">
+<span class="material-symbols-outlined text-[14px]">check_circle</span>
+                                            Reconciled
+                                        </span>
+</td>
+<td class="px-6 py-3 text-center relative">
+<button class="invisible group-hover:visible rounded p-1 hover:bg-slate-200 text-[#64748b] dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/50 group bg-orange-50/30 dark:bg-orange-900/10">
+<td class="px-6 py-3 font-medium">Oct 19, 2023</td>
+<td class="px-6 py-3 text-[#4c6c9a]">PYT-2023-040</td>
+<td class="px-6 py-3">
+<div class="flex flex-col">
+<span class="font-medium text-[#0d131b] dark:text-white">Server Maintenance</span>
+<span class="text-xs text-[#64748b]">AWS Services</span>
+</div>
+</td>
+<td class="px-6 py-3 font-mono text-xs">CC-9921</td>
+<td class="px-6 py-3 text-right font-mono font-medium text-[#0d131b] dark:text-white">150.00</td>
+<td class="px-6 py-3 text-right font-mono text-[#94a3b8]">-</td>
+<td class="px-6 py-3 text-right font-mono font-bold">12,900.00</td>
+<td class="px-6 py-3 text-center">
+<span class="inline-flex items-center gap-1 rounded-full bg-orange-50 px-2 py-0.5 text-xs font-medium text-orange-700 dark:bg-orange-900/30 dark:text-orange-400">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+                                            Pending
+                                        </span>
+</td>
+<td class="px-6 py-3 text-center relative">
+<button class="invisible group-hover:visible rounded p-1 hover:bg-slate-200 text-[#64748b] dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[20px]">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+<tfoot class="border-t border-[#e2e8f0] bg-[#f8fafc] dark:bg-[#1e293b] dark:border-gray-700">
+<tr>
+<td class="px-6 py-3 text-right text-xs font-semibold text-[#64748b] uppercase" colspan="4">Current Page Total</td>
+<td class="px-6 py-3 text-right font-mono text-xs font-bold text-rose-600">1,800.00</td>
+<td class="px-6 py-3 text-right font-mono text-xs font-bold text-emerald-600">4,300.00</td>
+<td colspan="3"></td>
+</tr>
+</tfoot>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between border-t border-[#e2e8f0] bg-white px-6 py-3 dark:bg-[#1a202c] dark:border-gray-700">
+<div class="text-sm text-[#4c6c9a]">
+                            Showing <span class="font-medium text-[#0d131b] dark:text-white">1</span> to <span class="font-medium text-[#0d131b] dark:text-white">5</span> of <span class="font-medium text-[#0d131b] dark:text-white">128</span> results
+                        </div>
+<div class="flex gap-2">
+<button class="flex items-center rounded-lg border border-[#e2e8f0] px-3 py-1.5 text-sm font-medium text-[#4c6c9a] hover:bg-slate-50 disabled:opacity-50 dark:border-slate-600 dark:hover:bg-slate-700">
+                                Previous
+                            </button>
+<button class="flex items-center rounded-lg border border-[#e2e8f0] px-3 py-1.5 text-sm font-medium text-[#4c6c9a] hover:bg-slate-50 disabled:opacity-50 dark:border-slate-600 dark:hover:bg-slate-700">
+                                Next
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

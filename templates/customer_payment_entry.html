@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Customer Payment Entry - ERP System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"],
+                        "sans": ["Inter", "sans-serif"],
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-[#0d131b] dark:text-white min-h-screen flex flex-col overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between whitespace-nowrap border-b border-solid border-gray-200 dark:border-gray-800 bg-white dark:bg-[#1a232e] px-10 py-3 sticky top-0 z-50">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-4 text-[#0d131b] dark:text-white">
+<div class="size-6 text-primary">
+<span class="material-symbols-outlined !text-3xl">grid_view</span>
+</div>
+<h2 class="text-[#0d131b] dark:text-white text-lg font-bold leading-tight tracking-[-0.015em]">ERP System</h2>
+</div>
+<label class="flex flex-col min-w-40 !h-10 max-w-64 hidden lg:flex">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-[#4c6c9a] flex border-none bg-[#e7ecf3] dark:bg-gray-800 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[#0d131b] dark:text-white focus:outline-0 focus:ring-0 border-none bg-[#e7ecf3] dark:bg-gray-800 focus:border-none h-full placeholder:text-[#4c6c9a] px-4 rounded-l-none border-l-0 pl-2 text-base font-normal leading-normal" placeholder="Search" value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-8">
+<div class="hidden md:flex items-center gap-9">
+<a class="text-[#0d131b] dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="/erp_dashboard_1.html">Dashboard</a>
+<a class="text-[#0d131b] dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="/sales_invoice_1.html">Sales</a>
+<a class="text-[#0d131b] dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="/stock_summary_report.html">Inventory</a>
+<a class="text-[#0d131b] dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="/ledger_accounts_management.html">Accounting</a>
+<a class="text-[#0d131b] dark:text-gray-300 text-sm font-medium leading-normal hover:text-primary transition-colors" href="/trial_balance_report.html">Reports</a>
+</div>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-10 border border-gray-200 dark:border-gray-700" data-alt="User profile avatar image" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBqJAjn8ZkwygZCmlWnxp2wiBAWysra6BiBQncX8RdlbvR3BIevpQN2VN7WLIVX1RehIf4qP1W2T_e4AMzeXZ8y390KRQGeO3XbE4u0k9Pcs3yB3k5CmVefd7Iuu6n79ubNnMOcv4txdZQkri1Bh5-50I1779Av_QBXlexOjB2j1etsUAv4aEz45AJRwDZw8NGIVXeFUqAHOePAOW_Tu0zF5ES57VnEdcsUvWsvB5v0Zc09gJBoYf06LZ1k-ehYOvLiJ3KU4YHKfA");'></div>
+</div>
+</header>
+<!-- Main Content Layout -->
+<div class="flex flex-1 flex-col px-4 md:px-10 py-6 max-w-[1440px] mx-auto w-full">
+<!-- Breadcrumbs -->
+<div class="flex flex-wrap gap-2 pb-4">
+<a class="text-[#4c6c9a] hover:text-primary transition-colors text-sm font-medium leading-normal" href="/ledger_accounts_management.html">Accounting</a>
+<span class="text-[#4c6c9a] text-sm font-medium leading-normal">/</span>
+<a class="text-[#4c6c9a] hover:text-primary transition-colors text-sm font-medium leading-normal" href="#">Payments</a>
+<span class="text-[#4c6c9a] text-sm font-medium leading-normal">/</span>
+<span class="text-[#0d131b] dark:text-white text-sm font-medium leading-normal">New Customer Payment</span>
+</div>
+<!-- Page Heading & Actions -->
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
+<div class="flex flex-col gap-1">
+<h1 class="text-[#0d131b] dark:text-white text-3xl font-black leading-tight tracking-[-0.033em]">Customer Payment Entry</h1>
+<p class="text-[#4c6c9a] text-base font-normal leading-normal">Record receipt and allocate to outstanding invoices.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-lg h-10 px-4 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 text-[#0d131b] dark:text-white text-sm font-bold shadow-sm hover:bg-gray-50 dark:hover:bg-gray-700 transition-colors">
+                    Cancel
+                </button>
+<button class="flex items-center justify-center rounded-lg h-10 px-6 bg-primary text-white text-sm font-bold shadow-md hover:bg-blue-600 transition-colors gap-2">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                    Save Payment
+                </button>
+</div>
+</div>
+<!-- Main Form Area -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+<!-- LEFT COLUMN: Payment Header & Customer Info -->
+<div class="lg:col-span-4 flex flex-col gap-6">
+<!-- Customer Selection Card -->
+<div class="bg-white dark:bg-[#1a232e] rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-5">
+<h3 class="text-lg font-bold text-[#0d131b] dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">person_search</span>
+                        Customer Details
+                    </h3>
+<div class="flex flex-col gap-4">
+<label class="flex flex-col w-full">
+<span class="text-[#0d131b] dark:text-gray-300 text-sm font-medium pb-1.5">Select Customer</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 material-symbols-outlined text-[20px]">search</span>
+<input class="form-input w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 h-10 pl-10 pr-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary dark:text-white" placeholder="Search by name or ID..." value="TechSolutions Inc."/>
+</div>
+</label>
+<!-- Customer Snapshot Stats -->
+<div class="grid grid-cols-2 gap-3 pt-2">
+<div class="p-3 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-100 dark:border-blue-800/30">
+<p class="text-[#4c6c9a] text-xs font-medium uppercase tracking-wider">Current Balance</p>
+<p class="text-primary text-xl font-bold font-mono mt-1">$12,450.00</p>
+</div>
+<div class="p-3 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-100 dark:border-gray-700">
+<p class="text-[#4c6c9a] text-xs font-medium uppercase tracking-wider">Credit Limit</p>
+<p class="text-[#0d131b] dark:text-gray-200 text-xl font-bold font-mono mt-1">$25,000.00</p>
+</div>
+</div>
+<div class="text-sm text-[#4c6c9a] flex flex-col gap-1 pt-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">location_on</span>
+                                123 Tech Park, Silicon Valley, CA
+                            </div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px]">call</span>
+                                (555) 123-4567 • Billing Dept
+                            </div>
+</div>
+</div>
+</div>
+<!-- Payment Details Card -->
+<div class="bg-white dark:bg-[#1a232e] rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-5 flex-1">
+<h3 class="text-lg font-bold text-[#0d131b] dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">payments</span>
+                        Payment Information
+                    </h3>
+<div class="flex flex-col gap-4">
+<label class="flex flex-col w-full">
+<span class="text-[#0d131b] dark:text-gray-300 text-sm font-medium pb-1.5">Payment Date</span>
+<input class="form-input w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 h-10 px-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary dark:text-white" type="date" value="2023-10-24"/>
+</label>
+<div class="grid grid-cols-2 gap-4">
+<label class="flex flex-col w-full">
+<span class="text-[#0d131b] dark:text-gray-300 text-sm font-medium pb-1.5">Method</span>
+<select class="form-select w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 h-10 px-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary dark:text-white">
+<option>Bank Transfer</option>
+<option>Check</option>
+<option>Cash</option>
+<option>Credit Card</option>
+</select>
+</label>
+<label class="flex flex-col w-full">
+<span class="text-[#0d131b] dark:text-gray-300 text-sm font-medium pb-1.5">Reference #</span>
+<input class="form-input w-full rounded-lg border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 h-10 px-3 text-sm focus:border-primary focus:ring-1 focus:ring-primary dark:text-white" placeholder="e.g. ACH-9928" type="text" value="TRX-882910"/>
+</label>
+</div>
+<label class="flex flex-col w-full">
+<span class="text-[#0d131b] dark:text-gray-300 text-sm font-medium pb-1.5">Received Amount</span>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 font-semibold">$</span>
+<input class="form-input w-full rounded-lg border border-blue-200 dark:border-blue-900 bg-blue-50/50 dark:bg-blue-900/10 h-12 pl-8 pr-3 text-lg font-bold text-[#0d131b] dark:text-white focus:border-primary focus:ring-1 focus:ring-primary" placeholder="0.00" type="number" value="5000.00"/>
+</div>
+</label>
+<div class="mt-2 p-3 bg-yellow-50 dark:bg-yellow-900/20 rounded border border-yellow-200 dark:border-yellow-800 text-yellow-800 dark:text-yellow-200 text-xs flex gap-2">
+<span class="material-symbols-outlined text-[16px]">info</span>
+<span>Applying payment to oldest invoices first is recommended.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- RIGHT COLUMN: Invoice Allocation Table -->
+<div class="lg:col-span-8 flex flex-col h-full gap-4">
+<div class="bg-white dark:bg-[#1a232e] rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 flex flex-col flex-1 overflow-hidden">
+<div class="p-5 border-b border-gray-200 dark:border-gray-800 flex flex-wrap justify-between items-center gap-4">
+<h3 class="text-lg font-bold text-[#0d131b] dark:text-white">Outstanding Invoices</h3>
+<div class="flex items-center gap-3">
+<button class="text-primary hover:text-blue-700 text-sm font-semibold flex items-center gap-1 px-2 py-1 rounded hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors">
+<span class="material-symbols-outlined text-[18px]">auto_fix_high</span>
+                                Auto-Apply
+                            </button>
+<div class="h-4 w-px bg-gray-300 dark:bg-gray-600"></div>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-4 w-4" type="checkbox"/>
+<span class="text-sm text-[#4c6c9a]">Show paid invoices</span>
+</label>
+</div>
+</div>
+<div class="overflow-x-auto flex-1">
+<table class="w-full text-left border-collapse">
+<thead class="bg-gray-50 dark:bg-gray-800/50 sticky top-0 z-10">
+<tr>
+<th class="p-4 text-xs font-semibold tracking-wide text-[#4c6c9a] uppercase border-b border-gray-200 dark:border-gray-700 w-12">
+<input class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-4 w-4" type="checkbox"/>
+</th>
+<th class="p-4 text-xs font-semibold tracking-wide text-[#4c6c9a] uppercase border-b border-gray-200 dark:border-gray-700">Invoice #</th>
+<th class="p-4 text-xs font-semibold tracking-wide text-[#4c6c9a] uppercase border-b border-gray-200 dark:border-gray-700">Date</th>
+<th class="p-4 text-xs font-semibold tracking-wide text-[#4c6c9a] uppercase border-b border-gray-200 dark:border-gray-700 text-right">Original</th>
+<th class="p-4 text-xs font-semibold tracking-wide text-[#4c6c9a] uppercase border-b border-gray-200 dark:border-gray-700 text-right">Due</th>
+<th class="p-4 text-xs font-semibold tracking-wide text-[#4c6c9a] uppercase border-b border-gray-200 dark:border-gray-700 text-right w-40">Allocate</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-gray-100 dark:divide-gray-800">
+<!-- Row 1: Fully allocated -->
+<tr class="bg-blue-50/30 dark:bg-blue-900/5 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group">
+<td class="p-4 text-sm text-[#0d131b] dark:text-gray-300">
+<input checked="" class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-4 w-4" type="checkbox"/>
+</td>
+<td class="p-4 text-sm font-medium text-primary">#INV-1001</td>
+<td class="p-4 text-sm text-[#0d131b] dark:text-gray-300">Oct 01, 2023</td>
+<td class="p-4 text-sm text-[#4c6c9a] text-right font-mono">$1,500.00</td>
+<td class="p-4 text-sm text-[#0d131b] dark:text-gray-200 text-right font-bold font-mono">$1,200.00</td>
+<td class="p-4 text-right">
+<input class="form-input w-32 ml-auto text-right rounded border border-gray-300 dark:border-gray-600 h-9 px-2 text-sm font-mono focus:border-primary focus:ring-1 focus:ring-primary dark:bg-gray-700 dark:text-white" type="text" value="1,200.00"/>
+</td>
+</tr>
+<!-- Row 2: Partially allocated -->
+<tr class="bg-blue-50/30 dark:bg-blue-900/5 hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group">
+<td class="p-4 text-sm text-[#0d131b] dark:text-gray-300">
+<input checked="" class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-4 w-4" type="checkbox"/>
+</td>
+<td class="p-4 text-sm font-medium text-primary">#INV-1002</td>
+<td class="p-4 text-sm text-[#0d131b] dark:text-gray-300">Oct 12, 2023</td>
+<td class="p-4 text-sm text-[#4c6c9a] text-right font-mono">$5,000.00</td>
+<td class="p-4 text-sm text-[#0d131b] dark:text-gray-200 text-right font-bold font-mono">$4,500.00</td>
+<td class="p-4 text-right">
+<input class="form-input w-32 ml-auto text-right rounded border border-gray-300 dark:border-gray-600 h-9 px-2 text-sm font-mono focus:border-primary focus:ring-1 focus:ring-primary dark:bg-gray-700 dark:text-white" type="text" value="3,800.00"/>
+</td>
+</tr>
+<!-- Row 3: Unallocated -->
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group">
+<td class="p-4 text-sm text-[#0d131b] dark:text-gray-300">
+<input class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-4 w-4" type="checkbox"/>
+</td>
+<td class="p-4 text-sm font-medium text-primary">#INV-1003</td>
+<td class="p-4 text-sm text-[#0d131b] dark:text-gray-300">Oct 20, 2023</td>
+<td class="p-4 text-sm text-[#4c6c9a] text-right font-mono">$2,250.00</td>
+<td class="p-4 text-sm text-[#0d131b] dark:text-gray-200 text-right font-bold font-mono">$2,250.00</td>
+<td class="p-4 text-right">
+<input class="form-input w-32 ml-auto text-right rounded border border-gray-300 dark:border-gray-600 h-9 px-2 text-sm font-mono focus:border-primary focus:ring-1 focus:ring-primary dark:bg-gray-700 dark:text-white" placeholder="0.00" type="text"/>
+</td>
+</tr>
+<!-- Row 4: Unallocated -->
+<tr class="hover:bg-gray-50 dark:hover:bg-gray-800 transition-colors group">
+<td class="p-4 text-sm text-[#0d131b] dark:text-gray-300">
+<input class="form-checkbox rounded text-primary border-gray-300 focus:ring-primary h-4 w-4" type="checkbox"/>
+</td>
+<td class="p-4 text-sm font-medium text-primary">#INV-1004</td>
+<td class="p-4 text-sm text-[#0d131b] dark:text-gray-300">Oct 22, 2023</td>
+<td class="p-4 text-sm text-[#4c6c9a] text-right font-mono">$800.00</td>
+<td class="p-4 text-sm text-[#0d131b] dark:text-gray-200 text-right font-bold font-mono">$800.00</td>
+<td class="p-4 text-right">
+<input class="form-input w-32 ml-auto text-right rounded border border-gray-300 dark:border-gray-600 h-9 px-2 text-sm font-mono focus:border-primary focus:ring-1 focus:ring-primary dark:bg-gray-700 dark:text-white" placeholder="0.00" type="text"/>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- Totals & Allocation Summary Footer -->
+<div class="bg-gray-900 text-white rounded-xl shadow-lg p-5 flex flex-col md:flex-row justify-between items-center gap-6 mt-auto">
+<div class="flex items-center gap-6 divide-x divide-gray-700">
+<div class="flex flex-col gap-1 pr-2">
+<span class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Total Due</span>
+<span class="text-xl font-bold font-mono">$8,750.00</span>
+</div>
+<div class="flex flex-col gap-1 px-6">
+<span class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Total Received</span>
+<span class="text-xl font-bold font-mono text-blue-400">$5,000.00</span>
+</div>
+<div class="flex flex-col gap-1 px-6">
+<span class="text-gray-400 text-xs font-semibold uppercase tracking-wider">Total Allocated</span>
+<span class="text-xl font-bold font-mono text-emerald-400">$5,000.00</span>
+</div>
+</div>
+<div class="flex items-center bg-gray-800 rounded-lg p-2 pl-4 pr-2 gap-4 border border-gray-700 w-full md:w-auto">
+<div class="flex flex-col">
+<span class="text-xs text-gray-400 font-medium uppercase">Remaining</span>
+<!-- Using conditional coloring logic in class for demo: Green if 0, Red/Orange if not -->
+<span class="text-xl font-bold font-mono text-white">$0.00</span>
+</div>
+<div class="bg-emerald-500/20 text-emerald-400 p-2 rounded-full">
+<span class="material-symbols-outlined text-[20px]">check</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

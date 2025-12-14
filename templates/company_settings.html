@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Nexus ERP - Company Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 min-h-screen flex flex-col font-display">
+<!-- Top Navigation -->
+<header class="sticky top-0 z-50 flex items-center justify-between whitespace-nowrap border-b border-solid border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 py-3">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3 text-slate-900 dark:text-white">
+<div class="size-8 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">hexagon</span>
+</div>
+<h2 class="text-xl font-bold leading-tight tracking-tight">Nexus ERP</h2>
+</div>
+<!-- Company Switcher Context -->
+<div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+<span class="material-symbols-outlined text-slate-500 text-sm">domain</span>
+<span class="text-sm font-medium text-slate-700 dark:text-slate-300">Acme Corp Ltd.</span>
+<span class="material-symbols-outlined text-slate-400 text-sm cursor-pointer hover:text-primary">expand_more</span>
+</div>
+<label class="hidden lg:flex flex-col min-w-40 !h-10 max-w-64">
+<div class="flex w-full flex-1 items-stretch rounded-lg h-full">
+<div class="text-slate-500 flex border-none bg-slate-100 dark:bg-slate-800 items-center justify-center pl-4 rounded-l-lg border-r-0">
+<span class="material-symbols-outlined text-[20px]">search</span>
+</div>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-slate-900 dark:text-white focus:outline-0 focus:ring-0 border-none bg-slate-100 dark:bg-slate-800 focus:border-none h-full placeholder:text-slate-500 px-4 rounded-l-none border-l-0 pl-2 text-sm font-normal leading-normal" placeholder="Search modules..." value=""/>
+</div>
+</label>
+</div>
+<div class="flex flex-1 justify-end gap-6 items-center">
+<div class="hidden md:flex items-center gap-6">
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary text-sm font-medium leading-normal transition-colors" href="/erp_dashboard_1.html">Dashboard</a>
+<a class="text-slate-600 dark:text-slate-300 hover:text-primary text-sm font-medium leading-normal transition-colors" href="/trial_balance_report.html">Reports</a>
+<a class="text-primary text-sm font-medium leading-normal transition-colors" href="/company_settings.html">Settings</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-9 border border-slate-200 dark:border-slate-700" data-alt="User avatar profile picture" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCugDCETxHlAnYDmdT73y1Blxa_bXLCCgu4x0Qw7aeu_7OY-dnzDpXNpAeBpvt-G09NvW3KGYHaAEHcOTjKgrQcqgJdKLALAbG0mAQc4ObSMcnvj8ulpV9baTd0R8Tidhsw_ZVwVnQz6MtS3QUJrLifKGy5ii0XFZqNOCdtZoMii3v2cyIGPE6EGKaVN1d7Ux9TZKokQKC8MrV4A001VzwH_92qtvVdUz33_UeZfX7h_iMs7qXxv_kVXn7bviC3ju8XYf3AXElkZw");'></div>
+</div>
+</div>
+</header>
+<!-- Main Layout -->
+<div class="flex flex-1 overflow-hidden">
+<!-- Sidebar Navigation -->
+<aside class="hidden md:flex w-64 flex-col border-r border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 overflow-y-auto">
+<div class="p-6 pb-2">
+<h1 class="text-slate-900 dark:text-white text-lg font-bold leading-normal">Settings</h1>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-normal mt-1">Manage Acme Corp details</p>
+</div>
+<nav class="flex flex-col gap-1 p-4">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary border-l-4 border-primary" href="#">
+<span class="material-symbols-outlined fill-1">info</span>
+<span class="text-sm font-medium">General Info</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white group transition-all border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">currency_rupee</span>
+<span class="text-sm font-medium">Tax &amp; GST</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white group transition-all border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">map</span>
+<span class="text-sm font-medium">Addresses</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white group transition-all border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">image</span>
+<span class="text-sm font-medium">Branding</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white group transition-all border-l-4 border-transparent" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">tune</span>
+<span class="text-sm font-medium">Preferences</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white group transition-all border-l-4 border-transparent mt-4 border-t border-slate-100 dark:border-slate-800 pt-4" href="#">
+<span class="material-symbols-outlined group-hover:text-primary transition-colors">group</span>
+<span class="text-sm font-medium">Users &amp; Roles</span>
+</a>
+</nav>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-background-light dark:bg-background-dark p-6 lg:p-10">
+<div class="max-w-5xl mx-auto flex flex-col gap-6">
+<!-- Page Heading & Actions -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+<div>
+<h2 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">General Information</h2>
+<p class="text-slate-500 dark:text-slate-400 text-sm mt-1">Update your company identification details and basic configuration.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-200 transition-colors">
+                            Discard
+                        </button>
+<button class="px-4 py-2 text-sm font-medium text-white bg-primary rounded-lg hover:bg-blue-600 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">save</span>
+                            Save Changes
+                        </button>
+</div>
+</div>
+<!-- Content Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Left Column: Branding & Quick Stats -->
+<div class="lg:col-span-1 flex flex-col gap-6">
+<!-- Branding Card -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+<h3 class="text-base font-semibold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">verified</span>
+                                Company Logo
+                            </h3>
+<div class="flex flex-col items-center justify-center gap-4">
+<div class="relative group cursor-pointer w-32 h-32 rounded-full overflow-hidden border-2 border-dashed border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-slate-800 flex items-center justify-center hover:border-primary transition-colors">
+<div class="absolute inset-0 bg-cover bg-center opacity-80" data-alt="Company logo preview" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuC_ucgGD6cqLq5KNDNFdJeznm5sNmNIzhumbi04dLu9sBBZC8V3HXaL2h8SeTz0RcgKYt9G50fMDYgkjLj9zFhbb844z-EFxFPDOFY-OjUZQcM_DfW_YJzXhiCA9LQhtL1nvnj_9H-SRRUCXwQP4yBiUzPrkbQGOq_AdITP2aiiUmMORMzhDK-8awWLTVVGftSlyJplfpPi1WBQjRsezvHJtJzif6sOP7pPd0PIJpP2AaRWwXGRNieVFZ93zK7uaRf1oqb8fC0L6A');"></div>
+<div class="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white">edit</span>
+</div>
+</div>
+<div class="text-center">
+<p class="text-xs text-slate-500 dark:text-slate-400">Allowed: .png, .jpg, .svg</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Max size: 2MB</p>
+<button class="mt-3 text-sm font-medium text-primary hover:text-blue-700">Remove Logo</button>
+</div>
+</div>
+</div>
+<!-- Status Card -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+<h3 class="text-base font-semibold text-slate-900 dark:text-white mb-4">Subscription Status</h3>
+<div class="flex items-center justify-between mb-2">
+<span class="text-sm text-slate-600 dark:text-slate-300">Plan</span>
+<span class="text-sm font-bold text-primary">Enterprise</span>
+</div>
+<div class="flex items-center justify-between mb-4">
+<span class="text-sm text-slate-600 dark:text-slate-300">Expires</span>
+<span class="text-sm font-medium text-slate-900 dark:text-white">Dec 31, 2024</span>
+</div>
+<div class="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-2 mb-2">
+<div class="bg-emerald-500 h-2 rounded-full" style="width: 75%"></div>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 text-right">245 days remaining</p>
+</div>
+</div>
+<!-- Right Column: Form Fields -->
+<div class="lg:col-span-2 flex flex-col gap-6">
+<!-- Basic Details Section -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+<h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-6 border-b border-slate-100 dark:border-slate-800 pb-3">Basic Details</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="col-span-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Company Display Name <span class="text-red-500">*</span></label>
+<input class="form-input block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11 px-3" type="text" value="Acme Corp Ltd."/>
+<p class="mt-1 text-xs text-slate-500">This name will be displayed on the dashboard and internal reports.</p>
+</div>
+<div class="col-span-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Legal Business Name</label>
+<input class="form-input block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11 px-3" type="text" value="Acme Corporation Private Limited"/>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Business Type</label>
+<select class="form-select block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11 px-3">
+<option>Private Limited</option>
+<option>Sole Proprietorship</option>
+<option>Partnership</option>
+<option>LLP</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Industry</label>
+<select class="form-select block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11 px-3">
+<option>Manufacturing</option>
+<option>Retail</option>
+<option>Services</option>
+<option>Technology</option>
+</select>
+</div>
+</div>
+</div>
+<!-- Contact Info Section -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+<h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-6 border-b border-slate-100 dark:border-slate-800 pb-3">Contact Information</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Primary Email</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 text-sm">mail</span>
+</div>
+<input class="form-input block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm pl-10 h-11" type="email" value="accounts@acmecorp.com"/>
+</div>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Phone Number</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 text-sm">call</span>
+</div>
+<input class="form-input block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm pl-10 h-11" type="tel" value="+1 (555) 123-4567"/>
+</div>
+</div>
+<div class="col-span-2">
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Website</label>
+<div class="relative">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 text-sm">language</span>
+</div>
+<input class="form-input block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm pl-10 h-11" placeholder="https://" type="url"/>
+</div>
+</div>
+</div>
+</div>
+<!-- Regional & Fiscal Section -->
+<div class="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+<h3 class="text-lg font-semibold text-slate-900 dark:text-white mb-6 border-b border-slate-100 dark:border-slate-800 pb-3">Regional &amp; Fiscal Settings</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Base Currency</label>
+<select class="form-select block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11 px-3">
+<option>USD ($)</option>
+<option selected="">INR (₹)</option>
+<option>EUR (€)</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Time Zone</label>
+<select class="form-select block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11 px-3">
+<option>(GMT-08:00) Pacific Time</option>
+<option selected="">(GMT+05:30) Chennai, Kolkata, Mumbai, New Delhi</option>
+<option>(GMT+00:00) London</option>
+</select>
+</div>
+<div>
+<label class="block text-sm font-medium text-slate-700 dark:text-slate-300 mb-1.5">Fiscal Year Start</label>
+<select class="form-select block w-full rounded-lg border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm focus:border-primary focus:ring-primary sm:text-sm h-11 px-3">
+<option>January</option>
+<option selected="">April</option>
+<option>July</option>
+<option>October</option>
+</select>
+</div>
+<div class="col-span-1 md:col-span-3">
+<div class="flex items-start gap-3 p-4 bg-blue-50 dark:bg-blue-900/20 rounded-lg border border-blue-100 dark:border-blue-900">
+<span class="material-symbols-outlined text-primary mt-0.5">info</span>
+<div>
+<p class="text-sm font-medium text-blue-900 dark:text-blue-100">Looking for Tax Details?</p>
+<p class="text-xs text-blue-700 dark:text-blue-300 mt-1">GSTIN, PAN, and other tax registration details have moved to the <a class="underline hover:text-blue-900 font-semibold" href="#">Tax &amp; GST</a> tab.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

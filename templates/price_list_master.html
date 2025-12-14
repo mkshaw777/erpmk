@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Price List Master - ERP System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        /* Custom scrollbar for data table */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background-color: #94a3b8;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined.fill {
+            font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white">
+<div class="relative flex h-screen w-full flex-col overflow-hidden">
+<!-- Top Navigation Bar -->
+<header class="flex h-16 shrink-0 items-center justify-between border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-6 z-20">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-3">
+<div class="flex size-8 items-center justify-center rounded-lg bg-primary/10 text-primary">
+<span class="material-symbols-outlined">grid_view</span>
+</div>
+<h1 class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">ERP System</h1>
+</div>
+<nav class="hidden items-center gap-6 lg:flex">
+<a class="text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-400 dark:hover:text-white" href="/erp_dashboard_1.html">Dashboard</a>
+<a class="text-sm font-medium text-primary" href="/stock_summary_report.html">Inventory</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-400 dark:hover:text-white" href="/sales_invoice_1.html">Sales</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-400 dark:hover:text-white" href="/purchase_invoice_1.html">Purchase</a>
+<a class="text-sm font-medium text-slate-600 hover:text-primary dark:text-slate-400 dark:hover:text-white" href="/ledger_accounts_management.html">Accounting</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[20px] text-slate-400">search</span>
+<input class="h-9 w-64 rounded-lg border-0 bg-slate-100 pl-9 pr-4 text-sm text-slate-900 placeholder-slate-400 focus:ring-2 focus:ring-primary dark:bg-slate-800 dark:text-white" placeholder="Global Search (Ctrl+K)" type="text"/>
+</div>
+<button class="flex h-9 items-center gap-2 rounded-lg bg-slate-100 px-3 py-1 text-sm font-medium text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[20px]">domain</span>
+<span>Acme Corp.</span>
+<span class="material-symbols-outlined text-[16px]">expand_more</span>
+</button>
+<button class="flex size-9 items-center justify-center rounded-full bg-slate-100 dark:bg-slate-800">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-8" data-alt="User profile avatar showing a smiling person" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCc3YKoluGmKNapUFFqoeG0QXmzoyZUWkS1kqGBg15eBsUDyleAH3fBbboVVq18fAHK9ZtX_Qz6iThrXCmqZRfqk_dJ77Hw0_21wI4QyA0BnYnpBx2lzejzUdr1Yqo1xdIuZdPuUqbiva6o38rOsmlP0k2ThQPQwNOMBrTgaI_jB4Nk9tM3e0xjpuK8h1v9UG5yznv74HkyrsStJJBUtKpc4vKB0d3LHtHM8bfTYAI7ZaEeG9JCktebp8WM4YZtTjLrpDoHtSXnbw");'></div>
+</button>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex flex-1 overflow-hidden">
+<!-- Sidebar: Price Lists -->
+<aside class="flex w-72 flex-col border-r border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+<div class="p-4">
+<div class="mb-4 flex items-center justify-between">
+<h2 class="text-sm font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Price Lists</h2>
+<button class="rounded-full p-1 text-primary hover:bg-primary/10">
+<span class="material-symbols-outlined text-[20px]">add</span>
+</button>
+</div>
+<div class="relative mb-4">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-slate-400">filter_list</span>
+<input class="h-8 w-full rounded-md border border-slate-200 bg-slate-50 pl-8 pr-3 text-xs focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white" placeholder="Filter lists..." type="text"/>
+</div>
+<div class="flex flex-col gap-1 overflow-y-auto custom-scrollbar" style="max-height: calc(100vh - 180px);">
+<!-- List Item: Active -->
+<button class="group flex w-full flex-col gap-1 rounded-lg bg-primary/10 p-3 text-left ring-1 ring-inset ring-primary/20 transition hover:bg-primary/20">
+<div class="flex items-center justify-between">
+<span class="font-semibold text-slate-900 dark:text-white">Standard Retail</span>
+<span class="flex size-2 rounded-full bg-green-500"></span>
+</div>
+<div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[14px]">public</span>
+<span>Default Public</span>
+</div>
+</button>
+<!-- List Item: Active -->
+<button class="group flex w-full flex-col gap-1 rounded-lg p-3 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800">
+<div class="flex items-center justify-between">
+<span class="font-medium text-slate-700 dark:text-slate-300">Wholesale Tier 1</span>
+<span class="flex size-2 rounded-full bg-green-500"></span>
+</div>
+<div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[14px]">groups</span>
+<span>B2B Partners</span>
+</div>
+</button>
+<!-- List Item: Scheduled -->
+<button class="group flex w-full flex-col gap-1 rounded-lg p-3 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800">
+<div class="flex items-center justify-between">
+<span class="font-medium text-slate-700 dark:text-slate-300">Black Friday Promo</span>
+<span class="flex size-2 rounded-full bg-amber-500"></span>
+</div>
+<div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[14px]">schedule</span>
+<span>Nov 24 - Nov 30</span>
+</div>
+</button>
+<!-- List Item: Inactive -->
+<button class="group flex w-full flex-col gap-1 rounded-lg p-3 text-left transition hover:bg-slate-50 dark:hover:bg-slate-800 opacity-60">
+<div class="flex items-center justify-between">
+<span class="font-medium text-slate-700 dark:text-slate-300">Old 2023 Pricing</span>
+<span class="flex size-2 rounded-full bg-slate-300"></span>
+</div>
+<div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span class="material-symbols-outlined text-[14px]">history</span>
+<span>Archived</span>
+</div>
+</button>
+</div>
+</div>
+<div class="mt-auto border-t border-slate-200 p-4 dark:border-slate-800">
+<button class="flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[18px]">file_copy</span>
+<span>Copy Active List</span>
+</button>
+</div>
+</aside>
+<!-- Right Pane: Workspace -->
+<div class="flex flex-1 flex-col overflow-hidden bg-background-light dark:bg-background-dark">
+<!-- Breadcrumbs & Status Header -->
+<div class="flex h-14 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-6 dark:border-slate-800 dark:bg-slate-900">
+<div class="flex items-center gap-2 text-sm">
+<a class="text-slate-500 hover:text-primary" href="/stock_summary_report.html">Inventory</a>
+<span class="text-slate-300">/</span>
+<a class="text-slate-500 hover:text-primary" href="#">Price Lists</a>
+<span class="text-slate-300">/</span>
+<span class="font-medium text-slate-900 dark:text-white">Standard Retail</span>
+</div>
+<div class="flex items-center gap-3">
+<span class="text-xs font-medium text-slate-500">Last edited: Today, 10:42 AM</span>
+<div class="h-4 w-px bg-slate-300"></div>
+<span class="flex items-center gap-1.5 rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-700 dark:bg-green-900/30 dark:text-green-400">
+<span class="size-1.5 rounded-full bg-green-600"></span>
+                            Active
+                        </span>
+</div>
+</div>
+<!-- Scrollable Content -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-6">
+<!-- Configuration Form -->
+<div class="mb-6 rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+<div class="flex flex-wrap items-end gap-6">
+<div class="flex-1 min-w-[200px]">
+<label class="mb-1.5 block text-xs font-semibold text-slate-500">List Name</label>
+<input class="w-full rounded-lg border-slate-200 bg-slate-50 px-3 py-2 text-sm font-medium text-slate-900 focus:border-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white" type="text" value="Standard Retail"/>
+</div>
+<div class="flex-1 min-w-[200px]">
+<label class="mb-1.5 block text-xs font-semibold text-slate-500">Target Audience</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-slate-400">public</span>
+<select class="w-full appearance-none rounded-lg border-slate-200 bg-slate-50 py-2 pl-9 pr-8 text-sm text-slate-900 focus:border-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+<option>General Public (B2C)</option>
+<option>Wholesale Partners</option>
+<option>VIP Members</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[18px] text-slate-400">expand_more</span>
+</div>
+</div>
+<div class="flex-1 min-w-[200px]">
+<label class="mb-1.5 block text-xs font-semibold text-slate-500">Currency</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-slate-400">attach_money</span>
+<select class="w-full appearance-none rounded-lg border-slate-200 bg-slate-50 py-2 pl-9 pr-8 text-sm text-slate-900 focus:border-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-800 dark:text-white">
+<option>USD ($)</option>
+<option>EUR (€)</option>
+<option>GBP (£)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none text-[18px] text-slate-400">expand_more</span>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="flex h-10 items-center gap-2 rounded-lg bg-slate-100 px-4 text-sm font-medium text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span>Set Schedule</span>
+</button>
+<button class="flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-bold text-white shadow-md shadow-blue-500/20 hover:bg-blue-600">
+<span class="material-symbols-outlined text-[20px]">save</span>
+<span>Save Changes</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Toolbar -->
+<div class="mb-4 flex flex-wrap items-center justify-between gap-4">
+<div class="flex items-center gap-2">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2.5 top-1/2 -translate-y-1/2 text-[18px] text-slate-400">search</span>
+<input class="h-9 w-64 rounded-lg border-slate-200 bg-white pl-9 pr-4 text-sm shadow-sm focus:border-primary focus:ring-primary dark:border-slate-700 dark:bg-slate-900 dark:text-white" placeholder="Search item code or name..." type="text"/>
+</div>
+<button class="flex size-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-400">
+<span class="material-symbols-outlined text-[20px]">tune</span>
+</button>
+</div>
+<div class="flex items-center gap-2">
+<button class="flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">functions</span>
+<span>Bulk Formula</span>
+</button>
+<button class="flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">upload</span>
+<span>Import CSV</span>
+</button>
+<button class="flex h-9 items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 text-sm font-medium text-slate-700 shadow-sm hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300">
+<span class="material-symbols-outlined text-[18px]">download</span>
+<span>Export</span>
+</button>
+</div>
+</div>
+<!-- Pricing Data Grid -->
+<div class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900">
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="border-b border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-800 dark:bg-slate-800/50 dark:text-slate-400">
+<tr>
+<th class="px-4 py-3 font-semibold"><input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/></th>
+<th class="px-4 py-3 font-semibold">Item Details</th>
+<th class="px-4 py-3 font-semibold text-right">Cost Price</th>
+<th class="px-4 py-3 font-semibold text-right">Markup %</th>
+<th class="px-4 py-3 font-semibold text-right">Base Price</th>
+<th class="px-4 py-3 font-semibold text-right">GST %</th>
+<th class="px-4 py-3 font-semibold text-right text-primary">Final Price</th>
+<th class="px-4 py-3 font-semibold text-center">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1 -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-4 py-3"><input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-4 py-3">
+<div class="flex flex-col">
+<span class="font-medium text-slate-900 dark:text-white">Wireless Ergonomic Mouse</span>
+<span class="font-mono text-xs text-slate-400">SKU-10042</span>
+</div>
+</td>
+<td class="px-4 py-3 text-right font-mono text-slate-600 dark:text-slate-400">$12.50</td>
+<td class="px-4 py-3 text-right">
+<input class="w-16 rounded border-0 bg-transparent py-1 text-right font-mono text-slate-900 ring-1 ring-inset ring-slate-200 focus:bg-white focus:ring-2 focus:ring-primary dark:text-white dark:ring-slate-700 dark:focus:bg-slate-800" type="text" value="20.00"/>
+</td>
+<td class="px-4 py-3 text-right font-mono text-slate-600 dark:text-slate-400">$15.00</td>
+<td class="px-4 py-3 text-right">
+<select class="rounded border-0 bg-transparent py-1 pl-1 pr-6 text-right font-mono text-xs text-slate-600 ring-1 ring-inset ring-slate-200 focus:bg-white focus:ring-primary dark:text-slate-400 dark:ring-slate-700">
+<option>10%</option>
+<option>18%</option>
+</select>
+</td>
+<td class="px-4 py-3 text-right">
+<div class="flex items-center justify-end gap-2">
+<input class="w-20 rounded border-0 bg-slate-50 py-1 text-right font-mono font-bold text-slate-900 ring-1 ring-inset ring-slate-200 focus:bg-white focus:ring-2 focus:ring-primary dark:bg-slate-800 dark:text-white dark:ring-slate-700" type="text" value="16.50"/>
+</div>
+</td>
+<td class="px-4 py-3 text-center">
+<button class="invisible rounded p-1 text-slate-400 hover:text-red-500 group-hover:visible">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-4 py-3"><input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-4 py-3">
+<div class="flex flex-col">
+<span class="font-medium text-slate-900 dark:text-white">Mechanical Keyboard RGB</span>
+<span class="font-mono text-xs text-slate-400">SKU-20491</span>
+</div>
+</td>
+<td class="px-4 py-3 text-right font-mono text-slate-600 dark:text-slate-400">$45.00</td>
+<td class="px-4 py-3 text-right">
+<input class="w-16 rounded border-0 bg-transparent py-1 text-right font-mono text-slate-900 ring-1 ring-inset ring-slate-200 focus:bg-white focus:ring-2 focus:ring-primary dark:text-white dark:ring-slate-700 dark:focus:bg-slate-800" type="text" value="35.00"/>
+</td>
+<td class="px-4 py-3 text-right font-mono text-slate-600 dark:text-slate-400">$60.75</td>
+<td class="px-4 py-3 text-right">
+<select class="rounded border-0 bg-transparent py-1 pl-1 pr-6 text-right font-mono text-xs text-slate-600 ring-1 ring-inset ring-slate-200 focus:bg-white focus:ring-primary dark:text-slate-400 dark:ring-slate-700">
+<option>10%</option>
+<option>18%</option>
+</select>
+</td>
+<td class="px-4 py-3 text-right">
+<input class="w-20 rounded border-0 bg-slate-50 py-1 text-right font-mono font-bold text-slate-900 ring-1 ring-inset ring-slate-200 focus:bg-white focus:ring-2 focus:ring-primary dark:bg-slate-800 dark:text-white dark:ring-slate-700" type="text" value="66.83"/>
+</td>
+<td class="px-4 py-3 text-center">
+<button class="invisible rounded p-1 text-slate-400 hover:text-red-500 group-hover:visible">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Alert state -->
+<tr class="group bg-red-50 hover:bg-red-100 dark:bg-red-900/10 dark:hover:bg-red-900/20">
+<td class="px-4 py-3"><input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-4 py-3">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="font-medium text-slate-900 dark:text-white">USB-C Hub 4-Port</span>
+<span class="material-symbols-outlined text-[16px] text-amber-500" title="Low Margin Warning">warning</span>
+</div>
+<span class="font-mono text-xs text-slate-400">SKU-33010</span>
+</div>
+</td>
+<td class="px-4 py-3 text-right font-mono text-slate-600 dark:text-slate-400">$18.00</td>
+<td class="px-4 py-3 text-right">
+<input class="w-16 rounded border-0 bg-transparent py-1 text-right font-mono text-red-600 ring-1 ring-inset ring-red-200 focus:bg-white focus:ring-2 focus:ring-red-500 dark:text-red-400 dark:ring-red-900 dark:focus:bg-slate-800" type="text" value="5.00"/>
+</td>
+<td class="px-4 py-3 text-right font-mono text-slate-600 dark:text-slate-400">$18.90</td>
+<td class="px-4 py-3 text-right">
+<select class="rounded border-0 bg-transparent py-1 pl-1 pr-6 text-right font-mono text-xs text-slate-600 ring-1 ring-inset ring-slate-200 focus:bg-white focus:ring-primary dark:text-slate-400 dark:ring-slate-700">
+<option>10%</option>
+<option>18%</option>
+</select>
+</td>
+<td class="px-4 py-3 text-right">
+<input class="w-20 rounded border-0 bg-white py-1 text-right font-mono font-bold text-slate-900 ring-1 ring-inset ring-red-300 focus:bg-white focus:ring-2 focus:ring-primary dark:bg-slate-800 dark:text-white dark:ring-red-900" type="text" value="20.79"/>
+</td>
+<td class="px-4 py-3 text-center">
+<button class="invisible rounded p-1 text-slate-400 hover:text-red-500 group-hover:visible">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-4 py-3"><input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-4 py-3">
+<div class="flex flex-col">
+<span class="font-medium text-slate-900 dark:text-white">Laptop Stand Aluminum</span>
+<span class="font-mono text-xs text-slate-400">SKU-41002</span>
+</div>
+</td>
+<td class="px-4 py-3 text-right font-mono text-slate-600 dark:text-slate-400">$22.00</td>
+<td class="px-4 py-3 text-right">
+<input class="w-16 rounded border-0 bg-transparent py-1 text-right font-mono text-slate-900 ring-1 ring-inset ring-slate-200 focus:bg-white focus:ring-2 focus:ring-primary dark:text-white dark:ring-slate-700 dark:focus:bg-slate-800" type="text" value="30.00"/>
+</td>
+<td class="px-4 py-3 text-right font-mono text-slate-600 dark:text-slate-400">$28.60</td>
+<td class="px-4 py-3 text-right">
+<select class="rounded border-0 bg-transparent py-1 pl-1 pr-6 text-right font-mono text-xs text-slate-600 ring-1 ring-inset ring-slate-200 focus:bg-white focus:ring-primary dark:text-slate-400 dark:ring-slate-700">
+<option>10%</option>
+<option>18%</option>
+</select>
+</td>
+<td class="px-4 py-3 text-right">
+<input class="w-20 rounded border-0 bg-slate-50 py-1 text-right font-mono font-bold text-slate-900 ring-1 ring-inset ring-slate-200 focus:bg-white focus:ring-2 focus:ring-primary dark:bg-slate-800 dark:text-white dark:ring-slate-700" type="text" value="31.46"/>
+</td>
+<td class="px-4 py-3 text-center">
+<button class="invisible rounded p-1 text-slate-400 hover:text-red-500 group-hover:visible">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50">
+<td class="px-4 py-3"><input class="rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/></td>
+<td class="px-4 py-3">
+<div class="flex flex-col">
+<span class="font-medium text-slate-900 dark:text-white">HD Webcam 1080p</span>
+<span class="font-mono text-xs text-slate-400">SKU-50011</span>
+</div>
+</td>
+<td class="px-4 py-3 text-right font-mono text-slate-600 dark:text-slate-400">$35.00</td>
+<td class="px-4 py-3 text-right">
+<input class="w-16 rounded border-0 bg-transparent py-1 text-right font-mono text-slate-900 ring-1 ring-inset ring-slate-200 focus:bg-white focus:ring-2 focus:ring-primary dark:text-white dark:ring-slate-700 dark:focus:bg-slate-800" type="text" value="25.00"/>
+</td>
+<td class="px-4 py-3 text-right font-mono text-slate-600 dark:text-slate-400">$43.75</td>
+<td class="px-4 py-3 text-right">
+<select class="rounded border-0 bg-transparent py-1 pl-1 pr-6 text-right font-mono text-xs text-slate-600 ring-1 ring-inset ring-slate-200 focus:bg-white focus:ring-primary dark:text-slate-400 dark:ring-slate-700">
+<option>10%</option>
+<option>18%</option>
+</select>
+</td>
+<td class="px-4 py-3 text-right">
+<input class="w-20 rounded border-0 bg-slate-50 py-1 text-right font-mono font-bold text-slate-900 ring-1 ring-inset ring-slate-200 focus:bg-white focus:ring-2 focus:ring-primary dark:bg-slate-800 dark:text-white dark:ring-slate-700" type="text" value="48.13"/>
+</td>
+<td class="px-4 py-3 text-center">
+<button class="invisible rounded p-1 text-slate-400 hover:text-red-500 group-hover:visible">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="flex items-center justify-between border-t border-slate-200 bg-slate-50 px-4 py-3 dark:border-slate-800 dark:bg-slate-800/50">
+<div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
+<span>Showing 1-5 of 458 items</span>
+<select class="rounded border-slate-300 bg-white py-1 text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+<option>20 rows</option>
+<option>50 rows</option>
+<option>100 rows</option>
+</select>
+</div>
+<div class="flex items-center gap-2">
+<button class="rounded border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-500 hover:bg-slate-50 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">Previous</button>
+<button class="rounded border border-slate-300 bg-white px-3 py-1 text-xs font-medium text-slate-500 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-400">Next</button>
+</div>
+</div>
+</div>
+<div class="mt-8 flex justify-end gap-3 pb-8">
+<button class="flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-800">
+<span class="material-symbols-outlined text-[20px]">history</span>
+<span>Audit Log</span>
+</button>
+<button class="rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800 dark:text-white dark:hover:bg-slate-700">Discard Changes</button>
+<button class="rounded-lg bg-primary px-6 py-2 text-sm font-bold text-white shadow-md shadow-blue-500/20 hover:bg-blue-600">Save List</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

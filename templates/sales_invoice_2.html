@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Sales Invoice - Optimized Data Entry</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "primary-hover": "#0f5bb5",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 8px;
+            width: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background-color: #cbd5e1;
+            border-radius: 4px;
+        }input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark font-display text-slate-900 dark:text-slate-100 min-h-screen flex flex-col overflow-hidden">
+<header class="flex items-center justify-between whitespace-nowrap border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-2 sticky top-0 z-30 shadow-sm h-14">
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2 text-slate-900 dark:text-white">
+<div class="size-7 bg-primary rounded-lg flex items-center justify-center text-white shadow-sm shadow-blue-500/30">
+<span class="material-symbols-outlined text-[18px]">inventory_2</span>
+</div>
+<h2 class="text-base font-bold leading-tight tracking-tight">Nexus ERP</h2>
+</div>
+<div class="hidden md:flex items-center gap-2 px-2 py-1 rounded-md bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-primary/50 cursor-pointer transition-colors group">
+<div class="size-5 rounded-full bg-cover bg-center" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAuNgpqhwdJOtyPe_eELbuGPqBYisCsFrZDkQT41Lgq_6iBTzHLg2swbD6MabtDjlC5G1cpZoEZCqJR7cE0TDpOi2fqHjQDcTuKLICpGGOtVZ5PcFUuG7zzpVA_mWMES9sHzncyOai5n-1BygTujgPh9zPdxy7HTf6LtaYkMQjy0q-RivLDRI49S2P9QRFmYlWCb5oBLawCwbKC_KY06Lb5qPyFQX2R9H2T8pShnebc0HMgbQJRlQ3SuZD_EUO2m1WNwZpZAHs__g");'></div>
+<div class="flex flex-col">
+<span class="text-[11px] font-semibold leading-none group-hover:text-primary transition-colors">Acme Corp Ltd.</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-sm ml-1">unfold_more</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<nav class="hidden lg:flex items-center gap-1 bg-slate-50 dark:bg-slate-800 p-1 rounded-lg border border-slate-200 dark:border-slate-700">
+<a class="px-3 py-1 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-primary hover:bg-white dark:hover:bg-slate-700 rounded-md transition-all" href="/erp_dashboard_1.html">Dashboard</a>
+<a class="px-3 py-1 text-xs font-medium text-primary bg-white dark:bg-slate-700 shadow-sm rounded-md transition-all" href="/sales_invoice_1.html">Sales</a>
+<a class="px-3 py-1 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-primary hover:bg-white dark:hover:bg-slate-700 rounded-md transition-all" href="/purchase_invoice_1.html">Purchase</a>
+<a class="px-3 py-1 text-xs font-medium text-slate-600 dark:text-slate-400 hover:text-primary hover:bg-white dark:hover:bg-slate-700 rounded-md transition-all" href="/stock_summary_report.html">Inventory</a>
+</nav>
+<div class="h-6 w-px bg-slate-200 dark:bg-slate-800"></div>
+<div class="flex items-center gap-3">
+<button class="text-slate-500 hover:text-primary transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-0 right-0 size-2 bg-red-500 rounded-full border-2 border-white dark:border-slate-900"></span>
+</button>
+<div class="bg-center bg-no-repeat aspect-square bg-cover rounded-full size-8 ring-2 ring-slate-100 dark:ring-slate-800 cursor-pointer" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuB3snBeAvu3ql9Q0cELekfTihNuSrijg7Eb7OUICXlaOtPOPIsjcuJgaf0HrtkiiCTqzGFHYkcmDccfk7DgnVrGu0cStDXj2y1UdzoWfwnups8bPeAjf7J9KeYVcUpynKpH5W8Y4tqPYlq38xe7ihol8Pa3l5G4Zu6oD_J9aXUDUJBX8lky8Hxn9KOcnLj5-DuUCmlyJhPwf1S2urAhpkUCBEUs-eavLZF1OuBFyJyNcPHVH_L1oQYUdZT0czL5fGPW2X0SGsjT_Q");'></div>
+</div>
+</div>
+</header>
+<main class="flex-1 flex flex-col h-[calc(100vh-3.5rem)] overflow-hidden">
+<div class="flex items-center justify-between px-6 py-3 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<h1 class="text-xl font-bold text-slate-900 dark:text-white tracking-tight">Sales Invoice</h1>
+<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-yellow-100 text-yellow-700 border border-yellow-200 uppercase tracking-wide">Draft</span>
+</div>
+</div>
+<div class="flex items-center gap-3">
+<div class="text-xs text-slate-400 hidden sm:block mr-2">
+<span class="font-medium">Shortcut:</span> <kbd class="font-mono bg-slate-100 border border-slate-300 rounded px-1">F2</kbd> New Item
+                </div>
+<button class="px-3 h-8 rounded border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium text-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors flex items-center gap-1.5 shadow-sm">
+<span class="material-symbols-outlined text-[16px]">save</span>
+                    Save Draft (Ctrl+S)
+                </button>
+<button class="px-3 h-8 rounded bg-primary text-white font-medium text-xs hover:bg-primary-hover transition-colors shadow-sm flex items-center gap-1.5 shadow-blue-500/20">
+<span class="material-symbols-outlined text-[16px]">print</span>
+                    Save &amp; Print (Ctrl+P)
+                </button>
+</div>
+</div>
+<div class="flex-1 overflow-y-auto overflow-x-hidden p-4 md:p-6 custom-scrollbar bg-slate-50/50 dark:bg-slate-900/50">
+<div class="max-w-[1400px] mx-auto space-y-4">
+<div class="bg-white dark:bg-slate-900 rounded-lg shadow-sm border border-slate-200 dark:border-slate-800 p-5 grid grid-cols-1 lg:grid-cols-12 gap-6 relative">
+<div class="lg:col-span-4 flex flex-col gap-4 relative z-20">
+<div class="flex items-center justify-between">
+<label class="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">Bill To</label>
+<a class="text-[11px] text-primary hover:underline" href="#">+ Add Customer</a>
+</div>
+<div class="relative group">
+<div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-slate-400 text-[20px]">person_search</span>
+</div>
+<input autofocus="" class="block w-full h-10 pl-10 pr-10 border-slate-300 dark:border-slate-700 rounded-md leading-5 bg-white dark:bg-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:ring-2 focus:ring-primary/50 focus:border-primary sm:text-sm shadow-sm transition-all" placeholder="Search customer (Name, Phone, GST)..." type="text"/>
+<div class="absolute inset-y-0 right-0 pr-2 flex items-center">
+<kbd class="hidden sm:inline-block border border-slate-200 dark:border-slate-700 rounded px-1 text-[10px] font-sans text-slate-400 bg-slate-50 dark:bg-slate-800">Alt+C</kbd>
+</div>
+</div>
+<div class="p-3 bg-slate-50 dark:bg-slate-800/50 rounded border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-400 flex flex-col gap-1.5">
+<div class="flex justify-between font-medium text-slate-900 dark:text-slate-200">
+<span>John Doe Enterprises</span>
+<span class="text-green-600 bg-green-50 dark:bg-green-900/20 px-1.5 rounded text-[10px] border border-green-200 dark:border-green-900">Registered</span>
+</div>
+<div class="grid grid-cols-2 gap-x-2 gap-y-1">
+<span><span class="text-slate-400">GSTIN:</span> 29ABCDE1234F1Z5</span>
+<span><span class="text-slate-400">Ph:</span> +91 98765 43210</span>
+<span class="col-span-2 truncate"><span class="text-slate-400">Addr:</span> 123, Tech Park, Bangalore, KA</span>
+</div>
+</div>
+</div>
+<div class="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-4 items-start content-start">
+<div class="space-y-1">
+<label class="block text-[10px] font-medium text-slate-500 uppercase">Invoice No</label>
+<div class="relative">
+<input class="block w-full h-9 rounded-md border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/50 text-slate-500 text-xs font-semibold cursor-not-allowed shadow-sm focus:ring-0" readonly="" type="text" value="INV-2023-001"/>
+<span class="material-symbols-outlined absolute right-2 top-2 text-[14px] text-slate-400">lock</span>
+</div>
+</div>
+<div class="space-y-1">
+<label class="block text-[10px] font-medium text-slate-500 uppercase">Invoice Date</label>
+<input class="block w-full h-9 rounded-md border-slate-300 dark:border-slate-700 shadow-sm focus:border-primary focus:ring-primary sm:text-xs bg-white dark:bg-slate-800 dark:text-slate-200" type="date" value="2023-10-25"/>
+</div>
+<div class="space-y-1">
+<label class="block text-[10px] font-medium text-slate-500 uppercase">Terms</label>
+<select class="block w-full h-9 rounded-md border-slate-300 dark:border-slate-700 shadow-sm focus:border-primary focus:ring-primary sm:text-xs bg-white dark:bg-slate-800 dark:text-slate-200">
+<option>Net 15</option>
+<option>Net 30</option>
+<option>Immediate</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="block text-[10px] font-medium text-slate-500 uppercase">Due Date</label>
+<input class="block w-full h-9 rounded-md border-slate-300 dark:border-slate-700 shadow-sm focus:border-primary focus:ring-primary sm:text-xs bg-white dark:bg-slate-800 dark:text-slate-200" type="date" value="2023-11-10"/>
+</div>
+<div class="space-y-1">
+<label class="block text-[10px] font-medium text-primary uppercase flex items-center gap-1">
+                                Price List
+                                <span class="material-symbols-outlined text-[10px]" title="Auto-selected based on customer">info</span>
+</label>
+<select class="block w-full h-9 rounded-md border-blue-200 dark:border-blue-900 shadow-sm focus:border-primary focus:ring-primary sm:text-xs bg-blue-50/30 dark:bg-blue-900/10 dark:text-slate-200">
+<option selected="">Wholesale A</option>
+<option>Retail Standard</option>
+<option>Distributor</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="block text-[10px] font-medium text-primary uppercase flex items-center gap-1">
+                                GST Type
+                                <span class="material-symbols-outlined text-[10px]" title="Auto-selected based on State">info</span>
+</label>
+<select class="block w-full h-9 rounded-md border-blue-200 dark:border-blue-900 shadow-sm focus:border-primary focus:ring-primary sm:text-xs bg-blue-50/30 dark:bg-blue-900/10 dark:text-slate-200">
+<option selected="">Intra-State (CGST+SGST)</option>
+<option>Inter-State (IGST)</option>
+<option>Export (Zero Rated)</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="block text-[10px] font-medium text-slate-500 uppercase">Place of Supply</label>
+<input class="block w-full h-9 rounded-md border-slate-300 dark:border-slate-700 shadow-sm focus:border-primary focus:ring-primary sm:text-xs bg-slate-50 dark:bg-slate-800 dark:text-slate-200" type="text" value="29 - Karnataka"/>
+</div>
+<div class="space-y-1">
+<label class="block text-[10px] font-medium text-slate-500 uppercase">Reference #</label>
+<input class="block w-full h-9 rounded-md border-slate-300 dark:border-slate-700 shadow-sm focus:border-primary focus:ring-primary sm:text-xs bg-white dark:bg-slate-800 dark:text-slate-200" placeholder="PO Number" type="text"/>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-lg shadow-sm border border-slate-200 dark:border-slate-800 overflow-hidden flex flex-col">
+<div class="overflow-x-auto custom-scrollbar">
+<table class="min-w-full divide-y divide-slate-200 dark:divide-slate-800">
+<thead class="bg-slate-50 dark:bg-slate-800/50">
+<tr>
+<th class="px-4 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-10" scope="col">#</th>
+<th class="px-4 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider min-w-[300px]" scope="col">Item Description</th>
+<th class="px-4 py-3 text-left text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-24" scope="col">HSN/SAC</th>
+<th class="px-4 py-3 text-right text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-20" scope="col">Qty</th>
+<th class="px-4 py-3 text-right text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-24" scope="col">Unit</th>
+<th class="px-4 py-3 text-right text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-32" scope="col">Rate (₹)</th>
+<th class="px-4 py-3 text-right text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-24" scope="col">Disc %</th>
+<th class="px-4 py-3 text-right text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-24" scope="col">Tax %</th>
+<th class="px-4 py-3 text-right text-xs font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider w-32" scope="col">Amount</th>
+<th class="px-2 py-3 w-10" scope="col"></th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800 bg-white dark:bg-slate-900 text-sm">
+<tr class="group hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors">
+<td class="px-4 py-2 text-center text-slate-400 text-xs">1</td>
+<td class="px-4 py-2">
+<div class="font-medium text-slate-900 dark:text-white">MacBook Pro M2 14-inch</div>
+<div class="text-[10px] text-slate-500">Apple • Electronics</div>
+</td>
+<td class="px-4 py-2">
+<input class="w-full text-xs bg-transparent border-0 p-1 text-slate-600 focus:ring-0" readonly="" type="text" value="8471"/>
+</td>
+<td class="px-4 py-2">
+<input class="w-full text-xs text-right bg-slate-50 dark:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 rounded p-1.5 focus:border-primary focus:ring-1 focus:ring-primary transition-all font-semibold text-slate-900 dark:text-white" type="number" value="1"/>
+</td>
+<td class="px-4 py-2 text-right text-xs text-slate-500">Nos</td>
+<td class="px-4 py-2">
+<input class="w-full text-xs text-right bg-slate-50 dark:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 rounded p-1.5 focus:border-primary focus:ring-1 focus:ring-primary transition-all text-slate-900 dark:text-white" type="number" value="150000"/>
+</td>
+<td class="px-4 py-2">
+<input class="w-full text-xs text-right bg-slate-50 dark:bg-slate-800 border border-transparent hover:border-slate-200 dark:hover:border-slate-700 rounded p-1.5 focus:border-primary focus:ring-1 focus:ring-primary transition-all text-slate-500" type="number" value="0"/>
+</td>
+<td class="px-4 py-2 text-right text-xs text-slate-600">18%</td>
+<td class="px-4 py-2 text-right font-medium text-slate-900 dark:text-white">1,77,000.00</td>
+<td class="px-2 py-2 text-center">
+<button class="text-slate-300 hover:text-red-500 transition-colors">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</td>
+</tr>
+<tr class="bg-blue-50/30 dark:bg-blue-900/10 border-y-2 border-primary/10 relative z-10">
+<td class="px-4 py-2 text-center text-primary font-bold text-xs">2</td>
+<td class="px-4 py-2 relative">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-2 top-2 text-[18px] text-primary">search</span>
+<input autofocus="" class="w-full text-sm bg-white dark:bg-slate-800 border border-primary/30 rounded-md pl-9 pr-3 py-1.5 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all placeholder-slate-400 font-medium" placeholder="Type / Scan Item..." type="text"/>
+<div class="absolute top-full left-0 w-full mt-1 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md shadow-lg z-50 hidden group-focus-within:block">
+<div class="p-2 text-xs text-slate-400 border-b border-slate-100 dark:border-slate-700">Found 3 items</div>
+<div class="flex items-center justify-between px-3 py-2 hover:bg-slate-50 dark:hover:bg-slate-700 cursor-pointer">
+<div>
+<div class="text-sm font-medium text-slate-900 dark:text-white">Dell XPS 13</div>
+<div class="text-xs text-slate-500">Stock: 15 Nos</div>
+</div>
+<div class="text-sm font-bold text-slate-700 dark:text-slate-300">₹ 1,25,000</div>
+</div>
+</div>
+</div>
+</td>
+<td class="px-4 py-2">
+<input class="w-full text-xs text-center bg-transparent border-0 border-b border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-0 p-1" placeholder="HSN" type="text"/>
+</td>
+<td class="px-4 py-2">
+<input class="w-full text-sm text-right bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded p-1.5 focus:border-primary focus:ring-2 focus:ring-primary/20 font-bold text-slate-900 dark:text-white placeholder-slate-300" placeholder="0" type="number"/>
+</td>
+<td class="px-4 py-2 text-right text-xs text-slate-400">-</td>
+<td class="px-4 py-2">
+<input class="w-full text-sm text-right bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded p-1.5 focus:border-primary focus:ring-2 focus:ring-primary/20 text-slate-900 dark:text-white placeholder-slate-300" placeholder="0.00" type="number"/>
+</td>
+<td class="px-4 py-2">
+<input class="w-full text-sm text-right bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-600 rounded p-1.5 focus:border-primary focus:ring-2 focus:ring-primary/20 text-slate-900 dark:text-white placeholder-slate-300" placeholder="0" type="number"/>
+</td>
+<td class="px-4 py-2 text-right">
+<select class="w-full text-xs text-right bg-transparent border-0 border-b border-slate-200 dark:border-slate-700 focus:border-primary focus:ring-0 py-1 pr-6">
+<option>18%</option>
+<option>12%</option>
+<option>5%</option>
+<option>0%</option>
+</select>
+</td>
+<td class="px-4 py-2 text-right font-medium text-slate-300">0.00</td>
+<td class="px-2 py-2 text-center"></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="bg-slate-50 dark:bg-slate-800/50 px-4 py-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
+<button class="flex items-center gap-2 text-primary hover:text-primary-hover text-xs font-semibold transition-colors">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                            Add Line Item (Enter)
+                        </button>
+<div class="text-[10px] text-slate-400 flex gap-4">
+<span>Stock Status: <span class="text-green-600 font-medium">Available</span></span>
+<span>Last Sold Rate: ₹ 1,48,000</span>
+</div>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-lg shadow-sm border border-slate-200 dark:border-slate-800 p-6">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+<div class="flex flex-col gap-4">
+<div>
+<label class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 block">Internal Notes</label>
+<textarea class="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md text-sm focus:border-primary focus:ring-primary resize-none placeholder-slate-400" placeholder="Notes for internal team..." rows="2"></textarea>
+</div>
+<div>
+<label class="text-xs font-semibold text-slate-500 dark:text-slate-400 mb-1.5 block">Customer Note</label>
+<textarea class="w-full p-2.5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-md text-sm focus:border-primary focus:ring-primary resize-none placeholder-slate-400" placeholder="Note visible on invoice..." rows="2"></textarea>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<div class="flex justify-between items-center py-1">
+<span class="text-sm text-slate-600 dark:text-slate-400">Subtotal</span>
+<span class="text-sm font-semibold text-slate-900 dark:text-white">₹ 1,50,000.00</span>
+</div>
+<div class="flex justify-between items-center py-1 text-xs text-slate-500">
+<span>CGST (9%)</span>
+<span>₹ 13,500.00</span>
+</div>
+<div class="flex justify-between items-center py-1 text-xs text-slate-500 border-b border-slate-100 dark:border-slate-800 pb-2">
+<span>SGST (9%)</span>
+<span>₹ 13,500.00</span>
+</div>
+<div class="flex justify-between items-center py-2">
+<div class="flex items-center gap-2">
+<span class="text-sm text-slate-600 dark:text-slate-400">Round Off</span>
+<div class="flex items-center bg-slate-100 dark:bg-slate-800 rounded p-0.5">
+<button class="p-0.5 hover:text-primary"><span class="material-symbols-outlined text-[14px]">remove</span></button>
+<button class="p-0.5 hover:text-primary"><span class="material-symbols-outlined text-[14px]">add</span></button>
+</div>
+</div>
+<span class="text-sm font-medium text-slate-900 dark:text-white">0.00</span>
+</div>
+<div class="mt-2 bg-slate-50 dark:bg-slate-800/50 p-4 rounded-lg border border-slate-100 dark:border-slate-800">
+<div class="flex justify-between items-baseline mb-2">
+<span class="text-base font-bold text-slate-700 dark:text-slate-300">Total Payable</span>
+<span class="text-2xl font-bold text-primary">₹ 1,77,000.00</span>
+</div>
+<div class="flex justify-between items-center pt-2 border-t border-slate-200 dark:border-slate-700">
+<span class="text-xs text-slate-500">Balance Due</span>
+<span class="text-sm font-semibold text-red-500">₹ 1,77,000.00</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="h-12"></div>
+</div>
+</main>
+</body></html>

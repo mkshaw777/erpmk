@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Master - ERP System</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#136dec",
+                        "background-light": "#f6f7f8",
+                        "background-dark": "#101822",
+                    },
+                    fontFamily: {
+                        "display": ["Inter", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        /* Custom scrollbar for better desktop feel */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #334155;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 font-display antialiased overflow-hidden h-screen flex">
+<!-- Sidebar -->
+<aside class="w-64 bg-slate-50 dark:bg-[#151f2b] border-r border-slate-200 dark:border-slate-800 flex flex-col shrink-0 transition-all duration-300">
+<div class="p-6 pb-2">
+<div class="flex gap-3 items-center mb-8">
+<div class="bg-center bg-no-repeat bg-cover rounded-lg size-10 shadow-sm" data-alt="Abstract geometric logo in blue and white" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCJqa_wMV2-cI4wiBYMnJXxEGgt-w1EpwWD1XX0XIO7NdNUem-nxlKbtXa1JTTwyn43ivq9bUymkmzzYKkWsIE4Xskx3LC4-4JbMJuDKND-gsP9NDPg3E9VS6SFNk95J49HQdxqEB7dUbSPOisLrHh7PzWRG68GJBudRLUj71qc3k9Qcp5Z613K2m89CSMXHYX1Jf319BmeoHqe9TX28HTFhhLy-p9HhhhqS3kuajYiUXSC1N2hM7znbsTECj6ds9pFHIfTfAecqw");'></div>
+<div class="flex flex-col">
+<h1 class="text-slate-900 dark:text-white text-base font-bold leading-tight">ERP Master</h1>
+<p class="text-slate-500 dark:text-slate-400 text-xs font-normal">Multi-Company</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1 px-3 overflow-y-auto">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="/erp_dashboard_1.html">
+<span class="material-symbols-outlined text-[24px]" data-weight="regular">dashboard</span>
+<span class="text-sm font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[24px]" data-weight="regular">receipt</span>
+<span class="text-sm font-medium">Billing</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="#">
+<span class="material-symbols-outlined text-[24px]" data-weight="regular">warehouse</span>
+<span class="text-sm font-medium">Stock</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors group" href="/ledger_accounts_management.html">
+<span class="material-symbols-outlined text-[24px]" data-weight="regular">account_balance</span>
+<span class="text-sm font-medium">Accounting</span>
+</a>
+<div class="my-2 border-t border-slate-200 dark:border-slate-800"></div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-primary/10 text-primary dark:text-primary font-medium" href="/company_settings.html">
+<span class="material-symbols-outlined text-[24px] fill-current" data-weight="fill">settings</span>
+<span class="text-sm">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-slate-200 dark:border-slate-800">
+<div class="flex items-center gap-3">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-9 border border-slate-200 dark:border-slate-700" data-alt="User avatar placeholder" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCwedxU_OHUIFZ41HHNTE3PlttGYmAVZZtT21jzHp5qQku3GvCTwhB7Syx6rOhjMXKNWBr-dewu6zzV7cJIpOpqrTon_6MYlkJEyljdtEHRvg8E_zARXdKhYpFoSkv7jBuZVsqw2hr6Auf_PpFD1b-pza-2Hwboze9JxR6_BNzEvsYNc_GV7muRK96naheladJuzGcg72EpD4mBhQedKl4QVixgrVNvj1VMaT2mzdBDjixu4O3FAQbfNO4RbHQxCemrxTmOWBmCqw");'></div>
+<div class="flex flex-col">
+<p class="text-sm font-medium text-slate-900 dark:text-white">Admin User</p>
+<p class="text-xs text-slate-500 dark:text-slate-400">Super Admin</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-full min-w-0 bg-background-light dark:bg-background-dark">
+<!-- Top Header -->
+<header class="h-16 flex items-center justify-between px-6 bg-white dark:bg-[#151f2b] border-b border-slate-200 dark:border-slate-800 shrink-0">
+<div class="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm">
+<a class="hover:text-primary transition-colors" href="#">Home</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<a class="hover:text-primary transition-colors" href="/company_settings.html">Settings</a>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="text-slate-900 dark:text-white font-medium">User Master</span>
+</div>
+<div class="flex items-center gap-4">
+<button class="size-9 flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 transition-colors relative">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="absolute top-2 right-2 size-2 bg-red-500 rounded-full border-2 border-white dark:border-[#151f2b]"></span>
+</button>
+<button class="size-9 flex items-center justify-center rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 transition-colors">
+<span class="material-symbols-outlined text-[20px]">help</span>
+</button>
+</div>
+</header>
+<!-- Main Workspace -->
+<div class="flex-1 overflow-hidden flex flex-col p-6 max-w-[1600px] mx-auto w-full">
+<!-- Page Heading & Actions -->
+<div class="flex flex-wrap items-end justify-between gap-4 mb-6 shrink-0">
+<div>
+<h1 class="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">User Management</h1>
+<p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Manage user access, roles, and permissions across companies</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white dark:bg-[#151f2b] border border-slate-200 dark:border-slate-700 rounded-lg text-slate-700 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<span class="material-symbols-outlined text-[20px]">file_download</span>
+                        Export
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary hover:bg-blue-600 text-white rounded-lg text-sm font-medium shadow-sm shadow-blue-500/30 transition-all">
+<span class="material-symbols-outlined text-[20px]">add</span>
+                        Add New User
+                    </button>
+</div>
+</div>
+<!-- Split Pane -->
+<div class="flex-1 flex flex-col lg:flex-row gap-6 min-h-0">
+<!-- LEFT PANE: User List -->
+<div class="w-full lg:w-80 xl:w-96 flex flex-col bg-white dark:bg-[#151f2b] border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden shrink-0">
+<!-- Search & Filter -->
+<div class="p-4 border-b border-slate-200 dark:border-slate-800 flex flex-col gap-3">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-[20px]">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm focus:ring-1 focus:ring-primary focus:border-primary outline-none text-slate-900 dark:text-white placeholder:text-slate-400" placeholder="Search users..." type="text"/>
+</div>
+<div class="flex gap-2">
+<button class="flex-1 py-1.5 text-xs font-medium text-primary bg-primary/10 rounded border border-primary/20">All Users</button>
+<button class="flex-1 py-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded border border-transparent">Active</button>
+<button class="flex-1 py-1.5 text-xs font-medium text-slate-500 dark:text-slate-400 hover:bg-slate-50 dark:hover:bg-slate-800 rounded border border-transparent">Inactive</button>
+</div>
+</div>
+<!-- List Items -->
+<div class="flex-1 overflow-y-auto">
+<!-- User Item (Active) -->
+<div class="group flex items-center gap-3 p-3 border-l-[3px] border-primary bg-blue-50/50 dark:bg-blue-900/10 cursor-pointer hover:bg-blue-50 dark:hover:bg-blue-900/20 transition-colors">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 shrink-0" data-alt="Profile picture of John Doe" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuByXHhLENPLW9UHdWMgYsvwxMTia4Pw6enxQMc8mqGQNx49GEMqABdcusHwBN7pH5es1VARuMALq7cuiRR3-7K5LzeyuiRUwO_T8xNH2vC4xOph1d9lQhV3ZF8xblroTUsVpkcKgtH3UGFjq556WU-uS1au2XkBiRjpTDlBY6PfLnPH9OP6Iq-g0k08UXiAUgNiDfCI4dz5LDFFj-kJDNt-l06EsrdRO6MADLK2l16TA3XFWaG3xagEtSCfRCEggsAOS1OF1DHiHw");'></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="text-sm font-semibold text-slate-900 dark:text-white truncate">John Doe</h3>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Active</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 truncate">Accountant • Finance Dept</p>
+</div>
+</div>
+<!-- User Item -->
+<div class="group flex items-center gap-3 p-3 border-l-[3px] border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors border-b border-slate-100 dark:border-slate-800/50">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 shrink-0" data-alt="Profile picture of Sarah Smith" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuAjYuhhQ461oXxKrO-Y5UpO9M3vLUkNaZqp9ROmCuTAs-4DBaUlddbvQFzJ4Zo9QCvlFeqo1YJZ-hcyPeWu1yeha43g2isIbavN2HfbkHGYao1Ky12NdWYCMdRhBu4ZXLkh4UY8eWu7Gjh-S9cBouLCtPl_L3rNTjIRhuJglqUumvIZZ5465M_lgivVCvXGQ-5VpMOlLJyMm_0fpkLib25gm2kvs3rz6dhBs4GPAQUHYOB9weiCIIu2PIuv0SCTGsd5kFv7b6eEUg");'></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="text-sm font-medium text-slate-900 dark:text-white truncate">Sarah Smith</h3>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Active</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 truncate">Sales Manager • Sales</p>
+</div>
+</div>
+<!-- User Item (Inactive) -->
+<div class="group flex items-center gap-3 p-3 border-l-[3px] border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors border-b border-slate-100 dark:border-slate-800/50">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 shrink-0 grayscale opacity-70" data-alt="Profile picture of Robert Johnson" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuDZxvURSBxhs9vDHiXzRIgvOgSF0veHJ_zrnTuW7nPWVLn00tfifoFHa7RYldl4VzLBxXmM-x1kAqHeox288X1pIwlW4Kzh0GIe3bB29eBUYpJvsU5KCTzxfjd7C6CzwAbv7Hxj_seQ_mJbTibj2l_qaqIC4qvOcLxKndb46ldHHeFkR6OcIrtIyRkZE05yVj06Ta1gJbjzZ0EoQ_J2yTfhaKJ2USVa013h7LuyisI2a8s-Fn20d63_GxrwFz6ksqtdEoTpKcXc3w");'></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="text-sm font-medium text-slate-900 dark:text-white truncate opacity-70">Robert Johnson</h3>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400">Inactive</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 truncate opacity-70">Inventory Clerk</p>
+</div>
+</div>
+<!-- User Item -->
+<div class="group flex items-center gap-3 p-3 border-l-[3px] border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/50 cursor-pointer transition-colors border-b border-slate-100 dark:border-slate-800/50">
+<div class="bg-center bg-no-repeat bg-cover rounded-full size-10 shrink-0" data-alt="Profile picture of Emily Davis" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBvUX_1OW7Xh-Ip3ZMwOKkKTFa4y_zoSNjW1Vr8_uRqy1Lk1okpjB4qQ27PwjUDmHWYUSwCydYU7NFYHqYAT4aQSUL1-fNPPaNlCvrrzZ_ZGkKNIdK_WgY7t7QYdfFmgDOuvfRRerpWTJoutP9IAr1xho73yTj3SJ_fWZxEsTnsUnkESO3yjtP4XW5ggBVivuEXCrg9zRE5y0JZBF4EtECACYFfqq4FlFv0aRrxEGKlk135r8MucYe0oPA--LbCSVo3eFTTrsnL8g");'></div>
+<div class="flex-1 min-w-0">
+<div class="flex items-center justify-between mb-0.5">
+<h3 class="text-sm font-medium text-slate-900 dark:text-white truncate">Emily Davis</h3>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400">Active</span>
+</div>
+<p class="text-xs text-slate-500 dark:text-slate-400 truncate">Admin • Operations</p>
+</div>
+</div>
+</div>
+<div class="p-3 border-t border-slate-200 dark:border-slate-800 text-center text-xs text-slate-400">
+                        Showing 4 of 24 users
+                    </div>
+</div>
+<!-- RIGHT PANE: Details & Config -->
+<div class="flex-1 flex flex-col bg-white dark:bg-[#151f2b] border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm overflow-hidden min-w-0">
+<!-- Tabs Header -->
+<div class="flex items-center justify-between px-6 pt-2 border-b border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-[#151f2b]">
+<div class="flex gap-6 overflow-x-auto no-scrollbar">
+<button class="py-3 px-1 border-b-2 border-primary text-primary text-sm font-semibold transition-colors whitespace-nowrap">Profile &amp; Settings</button>
+<button class="py-3 px-1 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-sm font-medium transition-colors whitespace-nowrap">Company Access</button>
+<button class="py-3 px-1 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-sm font-medium transition-colors whitespace-nowrap">Role &amp; Permissions</button>
+<button class="py-3 px-1 border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 text-sm font-medium transition-colors whitespace-nowrap">Activity Log</button>
+</div>
+<div class="hidden sm:flex items-center gap-2 mb-1">
+<div class="flex items-center gap-2 px-3 py-1 bg-green-100 dark:bg-green-900/20 text-green-700 dark:text-green-400 rounded text-xs font-semibold">
+<span class="size-1.5 rounded-full bg-green-500"></span> Active
+                             </div>
+<span class="text-xs text-slate-400">Last login: 2 hours ago</span>
+</div>
+</div>
+<!-- Scrollable Form Content -->
+<div class="flex-1 overflow-y-auto p-6 lg:p-8">
+<!-- SECTION 1: Identity -->
+<div class="max-w-4xl space-y-8">
+<div class="grid grid-cols-12 gap-6">
+<div class="col-span-12 md:col-span-4 lg:col-span-3">
+<div class="flex flex-col items-center gap-4">
+<div class="relative group cursor-pointer">
+<div class="size-32 rounded-full bg-slate-100 dark:bg-slate-800 bg-center bg-cover border-4 border-slate-50 dark:border-slate-900 shadow-inner" data-alt="John Doe large profile photo" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuCMHFxWMaOvhqJQ0kuVa2XhPcb5hcrkNnbZ482O-c4VMJYpTrQ8tHy9UrNySBCOa_lyWcjzIcFHpqJoHKnyO3hNHxwJ6D-2hfNHt2DRGTpa4Ue9Tv150ISuIkLdhCWNsPGghbylFVUvbEXj3nEiqyExlqW6QrDOjcK0P3Zn0hdq12oVQ5sVrBrlR1pMYzhLVE8PuLvRcQ2DpE-bVg4Nsj6hRfbyco24GjNKhAVP-SLjATZvfNnI3i9Cl9HskFkC4W8RGkUU3PjrmA");'></div>
+<div class="absolute inset-0 bg-black/40 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-white">edit</span>
+</div>
+</div>
+<button class="text-sm text-primary font-medium hover:underline">Change Photo</button>
+</div>
+</div>
+<div class="col-span-12 md:col-span-8 lg:col-span-9 space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-1.5">
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">First Name</label>
+<input class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white focus:ring-1 focus:ring-primary outline-none" type="text" value="John"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Last Name</label>
+<input class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white focus:ring-1 focus:ring-primary outline-none" type="text" value="Doe"/>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Email (Username)</label>
+<div class="flex items-center px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg">
+<span class="material-symbols-outlined text-[18px] text-slate-400 mr-2">mail</span>
+<input class="w-full bg-transparent border-none p-0 text-sm text-slate-900 dark:text-white focus:ring-0 outline-none" type="email" value="john.doe@company.com"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Mobile Number</label>
+<div class="flex items-center px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg">
+<span class="material-symbols-outlined text-[18px] text-slate-400 mr-2">call</span>
+<input class="w-full bg-transparent border-none p-0 text-sm text-slate-900 dark:text-white focus:ring-0 outline-none" type="tel" value="+1 (555) 0123-456"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Role Profile</label>
+<div class="relative">
+<select class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white focus:ring-1 focus:ring-primary outline-none appearance-none">
+<option>Administrator</option>
+<option selected="">Accountant</option>
+<option>Sales Manager</option>
+<option>Viewer</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-[20px] pointer-events-none">expand_more</span>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Department</label>
+<input class="w-full px-3 py-2 bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg text-sm text-slate-900 dark:text-white focus:ring-1 focus:ring-primary outline-none" type="text" value="Finance"/>
+</div>
+</div>
+</div>
+</div>
+<hr class="border-slate-200 dark:border-slate-800"/>
+<!-- SECTION 2: Permissions Matrix -->
+<div>
+<div class="flex items-center justify-between mb-4">
+<h3 class="text-lg font-bold text-slate-900 dark:text-white">Module Permissions</h3>
+<div class="flex items-center gap-2">
+<span class="text-xs text-slate-500">Preset:</span>
+<span class="px-2 py-1 bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-300 rounded text-xs font-medium">Accountant Standard</span>
+</div>
+</div>
+<div class="overflow-x-auto border border-slate-200 dark:border-slate-700 rounded-lg">
+<table class="w-full text-sm text-left">
+<thead class="bg-slate-50 dark:bg-slate-800/50 text-slate-500 dark:text-slate-400 font-medium border-b border-slate-200 dark:border-slate-700">
+<tr>
+<th class="px-4 py-3 min-w-[150px]">Module</th>
+<th class="px-4 py-3 text-center w-24">Read</th>
+<th class="px-4 py-3 text-center w-24">Write</th>
+<th class="px-4 py-3 text-center w-24">Edit</th>
+<th class="px-4 py-3 text-center w-24">Delete</th>
+<th class="px-4 py-3 text-center w-24">Export</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-200 dark:divide-slate-700">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-4 py-3 font-medium text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-slate-400">receipt</span>
+                                                    Billing &amp; Invoices
+                                                </td>
+<td class="px-4 py-3 text-center">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+<td class="px-4 py-3 text-center">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+<td class="px-4 py-3 text-center">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+<td class="px-4 py-3 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+<td class="px-4 py-3 text-center">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-4 py-3 font-medium text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-slate-400">warehouse</span>
+                                                    Stock Management
+                                                </td>
+<td class="px-4 py-3 text-center">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+<td class="px-4 py-3 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+<td class="px-4 py-3 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+<td class="px-4 py-3 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+<td class="px-4 py-3 text-center">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-4 py-3 font-medium text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-slate-400">account_balance</span>
+                                                    Accounting &amp; Ledger
+                                                </td>
+<td class="px-4 py-3 text-center">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+<td class="px-4 py-3 text-center">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+<td class="px-4 py-3 text-center">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+<td class="px-4 py-3 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+<td class="px-4 py-3 text-center">
+<input checked="" class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors">
+<td class="px-4 py-3 font-medium text-slate-900 dark:text-white flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px] text-slate-400">settings</span>
+                                                    System Settings
+                                                </td>
+<td class="px-4 py-3 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+<td class="px-4 py-3 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+<td class="px-4 py-3 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+<td class="px-4 py-3 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+<td class="px-4 py-3 text-center">
+<input class="rounded border-slate-300 text-primary focus:ring-primary/50 size-4" type="checkbox"/>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<hr class="border-slate-200 dark:border-slate-800"/>
+<!-- SECTION 3: Company Scope -->
+<div>
+<h3 class="text-lg font-bold text-slate-900 dark:text-white mb-4">Company Access</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+<label class="flex items-start gap-3 p-3 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<input checked="" class="mt-1 rounded border-slate-300 text-primary focus:ring-primary/50" type="checkbox"/>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Alpha Tech Solutions</p>
+<p class="text-xs text-slate-500">Main Branch • New York</p>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<input class="mt-1 rounded border-slate-300 text-primary focus:ring-primary/50" type="checkbox"/>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Beta Logistics Ltd</p>
+<p class="text-xs text-slate-500">Warehouse • New Jersey</p>
+</div>
+</label>
+<label class="flex items-start gap-3 p-3 border border-slate-200 dark:border-slate-700 rounded-lg cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">
+<input checked="" class="mt-1 rounded border-slate-300 text-primary focus:ring-primary/50" type="checkbox"/>
+<div>
+<p class="text-sm font-semibold text-slate-900 dark:text-white">Gamma Retail Pvt</p>
+<p class="text-xs text-slate-500">Retail Outlet • Boston</p>
+</div>
+</label>
+</div>
+</div>
+<!-- Footer Actions -->
+<div class="flex items-center justify-between pt-6 mt-8">
+<button class="text-red-500 hover:text-red-600 text-sm font-medium transition-colors flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+                                    Delete User
+                                </button>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 rounded-lg border border-slate-300 dark:border-slate-600 text-slate-700 dark:text-slate-300 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors">Cancel</button>
+<button class="px-6 py-2.5 rounded-lg bg-primary hover:bg-blue-600 text-white text-sm font-medium shadow-sm shadow-blue-500/30 transition-all">Save Changes</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</body></html>
